@@ -3,27 +3,27 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import {
-  ZEN_URL, AA_BASE, AA_MODELS_URL,
-  isFreeChatModel, candidateAaSlugs, extractAaIntelligence, extractAaCatalog,
+  ZEN_URL, AA_API_URL, AA_MODELS_URL,
+  isFreeChatModel, candidateAaSlugs, matchAaFromApiList,
   rankModels, normalizeZenModel, findLostScores,
 } from "./lib.mjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const OUT = path.join(ROOT, "data", "data.json");
-const UA = "Mozilla/5.0 (compatible; zen-free-ranking/1.0; +https://opencode.ai)";
+const UA = "zen-free-ranking/1.0 (+https://github.com/zeinzulaziz/opencode-free-ranking)";
 const TIMEOUT_MS = 20000;
+const MAX_AA_PAGES = 10;
 
-async function fetchText(url, tries = 3) {
+async function fetchJson(url, headers, tries = 3) {
   let lastErr;
   for (let i = 0; i < tries; i++) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
     try {
-      const res = await fetch(url, { signal: ctrl.signal, headers: { "user-agent": UA, accept: "text/html,application/json" } });
+      const res = await fetch(url, { signal: ctrl.signal, headers: { "user-agent": UA, accept: "application/json", ...(headers || {}) } });
       clearTimeout(timer);
-      if (res.status === 404) return { status: 404, text: "" };
       if (!res.ok) throw new Error(url + " -> HTTP " + res.status);
-      return { status: res.status, text: await res.text() };
+      return await res.json();
     } catch (e) {
       clearTimeout(timer);
       lastErr = e;
@@ -33,21 +33,38 @@ async function fetchText(url, tries = 3) {
   throw lastErr;
 }
 
+async function fetchAaModels(apiKey) {
+  const items = [];
+  for (let page = 1; page <= MAX_AA_PAGES; page++) {
+    const body = await fetchJson(AA_API_URL + "?page=" + page, { "x-api-key": apiKey });
+    const data = Array.isArray(body.data) ? body.data : [];
+    items.push(...data);
+    const pagination = body.pagination || {};
+    if (!pagination.has_more) break;
+    if (page === MAX_AA_PAGES) throw new Error("AA API pagination exceeds cap of " + MAX_AA_PAGES + " pages");
+  }
+  return items;
+}
+
 async function previousData() {
   if (!existsSync(OUT)) return null;
   try { return JSON.parse(await readFile(OUT, "utf8")); } catch { return null; }
 }
 
 async function main() {
-  const zenRes = await fetchText(ZEN_URL);
-  const zen = JSON.parse(zenRes.text);
+  const aaKey = process.env.AA_API_KEY;
+  if (!aaKey) {
+    console.error("AA_API_KEY is not set. Scores come from the official free Artificial Analysis API only (no scraping); create a free account at https://artificialanalysis.ai/api-reference, generate a key, and set it as a GitHub Actions secret.");
+    process.exit(1);
+  }
+
+  const zen = await fetchJson(ZEN_URL);
   const all = Array.isArray(zen.data) ? zen.data : [];
   const free = all.filter(isFreeChatModel).map(normalizeZenModel);
   console.log("Free Zen models (price 0):", free.length);
 
-  const aaHome = await fetchText(AA_MODELS_URL);
-  const catalog = new Set(extractAaCatalog(aaHome.text).map((c) => c.slug));
-  console.log("AA catalog read:", catalog.size, "slugs");
+  const aaItems = await fetchAaModels(aaKey);
+  console.log("AA free API models read:", aaItems.length);
 
   const prev = await previousData();
   const prevById = new Map(((prev && prev.models) || []).map((m) => [m.id, m]));
@@ -55,17 +72,7 @@ async function main() {
   for (const model of free) {
     const raw = all.find((x) => x.id === model.id) || {};
     const candidates = candidateAaSlugs({ ...raw, name: model.name });
-    let matched = null;
-    for (const slug of candidates) {
-      if (matched) break;
-      const url = AA_BASE + "/models/" + slug;
-      const page = await fetchText(url, 2).catch(() => ({ status: 0, text: "" }));
-      if (page.status !== 200 || !page.text) continue;
-      const hit = extractAaIntelligence(page.text, slug);
-      if (hit) {
-        matched = { slug: hit.slug, name: hit.name, url, intelligence: hit.intelligence, effort: hit.effort };
-      }
-    }
+    const matched = matchAaFromApiList(aaItems, candidates);
     if (matched) {
       const p = prevById.get(model.id);
       model.aa = matched;
@@ -82,15 +89,15 @@ async function main() {
   const ranked = rankModels(free);
   const lostScores = findLostScores(prev && prev.models, ranked);
   if (lostScores.length > 0) {
-    console.error("Guardrail: model berikut berskor kemarin tapi sekarang tidak dapat skor AA (kemungkinan format halaman AA berubah):");
+    console.error("Guardrail: the following models had a score yesterday but have none today (AA API shape or slug change suspected):");
     for (const lost of lostScores) console.error(" -", lost.id, "prev", lost.prevIntelligence);
-    console.error("Sync dibatalkan, data/data.json tidak ditimpa.");
+    console.error("Sync aborted, data/data.json not overwritten.");
     process.exit(1);
   }
   const ratedCount = ranked.filter((m) => m.aa).length;
   const out = {
     generatedAt: new Date().toISOString(),
-    sources: { zen: ZEN_URL, artificialAnalysis: AA_MODELS_URL },
+    sources: { zen: ZEN_URL, artificialAnalysis: AA_API_URL, attribution: AA_MODELS_URL },
     summary: {
       total: ranked.length,
       rated: ratedCount,

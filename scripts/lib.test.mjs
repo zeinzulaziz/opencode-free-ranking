@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { slugify, isFreeChatModel, candidateAaSlugs, extractAaIntelligence, rankModels, findLostScores } from "./lib.mjs";
+import { slugify, isFreeChatModel, candidateAaSlugs, rankModels, findLostScores, matchAaFromApiList } from "./lib.mjs";
 
 test("slugify", () => {
   assert.equal(slugify("MiMo-V2.6-Flash"), "mimo-v2-6-flash");
@@ -28,13 +28,17 @@ test("candidateAaSlugs includes canonical and creator candidates", () => {
   assert.ok(n.includes("nemotron-3-5-super-vl"));
 });
 
-test("extractAaIntelligence reads the model object with the exact slug", () => {
-  const uuid = "77d3633a-0341-4326-965b-6dd3fc23cb55";
-  const html = '\\"id\\":\\"' + uuid + '\\",\\"slug\\":\\"muse-ember-1-1\\",\\"name\\":\\"Muse Ember 1.1 (Max)\\",\\"effort\\":{\\"slug\\":\\"max\\"},\\"intelligenceIndex\\":40.7613,\\"x\\":1';
-  const hit = extractAaIntelligence(html, "muse-ember-1-1");
-  assert.equal(hit.intelligence, 40.7613);
-  assert.equal(hit.effort, "max");
-  assert.equal(extractAaIntelligence(html, "model-lain"), null);
+test("matchAaFromApiList cocokkan slug persis dan ambil skor tertinggi", () => {
+  const items = [
+    { slug: "muse-ember-1-1", name: "Muse Ember 1.1 (Max)", evaluations: { artificial_analysis_intelligence_index: 40.76 } },
+    { slug: "muse-ember-1-1", name: "Muse Ember 1.1 (High)", evaluations: { artificial_analysis_intelligence_index: 35.1 } },
+    { slug: "tanpa-skor", name: "No Score", evaluations: { artificial_analysis_intelligence_index: null } },
+  ];
+  const hit = matchAaFromApiList(items, ["muse-ember-1-1"]);
+  assert.equal(hit.intelligence, 40.76);
+  assert.equal(hit.url, "https://artificialanalysis.ai/models/muse-ember-1-1");
+  assert.equal(matchAaFromApiList(items, ["tanpa-skor"]), null);
+  assert.equal(matchAaFromApiList(items, ["tidak-ada"]), null);
 });
 
 test("rankModels: rated on top by score, unrated below by context", () => {

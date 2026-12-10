@@ -1,6 +1,7 @@
 export const ZEN_URL = "https://opencode.ai/zen/v1/models";
 export const AA_BASE = "https://artificialanalysis.ai";
 export const AA_MODELS_URL = AA_BASE + "/models";
+export const AA_API_URL = AA_BASE + "/api/v2/language/models/free";
 
 export function slugify(value) {
   return String(value || "")
@@ -49,40 +50,28 @@ export function candidateAaSlugs(model) {
   return out;
 }
 
-export function decodeAaHtml(html) {
-  return String(html || "").replace(/\\"/g, '"');
-}
-
-const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
-
-export function extractAaIntelligence(html, targetSlug) {
-  const dec = decodeAaHtml(html);
-  const objRe = new RegExp('"id":"' + UUID + '","slug":"([^"]+)","name":"([^"]+)"', "g");
-  let best = null;
-  let m;
-  while ((m = objRe.exec(dec)) !== null) {
-    if (m[1] !== targetSlug) continue;
-    const chunk = dec.slice(m.index, m.index + 7000);
-    const intel = chunk.match(/"intelligenceIndex":([0-9.]+|null)/);
-    if (!intel || intel[1] === "null") continue;
-    const effort = chunk.match(/"effort":\{"slug":"([^"]+)"/);
-    const value = Number(intel[1]);
-    if (!best || value > best.intelligence) {
-      best = { slug: m[1], name: m[2], intelligence: value, effort: effort ? effort[1] : null };
+export function matchAaFromApiList(items, candidates) {
+  const bySlug = new Map();
+  for (const item of items || []) {
+    const slug = item && item.slug;
+    const score = item && item.evaluations ? item.evaluations.artificial_analysis_intelligence_index : null;
+    if (!slug || typeof score !== "number") continue;
+    const prev = bySlug.get(slug);
+    if (!prev || score > prev.intelligence) {
+      bySlug.set(slug, {
+        slug,
+        name: item.name || slug,
+        url: AA_BASE + "/models/" + slug,
+        intelligence: score,
+        effort: null,
+      });
     }
   }
-  return best;
-}
-
-export function extractAaCatalog(html) {
-  const dec = decodeAaHtml(html);
-  const seen = new Map();
-  const re = /"slug":"([^"]+)","name":"([^"]+)","deprecated":(true|false)/g;
-  let m;
-  while ((m = re.exec(dec)) !== null) {
-    if (!seen.has(m[1])) seen.set(m[1], { slug: m[1], name: m[2], deprecated: m[3] === "true" });
+  for (const slug of candidates || []) {
+    const hit = bySlug.get(slug);
+    if (hit) return hit;
   }
-  return [...seen.values()];
+  return null;
 }
 
 export function rankModels(models) {
