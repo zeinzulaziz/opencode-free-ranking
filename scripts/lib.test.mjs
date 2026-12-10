@@ -76,6 +76,13 @@ test("isFreeOpenRouterModel: suffix :free, harga 0, output teks, bukan alias rou
   assert.equal(isFreeOpenRouterModel({ ...base, id: "google/gemma-4-31b-it" }), false);
 });
 
+test("candidateAaSlugs menyertakan varian tanpa suffix -it untuk Gemma", () => {
+  const g31 = candidateAaSlugs({ id: "google/gemma-4-31b-it", name: "Gemma 4 31B IT", canonical_id: "google/gemma-4-31b-it-20260402" });
+  assert.ok(g31.includes("gemma-4-31b"));
+  const g26 = candidateAaSlugs({ id: "google/gemma-4-26b-a4b-it", name: "Gemma 4 26B A4B IT", canonical_id: "google/gemma-4-26b-a4b-it-20260403" });
+  assert.ok(g26.includes("gemma-4-26b-a4b"));
+});
+
 test("rankModels memberi peringkat terpisah per provider", () => {
   const models = [
     { id: "a", provider: "zen", context: 1, aa: { intelligence: 40 } },

@@ -43,6 +43,8 @@ export function candidateAaSlugs(model) {
     push(creator + "-" + modelPart);
     push(stripDateSuffix(slugify(modelPart)));
     if (creator) push(creator + "-" + stripDateSuffix(slugify(modelPart)));
+    push(stripDateSuffix(slugify(modelPart)).replace(/-it$/, ""));
+    if (creator) push(creator + "-" + stripDateSuffix(slugify(modelPart)).replace(/-it$/, ""));
     push(stripParamSuffix(slugify(modelPart)));
     if (creator) push(creator + "-" + stripParamSuffix(slugify(modelPart)));
   }
