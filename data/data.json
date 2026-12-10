@@ -1,0 +1,381 @@
+{
+  "generatedAt": "2026-12-10T02:56:43.367Z",
+  "sources": {
+    "zen": "https://opencode.ai/zen/v1/models",
+    "artificialAnalysis": "https://artificialanalysis.ai/models"
+  },
+  "summary": {
+    "total": 12,
+    "rated": 6,
+    "unrated": 6,
+    "topModelId": "muse-ember-1.1-free"
+  },
+  "models": [
+    {
+      "id": "muse-ember-1.1-free",
+      "name": "Muse Ember 1.1 Free",
+      "description": "Muse Ember 1.1 is Meta's efficient reasoning model for agent work, free for a limited time",
+      "canonicalId": "meta/muse-ember-1.1",
+      "family": "muse-ember-free",
+      "openWeights": false,
+      "context": 1048576,
+      "outputLimit": 270000,
+      "inputModalities": [
+        "text",
+        "image/jpeg",
+        "image/png",
+        "image/gif",
+        "image/webp",
+        "video/mp4",
+        "application/pdf"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tools": true,
+      "structuredOutput": true,
+      "releaseDate": "2026-12-08",
+      "lastUpdated": "2026-12-08",
+      "aa": {
+        "slug": "muse-ember-1-1",
+        "name": "Muse Ember 1.1 (Max)",
+        "url": "https://artificialanalysis.ai/models/muse-ember-1-1",
+        "intelligence": 40.76129367865,
+        "effort": "max",
+        "rankAmongFree": 1
+      },
+      "deltaIntelligence": 0,
+      "isNew": false
+    },
+    {
+      "id": "deepseek-v4.1-flash-free",
+      "name": "DeepSeek V4.1 Flash Free",
+      "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
+      "canonicalId": "deepseek/deepseek-v4.1-flash-1017",
+      "family": "deepseek-flash-free",
+      "openWeights": true,
+      "context": 200000,
+      "outputLimit": 32000,
+      "inputModalities": [
+        "text",
+        "image/jpeg",
+        "image/png",
+        "image/gif",
+        "image/webp"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tools": true,
+      "structuredOutput": true,
+      "releaseDate": "2026-10-17",
+      "lastUpdated": "2026-10-17",
+      "aa": {
+        "slug": "deepseek-v4-1-flash-1017",
+        "name": "DeepSeek V4.1 Flash 1017 (Max)",
+        "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
+        "intelligence": 32.4041772319906,
+        "effort": "max",
+        "rankAmongFree": 2
+      },
+      "deltaIntelligence": 0,
+      "isNew": false
+    },
+    {
+      "id": "mimo-v2.6-flash-free",
+      "name": "MiMo-V2.6-Flash Free",
+      "description": "MiMo Flash model for multimodal coding agents and long-context automation",
+      "canonicalId": "xiaomi/mimo-v2.6-flash",
+      "family": "mimo-flash-free",
+      "openWeights": true,
+      "context": 200000,
+      "outputLimit": 32000,
+      "inputModalities": [
+        "text",
+        "image/jpeg",
+        "image/png",
+        "image/gif",
+        "image/webp",
+        "image/bmp",
+        "audio/mpeg",
+        "audio/wav",
+        "audio/flac",
+        "audio/mp4",
+        "audio/ogg",
+        "video/mp4",
+        "video/quicktime",
+        "video/x-msvideo",
+        "video/x-ms-wmv"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tools": true,
+      "structuredOutput": false,
+      "releaseDate": "2026-09-22",
+      "lastUpdated": "2026-09-22",
+      "aa": {
+        "slug": "mimo-v2-6-flash",
+        "name": "MiMo-V2.6-Flash",
+        "url": "https://artificialanalysis.ai/models/mimo-v2-6-flash",
+        "intelligence": 26.8287082454669,
+        "effort": null,
+        "rankAmongFree": 3
+      },
+      "deltaIntelligence": 0,
+      "isNew": false
+    },
+    {
+      "id": "hy4-flash-free",
+      "name": "Hy4 flash Free",
+      "description": "Tencent's lower-cost Hy4 tier for everyday agent and productivity tasks, with image understanding and a 1M-token context window.",
+      "canonicalId": "tencent/hy4-flash",
+      "family": "hy-flash-free",
+      "openWeights": true,
+      "context": 1048576,
+      "outputLimit": 65536,
+      "inputModalities": [
+        "text",
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/gif"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tools": true,
+      "structuredOutput": false,
+      "releaseDate": "2026-11-16",
+      "lastUpdated": "2026-11-16",
+      "aa": {
+        "slug": "tencent-hy4-flash",
+        "name": "Tencent Hy4 Flash",
+        "url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+        "intelligence": 24.3039032635036,
+        "effort": "high",
+        "rankAmongFree": 4
+      },
+      "deltaIntelligence": 0,
+      "isNew": false
+    },
+    {
+      "id": "nemotron-3.5-super-vl-free",
+      "name": "Nemotron 3.5 Super VL Free",
+      "description": "NVIDIA vision-language reasoning model for text, image, and video understanding and agentic tool use",
+      "canonicalId": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "family": "nemotron-super-free",
+      "openWeights": true,
+      "context": 1048576,
+      "outputLimit": 131072,
+      "inputModalities": [
+        "text",
+        "image/jpeg",
+        "image/png"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tools": true,
+      "structuredOutput": false,
+      "releaseDate": "2026-10-15",
+      "lastUpdated": "2026-10-15",
+      "aa": {
+        "slug": "nemotron-3-5-super-vl",
+        "name": "Nemotron 3.5 Super VL",
+        "url": "https://artificialanalysis.ai/models/nemotron-3-5-super-vl",
+        "intelligence": 13.6203422723141,
+        "effort": "high",
+        "rankAmongFree": 5
+      },
+      "deltaIntelligence": 0,
+      "isNew": false
+    },
+    {
+      "id": "nemotron-3.5-lightning-free",
+      "name": "Nemotron 3.5 Lightning Free",
+      "description": "Fast NVIDIA Nemotron MoE for reliable agentic tasks across enterprise workloads",
+      "canonicalId": "nvidia/nemotron-3.5-lightning",
+      "family": "nemotron-lightning-free",
+      "openWeights": true,
+      "context": 262144,
+      "outputLimit": 262144,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tools": true,
+      "structuredOutput": true,
+      "releaseDate": "2026-08-11",
+      "lastUpdated": "2026-08-11",
+      "aa": {
+        "slug": "nemotron-3-5-lightning",
+        "name": "Nemotron 3.5 Lightning",
+        "url": "https://artificialanalysis.ai/models/nemotron-3-5-lightning",
+        "intelligence": 5.5346663903388,
+        "effort": "max",
+        "rankAmongFree": 6
+      },
+      "deltaIntelligence": 0,
+      "isNew": false
+    },
+    {
+      "id": "subq-savant-1.4-free",
+      "name": "SubQ Savant 1.4 Free",
+      "description": "Subquadratic's long-context reasoning model that reads up to 4M tokens in one request, with tool calling, structured outputs, and image and PDF input",
+      "canonicalId": "subquadratic/subq-savant-1.4",
+      "family": "subq-savant",
+      "openWeights": false,
+      "context": 4194304,
+      "outputLimit": 4194304,
+      "inputModalities": [
+        "text",
+        "image/png",
+        "image/jpeg",
+        "image/webp",
+        "application/pdf"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tools": true,
+      "structuredOutput": true,
+      "releaseDate": "2026-12-04",
+      "lastUpdated": "2026-12-04",
+      "aa": null,
+      "deltaIntelligence": null,
+      "isNew": false
+    },
+    {
+      "id": "seaglass-alpha-free",
+      "name": "Seaglass Alpha Free",
+      "description": "Stealth reasoning model, free for a limited time",
+      "canonicalId": null,
+      "family": null,
+      "openWeights": false,
+      "context": 1048576,
+      "outputLimit": 131072,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tools": true,
+      "structuredOutput": false,
+      "releaseDate": "2026-11-26",
+      "lastUpdated": "2026-11-26",
+      "aa": null,
+      "deltaIntelligence": null,
+      "isNew": false
+    },
+    {
+      "id": "iceman-free",
+      "name": "Iceman Free",
+      "description": "Stealth model, free for a limited time",
+      "canonicalId": null,
+      "family": null,
+      "openWeights": false,
+      "context": 262144,
+      "outputLimit": 131072,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tools": true,
+      "structuredOutput": false,
+      "releaseDate": "2026-11-06",
+      "lastUpdated": "2026-11-06",
+      "aa": null,
+      "deltaIntelligence": null,
+      "isNew": false
+    },
+    {
+      "id": "flint-v1.1-free",
+      "name": "Flint 1.1 Free",
+      "description": "Recursive's mixture-of-experts coding model, tuned for harness support and tool calling, free for a limited time",
+      "canonicalId": null,
+      "family": "flint-free",
+      "openWeights": false,
+      "context": 262144,
+      "outputLimit": 262144,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tools": true,
+      "structuredOutput": false,
+      "releaseDate": "2026-12-09",
+      "lastUpdated": "2026-12-09",
+      "aa": null,
+      "deltaIntelligence": null,
+      "isNew": false
+    },
+    {
+      "id": "big-pickle",
+      "name": "Big Pickle",
+      "description": "Reasoning model for deliberate analysis, multi-step problem solving, and tool use",
+      "canonicalId": null,
+      "family": "big-pickle",
+      "openWeights": false,
+      "context": 200000,
+      "outputLimit": 32000,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tools": true,
+      "structuredOutput": true,
+      "releaseDate": "2025-10-17",
+      "lastUpdated": "2025-10-17",
+      "aa": null,
+      "deltaIntelligence": null,
+      "isNew": false
+    },
+    {
+      "id": "jev-1.13-free",
+      "name": "Jev 1.13 Free",
+      "description": "System One model for fast, typed probabilistic decisions over text or structured state",
+      "canonicalId": "typesafe/jev-1.13.0",
+      "family": "jev-free",
+      "openWeights": false,
+      "context": 64000,
+      "outputLimit": 0,
+      "inputModalities": [
+        "text",
+        "image/png",
+        "image/jpeg"
+      ],
+      "outputModalities": [
+        "decision"
+      ],
+      "reasoning": false,
+      "tools": false,
+      "structuredOutput": true,
+      "releaseDate": "2026-09-15",
+      "lastUpdated": "2026-09-15",
+      "aa": null,
+      "deltaIntelligence": null,
+      "isNew": true
+    }
+  ]
+}

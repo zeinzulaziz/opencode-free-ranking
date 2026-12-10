@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-type="software" data-ground="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free OpenCode Models: Ranked by Artificial Analysis</title>
+<meta name="description" content="Free OpenCode Zen models, refreshed daily and ranked by the Artificial Analysis Intelligence Index.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta property="og:title" content="Free OpenCode Models: Ranked by Artificial Analysis">
+<meta property="og:description" content="Free OpenCode Zen models refreshed daily and ranked by the Artificial Analysis Intelligence Index.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0e11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0e11'/%3E%3Ctext x='16' y='23' font-size='18' font-family='monospace' fill='%23ffb224' text-anchor='middle'%3E01%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#ranking">Skip to ranking</a>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#atas" aria-label="Zen Gratis, back to top">
+      <span class="brand-mark" aria-hidden="true">01</span>
+      <span class="brand-text">ZEN<span class="brand-accent">GRATIS</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#ranking">Ranking</a>
+      <a href="#detail">Model detail</a>
+      <a href="#metodologi">Methodology</a>
+    </nav>
+    <p class="updated-pill"><span aria-hidden="true">●</span> <span id="updatedAt">Loading date…</span></p>
+  </div>
+</header>
+
+<main id="atas">
+  <section class="hero" data-enter aria-labelledby="judul">
+    <div class="wrap">
+      <p class="eyebrow">FRESH DATA EVERY DAY FROM OPENCODE ZEN AND ARTIFICIAL ANALYSIS</p>
+      <h1 id="judul">Free OpenCode models, <span class="hl">ranked by Artificial Analysis.</span></h1>
+      <p class="lead">Every free model in OpenCode Zen is pulled from the official endpoint, matched against the Intelligence Index on Artificial Analysis, then sorted highest score first. Models with no AA score still appear, below the scored ones.</p>
+
+      <dl class="stats" aria-label="Data summary">
+        <div><dt>Total free models</dt><dd id="statTotal">–</dd></div>
+        <div><dt>Rated by AA</dt><dd id="statRated">–</dd></div>
+        <div><dt>Not yet rated by AA</dt><dd id="statUnrated">–</dd></div>
+        <div><dt>Current number 1</dt><dd id="statTop" class="stat-top">–</dd></div>
+      </dl>
+
+      <form class="controls" id="controls" aria-label="Filter the ranking">
+        <div class="field field-grow">
+          <label for="q">Search models or IDs</label>
+          <input id="q" name="q" type="search" placeholder="e.g. deepseek, mimo, nemotron" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="onlyRated">Show</label>
+          <select id="onlyRated" name="onlyRated">
+            <option value="all">All models</option>
+            <option value="rated">Only AA-rated models</option>
+            <option value="unrated">Only unrated models</option>
+          </select>
+        </div>
+        <p class="controls-note" id="visibleCount" role="status">Loading data…</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="ranking" aria-labelledby="rankingTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="rankingTitle">Free model ranking</h2>
+        <p>Input and output price 0 on OpenCode Zen. Scores are the Artificial Analysis Intelligence Index (higher is better). Click a column heading to re-sort. Click a model name to see its detail.</p>
+      </div>
+
+      <div class="state" id="stateLoading"><p class="mono">loading data…</p></div>
+      <div class="state state-error" id="stateError" hidden>
+        <h3>Data failed to load</h3>
+        <p id="errorText">Could not read data/data.json.</p>
+        <button type="button" id="retryBtn" class="btn">Try again</button>
+      </div>
+      <div class="state" id="stateEmpty" hidden>
+        <h3>No models yet</h3>
+        <p>The data is empty. Run <code>npm run sync</code> to pull the latest data.</p>
+      </div>
+
+      <div class="table-wrapper" id="tableWrap" role="region" aria-labelledby="rankingTitle" tabindex="0" hidden>
+        <table id="planets">
+          <caption id="ranking-kap">Free OpenCode Zen models ranked by the Artificial Analysis Intelligence Index. Models without a score sit below the scored ones.</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-type="number" aria-sort="descending" id="thRank">
+                <button type="button" commandfor="planets" command="--sort" data-key="rank" aria-description="Sortable">Rank</button>
+              </th>
+              <th scope="col" data-type="text">
+                <button type="button" commandfor="planets" command="--sort" data-key="name" aria-description="Sortable">Model</button>
+              </th>
+              <th scope="col" data-type="number">
+                <button type="button" commandfor="planets" command="--sort" data-key="intelligence" aria-description="Sortable">AA Intelligence</button>
+              </th>
+              <th scope="col" data-type="number">
+                <button type="button" commandfor="planets" command="--sort" data-key="context" aria-description="Sortable">Context</button>
+              </th>
+              <th scope="col" data-type="date">
+                <button type="button" commandfor="planets" command="--sort" data-key="release" aria-description="Sortable">Release</button>
+              </th>
+              <th scope="col">Capabilities</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p class="visually-hidden" role="status" id="sortStatus"></p>
+      <noscript><p class="noscript">The ranking needs JavaScript to read the data. Sources: <a href="https://opencode.ai/zen/v1/models">OpenCode Zen</a> and <a href="https://artificialanalysis.ai/models">Artificial Analysis</a>.</p></noscript>
+    </div>
+  </section>
+
+  <section class="section section-detail" id="detail" aria-labelledby="detailTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="detailTitle">Model detail</h2>
+        <p>Pick a model from the table above. The OpenCode ID is ready to copy into your config.</p>
+      </div>
+      <div class="detail-card" id="detailCard">
+        <p class="mono" id="detailEmpty">No model selected yet. Click a model name in the table.</p>
+        <div id="detailBody" hidden>
+          <div class="detail-top">
+            <div>
+              <h3 id="dName">–</h3>
+              <p class="mono d-id"><code id="dId">–</code> <button type="button" class="btn btn-small" id="copyBtn">Copy ID</button></p>
+            </div>
+            <p class="d-score"><span id="dScore">–</span><small>AA Intelligence</small></p>
+          </div>
+          <p id="dDesc" class="d-desc"></p>
+          <p id="dDelta" class="d-delta"></p>
+          <dl class="d-facts">
+            <div><dt>Canonical ID</dt><dd id="dCanonical" class="mono">–</dd></div>
+            <div><dt>Context</dt><dd id="dContext">–</dd></div>
+            <div><dt>Output limit</dt><dd id="dOutput">–</dd></div>
+            <div><dt>Input modalities</dt><dd id="dIn">–</dd></div>
+            <div><dt>Release</dt><dd id="dRelease">–</dd></div>
+            <div><dt>Last updated</dt><dd id="dUpdated">–</dd></div>
+            <div><dt>Open weights</dt><dd id="dOpen">–</dd></div>
+            <div><dt>AA status</dt><dd id="dAa">–</dd></div>
+          </dl>
+          <p class="d-links">
+            <a id="dAaLink" href="https://artificialanalysis.ai/models" target="_blank" rel="noopener">View on Artificial Analysis</a>
+            <a href="https://opencode.ai/docs/zen/" target="_blank" rel="noopener">OpenCode Zen docs</a>
+          </p>
+          <p class="mono copy-note" id="copyNote" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-method" id="metodologi" aria-labelledby="methodTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="methodTitle">How this data is made</h2>
+        <p>Transparent about sources and limits. No invented scores.</p>
+      </div>
+      <div class="method-grid">
+        <article>
+          <h3>1. Pulled from OpenCode Zen</h3>
+          <p>A daily script reads the <a href="https://opencode.ai/zen/v1/models">Zen models endpoint</a> and keeps only chat or decision models with input and output price 0. Paid models, embeddings, images, and video are filtered out.</p>
+        </article>
+        <article>
+          <h3>2. Matched to Artificial Analysis</h3>
+          <p>Each model is matched by its Zen <code>canonical_id</code> to a model slug on <a href="https://artificialanalysis.ai/models">Artificial Analysis</a>. The score used is the Intelligence Index from the exactly matching AA model page, including the effort variant that page carries.</p>
+        </article>
+        <article>
+          <h3>3. Unrated means empty</h3>
+          <p>Models with no AA match are marked not yet rated and placed below the scored models, sorted by largest context. Models like Big Pickle have no canonical ID, so they cannot be matched safely.</p>
+        </article>
+        <article>
+          <h3>4. Refreshed every day</h3>
+          <p>GitHub Actions runs the sync daily, rewrites <code>data/data.json</code>, and commits the result when it changes. Score deltas are computed from the previous snapshot in that same file.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p><strong>ZENGRATIS</strong> <span class="muted">A ranking of free OpenCode models from Artificial Analysis data. Not an official OpenCode or Artificial Analysis site.</span></p>
+    <p class="mono footer-src">Sources: <a href="https://opencode.ai/zen/v1/models">opencode.ai/zen/v1/models</a> · <a href="https://artificialanalysis.ai/#intelligence">artificialanalysis.ai/#intelligence</a></p>
+  </div>
+</footer>
+</body>
+</html>
