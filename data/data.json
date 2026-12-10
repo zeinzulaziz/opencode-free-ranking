@@ -1,8 +1,9 @@
 {
-  "generatedAt": "2026-12-10T03:37:14.777Z",
+  "generatedAt": "2026-12-10T03:48:16.070Z",
   "sources": {
     "zen": "https://opencode.ai/zen/v1/models",
-    "artificialAnalysis": "https://artificialanalysis.ai/models"
+    "artificialAnalysis": "https://artificialanalysis.ai/api/v2/language/models/free",
+    "attribution": "https://artificialanalysis.ai/models"
   },
   "summary": {
     "total": 12,
@@ -41,11 +42,11 @@
         "slug": "muse-ember-1-1",
         "name": "Muse Ember 1.1 (Max)",
         "url": "https://artificialanalysis.ai/models/muse-ember-1-1",
-        "intelligence": 40.76129367865,
-        "effort": "max",
+        "intelligence": 41,
+        "effort": null,
         "rankAmongFree": 1
       },
-      "deltaIntelligence": 0,
+      "deltaIntelligence": 0.24,
       "isNew": false
     },
     {
@@ -76,11 +77,11 @@
         "slug": "deepseek-v4-1-flash-1017",
         "name": "DeepSeek V4.1 Flash 1017 (Max)",
         "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
-        "intelligence": 32.4041772319906,
-        "effort": "max",
+        "intelligence": 32,
+        "effort": null,
         "rankAmongFree": 2
       },
-      "deltaIntelligence": 0,
+      "deltaIntelligence": -0.4,
       "isNew": false
     },
     {
@@ -121,11 +122,11 @@
         "slug": "mimo-v2-6-flash",
         "name": "MiMo-V2.6-Flash",
         "url": "https://artificialanalysis.ai/models/mimo-v2-6-flash",
-        "intelligence": 26.8287082454669,
+        "intelligence": 27,
         "effort": null,
         "rankAmongFree": 3
       },
-      "deltaIntelligence": 0,
+      "deltaIntelligence": 0.17,
       "isNew": false
     },
     {
@@ -156,11 +157,11 @@
         "slug": "tencent-hy4-flash",
         "name": "Tencent Hy4 Flash",
         "url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
-        "intelligence": 24.3039032635036,
-        "effort": "high",
+        "intelligence": 24,
+        "effort": null,
         "rankAmongFree": 4
       },
-      "deltaIntelligence": 0,
+      "deltaIntelligence": -0.3,
       "isNew": false
     },
     {
@@ -189,11 +190,11 @@
         "slug": "nemotron-3-5-super-vl",
         "name": "Nemotron 3.5 Super VL",
         "url": "https://artificialanalysis.ai/models/nemotron-3-5-super-vl",
-        "intelligence": 13.6203422723141,
-        "effort": "high",
+        "intelligence": 14,
+        "effort": null,
         "rankAmongFree": 5
       },
-      "deltaIntelligence": 0,
+      "deltaIntelligence": 0.38,
       "isNew": false
     },
     {
@@ -220,11 +221,11 @@
         "slug": "nemotron-3-5-lightning",
         "name": "Nemotron 3.5 Lightning",
         "url": "https://artificialanalysis.ai/models/nemotron-3-5-lightning",
-        "intelligence": 5.5346663903388,
-        "effort": "max",
+        "intelligence": 6,
+        "effort": null,
         "rankAmongFree": 6
       },
-      "deltaIntelligence": 0,
+      "deltaIntelligence": 0.47,
       "isNew": false
     },
     {
