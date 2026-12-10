@@ -3,9 +3,9 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import {
-  ZEN_URL, AA_API_URL, AA_MODELS_URL,
-  isFreeChatModel, candidateAaSlugs, matchAaFromApiList,
-  rankModels, normalizeZenModel, findLostScores,
+  ZEN_URL, AA_API_URL, AA_MODELS_URL, OPENROUTER_URL,
+  isFreeChatModel, isFreeOpenRouterModel, candidateAaSlugs, matchAaFromApiList,
+  rankModels, normalizeZenModel, normalizeOpenRouterModel, findLostScores,
 } from "./lib.mjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -60,28 +60,42 @@ async function main() {
 
   const zen = await fetchJson(ZEN_URL);
   const all = Array.isArray(zen.data) ? zen.data : [];
-  const free = all.filter(isFreeChatModel).map(normalizeZenModel);
-  console.log("Free Zen models (price 0):", free.length);
+  const zenFree = all.filter(isFreeChatModel).map(normalizeZenModel);
+  console.log("Free Zen models (price 0):", zenFree.length);
+
+  const orAll = await fetchJson(OPENROUTER_URL);
+  const orList = Array.isArray(orAll.data) ? orAll.data : [];
+  const orFree = orList.filter(isFreeOpenRouterModel).map(normalizeOpenRouterModel);
+  console.log("Free OpenRouter models (:free, price 0):", orFree.length);
+
+  const entries = [
+    ...zenFree.map((model) => ({ model, raw: all.find((x) => x.id === model.id) || {} })),
+    ...orFree.map((model) => ({ model, raw: orList.find((x) => x.id === model.id) || {} })),
+  ];
+  const free = entries.map((e) => e.model);
 
   const aaItems = await fetchAaModels(aaKey);
   console.log("AA free API models read:", aaItems.length);
 
   const prev = await previousData();
-  const prevById = new Map(((prev && prev.models) || []).map((m) => [m.id, m]));
+  const prevById = new Map(((prev && prev.models) || []).map((m) => [m.key || ((m.provider || "zen") + ":" + m.id), m]));
 
-  for (const model of free) {
-    const raw = all.find((x) => x.id === model.id) || {};
-    const candidates = candidateAaSlugs({ ...raw, name: model.name });
+  for (const { model, raw } of entries) {
+    const candidates = candidateAaSlugs({
+      id: String(raw.id || model.id).replace(/:free$/, "").replace(/-free$/, ""),
+      name: model.name,
+      canonical_id: raw.canonical_id || raw.canonical_slug || model.canonicalId || "",
+    });
     const matched = matchAaFromApiList(aaItems, candidates);
     if (matched) {
-      const p = prevById.get(model.id);
+      const p = prevById.get(model.key);
       model.aa = matched;
       model.deltaIntelligence = p && p.aa && typeof p.aa.intelligence === "number"
         ? Math.round((matched.intelligence - p.aa.intelligence) * 100) / 100 : null;
       model.isNew = !p;
       console.log(model.id, "-> AA", matched.slug, matched.intelligence);
     } else {
-      model.isNew = !prevById.has(model.id);
+      model.isNew = !prevById.has(model.key);
       console.log(model.id, "-> not rated by AA yet");
     }
   }
@@ -97,12 +111,17 @@ async function main() {
   const ratedCount = ranked.filter((m) => m.aa).length;
   const out = {
     generatedAt: new Date().toISOString(),
-    sources: { zen: ZEN_URL, artificialAnalysis: AA_API_URL, attribution: AA_MODELS_URL },
+    sources: { zen: ZEN_URL, openrouter: OPENROUTER_URL, artificialAnalysis: AA_API_URL, attribution: AA_MODELS_URL },
     summary: {
       total: ranked.length,
       rated: ratedCount,
       unrated: ranked.length - ratedCount,
       topModelId: ratedCount ? ranked[0].id : null,
+      topProvider: ratedCount ? ranked[0].provider || "zen" : null,
+      byProvider: Object.fromEntries(["zen", "openrouter"].map((p) => {
+        const list = ranked.filter((m) => (m.provider || "zen") === p);
+        return [p, { total: list.length, rated: list.filter((m) => m.aa).length }];
+      })),
     },
     models: ranked,
   };

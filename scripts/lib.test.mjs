@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { slugify, isFreeChatModel, candidateAaSlugs, rankModels, findLostScores, matchAaFromApiList } from "./lib.mjs";
+import { slugify, isFreeChatModel, candidateAaSlugs, rankModels, findLostScores, matchAaFromApiList, isFreeOpenRouterModel } from "./lib.mjs";
 
 test("slugify", () => {
   assert.equal(slugify("MiMo-V2.6-Flash"), "mimo-v2-6-flash");
@@ -65,6 +65,31 @@ test("findLostScores menandai model yang masih ada tapi kehilangan skor", () => 
     { id: "c", aa: null },
   ];
   assert.deepEqual(findLostScores(prev, current), [{ id: "a", prevIntelligence: 30 }]);
+});
+
+test("isFreeOpenRouterModel: suffix :free, harga 0, output teks, bukan alias router", () => {
+  const base = { id: "google/gemma-4-31b-it:free", pricing: { prompt: "0", completion: "0" }, architecture: { modality: "text+image->text" } };
+  assert.equal(isFreeOpenRouterModel(base), true);
+  assert.equal(isFreeOpenRouterModel({ ...base, id: "~recursive/flint-latest:free" }), false);
+  assert.equal(isFreeOpenRouterModel({ ...base, pricing: { prompt: "0.0000005", completion: "0" } }), false);
+  assert.equal(isFreeOpenRouterModel({ ...base, architecture: { modality: "text+image->text+audio" } }), false);
+  assert.equal(isFreeOpenRouterModel({ ...base, id: "google/gemma-4-31b-it" }), false);
+});
+
+test("rankModels memberi peringkat terpisah per provider", () => {
+  const models = [
+    { id: "a", provider: "zen", context: 1, aa: { intelligence: 40 } },
+    { id: "b", provider: "openrouter", context: 1, aa: { intelligence: 40 } },
+    { id: "c", provider: "openrouter", context: 1, aa: { intelligence: 10 } },
+  ];
+  const byId = Object.fromEntries(rankModels(models).map((m) => [m.id, m.aa.rankAmongFree]));
+  assert.deepEqual(byId, { a: 1, b: 1, c: 2 });
+});
+
+test("findLostScores memakai key komposit provider", () => {
+  const prev = [{ id: "x:free", key: "openrouter:x:free", aa: { intelligence: 12 } }];
+  const current = [{ id: "x:free", key: "openrouter:x:free", aa: null }];
+  assert.deepEqual(findLostScores(prev, current), [{ id: "openrouter:x:free", prevIntelligence: 12 }]);
 });
 
 test("findLostScores mengabaikan model yang hilang dari Zen dan run pertama", () => {

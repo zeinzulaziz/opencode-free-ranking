@@ -5,7 +5,7 @@
   var els = {
     tbody: $("tbody"), wrap: $("tableWrap"), loading: $("stateLoading"),
     error: $("stateError"), errorText: $("errorText"), empty: $("stateEmpty"),
-    q: $("q"), onlyRated: $("onlyRated"), visibleCount: $("visibleCount"),
+    q: $("q"), onlyRated: $("onlyRated"), provider: $("providerFilter"), visibleCount: $("visibleCount"),
     updatedAt: $("updatedAt"), sortStatus: $("sortStatus"),
   };
   var collator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
@@ -47,14 +47,15 @@
     var aaCell = rated
       ? '<a class="aa-link" href="' + esc(m.aa.url) + '" target="_blank" rel="noopener">AA ↗</a>'
       : '<span class="score-sub">No AA entry</span>';
+    var providerChip = '<span class="chip">' + (m.provider === "openrouter" ? "OpenRouter" : "Zen") + '</span>';
     var newChip = m.isNew ? '<span class="chip chip-new">new</span>' : "";
     var delta = "";
     if (typeof m.deltaIntelligence === "number" && m.deltaIntelligence !== 0) {
       delta = '<span class="score-sub">' + (m.deltaIntelligence > 0 ? "▲ +" : "▼ ") + m.deltaIntelligence.toFixed(1).replace(".", ".") + " vs yesterday</span>";
     }
-    return '<tr data-id="' + esc(m.id) + '" data-name="' + esc((m.name + " " + m.id).toLowerCase()) + '" data-rated="' + (rated ? "1" : "0") + '" class="' + (rated ? "" : "is-unrated") + '">' +
+    return '<tr data-id="' + esc(m.id) + '" data-name="' + esc((m.name + " " + m.id + " " + (m.displayId || "")).toLowerCase()) + '" data-provider="' + esc(m.provider || "zen") + '" data-rated="' + (rated ? "1" : "0") + '" class="' + (rated ? "" : "is-unrated") + '">' +
       '<td class="rank-cell" data-value="' + (rated && m.aa.rankAmongFree ? m.aa.rankAmongFree : 9999) + '">' + esc(rank) + "</td>" +
-      '<td data-value="' + esc(m.name) + '"><button type="button" class="model-btn" data-select="' + esc(m.id) + '"><span class="model-name">' + esc(m.name) + '</span><span class="model-id">opencode/' + esc(m.id) + "</span></button>" + newChip + delta + "</td>" +
+      '<td data-value="' + esc(m.name) + '"><button type="button" class="model-btn" data-select="' + esc(m.id) + '"><span class="model-name">' + esc(m.name) + '</span><span class="model-id">' + esc(m.displayId || ("opencode/" + m.id)) + "</span></button> " + providerChip + newChip + delta + "</td>" +
       '<td class="score-cell" data-value="' + (rated ? score : -1) + '">' + scoreCell + '<span style="display:block;margin-top:4px">' + aaCell + "</span></td>" +
       '<td class="num" data-value="' + (m.context || 0) + '">' + fmtNum(m.context) + "</td>" +
       '<td class="date-cell" data-value="' + esc(m.releaseDate || "") + '">' + fmtDate(m.releaseDate) + "</td>" +
@@ -69,11 +70,13 @@
   function applyFilter() {
     var q = (els.q.value || "").trim().toLowerCase();
     var mode = els.onlyRated.value;
+    var providerMode = els.provider ? els.provider.value : "all";
     var visible = 0;
     Array.prototype.forEach.call(els.tbody.rows, function (tr) {
       var okQ = !q || tr.dataset.name.indexOf(q) >= 0;
       var okMode = mode === "all" || (mode === "rated" ? tr.dataset.rated === "1" : tr.dataset.rated === "0");
-      var show = okQ && okMode;
+      var okProvider = providerMode === "all" || tr.dataset.provider === providerMode;
+      var show = okQ && okMode && okProvider;
       tr.hidden = !show;
       if (show) visible++;
     });
@@ -87,7 +90,7 @@
     $("detailEmpty").hidden = true;
     $("detailBody").hidden = false;
     $("dName").textContent = m.name;
-    $("dId").textContent = "opencode/" + m.id;
+    $("dId").textContent = m.displayId || ("opencode/" + m.id);
     $("dDesc").textContent = m.description || "No description from Zen.";
     var score = scoreOf(m);
     $("dScore").textContent = score !== null ? score.toFixed(1) : "–";
@@ -106,7 +109,7 @@
     $("dUpdated").textContent = fmtDate(m.lastUpdated);
     $("dOpen").textContent = m.openWeights ? "Yes" : "No";
     $("dAa").textContent = score !== null
-      ? m.aa.name + " · rank " + m.aa.rankAmongFree + " among scored free models"
+      ? m.aa.name + " · rank " + m.aa.rankAmongFree + (m.provider === "openrouter" ? " among scored OpenRouter models" : " among scored Zen models")
       : "Not yet rated by AA";
     $("dAaLink").href = score !== null ? m.aa.url : "https://artificialanalysis.ai/models";
     $("copyNote").textContent = "";
@@ -186,6 +189,7 @@
   }
   els.q.addEventListener("input", applyFilter);
   els.onlyRated.addEventListener("change", applyFilter);
+  if (els.provider) els.provider.addEventListener("change", applyFilter);
   $("retryBtn").addEventListener("click", load);
   els.tbody.addEventListener("click", function (e) {
     var btn = e.target.closest("[data-select]");
@@ -193,7 +197,8 @@
   });
   $("copyBtn").addEventListener("click", function () {
     if (!state.selectedId) return;
-    var text = "opencode/" + state.selectedId;
+    var sel = state.models.filter(function (x) { return x.id === state.selectedId; })[0];
+    var text = sel && sel.displayId ? sel.displayId : "opencode/" + state.selectedId;
     function done() { $("copyNote").textContent = "Copied: " + text; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done, function () { $("copyNote").textContent = text; });

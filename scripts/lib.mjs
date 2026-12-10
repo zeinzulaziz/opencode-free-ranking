@@ -13,8 +13,12 @@ export function slugify(value) {
     .replace(/-{2,}/g, "-");
 }
 
+function stripDateSuffix(slug) {
+  return slug.replace(/-\d{8}$/, "");
+}
+
 function stripParamSuffix(slug) {
-  return slug.replace(/-\d+b-a\d+b$/, "").replace(/-\d+b$/, "");
+  return stripDateSuffix(slug).replace(/-\d+b-a\d+b$/, "").replace(/-\d+b$/, "");
 }
 
 export function isFreeChatModel(model) {
@@ -37,6 +41,8 @@ export function candidateAaSlugs(model) {
   if (modelPart) {
     push(modelPart);
     push(creator + "-" + modelPart);
+    push(stripDateSuffix(slugify(modelPart)));
+    if (creator) push(creator + "-" + stripDateSuffix(slugify(modelPart)));
     push(stripParamSuffix(slugify(modelPart)));
     if (creator) push(creator + "-" + stripParamSuffix(slugify(modelPart)));
   }
@@ -75,27 +81,39 @@ export function matchAaFromApiList(items, candidates) {
 }
 
 export function rankModels(models) {
-  const rated = models
-    .filter((x) => x.aa && typeof x.aa.intelligence === "number")
-    .sort((a, b) => b.aa.intelligence - a.aa.intelligence);
+  const providerOf = (x) => x.provider || "zen";
+  const ratedAll = models.filter((x) => x.aa && typeof x.aa.intelligence === "number");
+  const byProvider = new Map();
+  for (const x of ratedAll) {
+    const p = providerOf(x);
+    if (!byProvider.has(p)) byProvider.set(p, []);
+    byProvider.get(p).push(x);
+  }
+  for (const list of byProvider.values()) {
+    list.sort((a, b) => b.aa.intelligence - a.aa.intelligence);
+    list.forEach((x, i) => { x.aa.rankAmongFree = i + 1; });
+  }
+  const tieBreak = (a, b) =>
+    providerOf(a).localeCompare(providerOf(b)) || String(a.id).localeCompare(String(b.id));
+  const rated = [...ratedAll].sort((a, b) => b.aa.intelligence - a.aa.intelligence || tieBreak(a, b));
   const unrated = models
     .filter((x) => !(x.aa && typeof x.aa.intelligence === "number"))
-    .sort((a, b) => (b.context || 0) - (a.context || 0));
-  rated.forEach((x, i) => { x.aa.rankAmongFree = i + 1; });
+    .sort((a, b) => (b.context || 0) - (a.context || 0) || tieBreak(a, b));
   return [...rated, ...unrated];
 }
 
 
 export function findLostScores(prevModels, currentModels) {
-  const currentById = new Map((currentModels || []).map((m) => [m.id, m]));
+  const keyOf = (m) => m.key || m.id;
+  const currentById = new Map((currentModels || []).map((m) => [keyOf(m), m]));
   const lost = [];
   for (const prev of prevModels || []) {
     const prevScore = prev.aa && typeof prev.aa.intelligence === "number" ? prev.aa.intelligence : null;
     if (prevScore === null) continue;
-    const current = currentById.get(prev.id);
+    const current = currentById.get(keyOf(prev));
     if (!current) continue;
     const currentScore = current.aa && typeof current.aa.intelligence === "number" ? current.aa.intelligence : null;
-    if (currentScore === null) lost.push({ id: prev.id, prevIntelligence: prevScore });
+    if (currentScore === null) lost.push({ id: keyOf(prev), prevIntelligence: prevScore });
   }
   return lost;
 }
@@ -105,6 +123,10 @@ export function normalizeZenModel(model) {
   const modalities = model.modalities || {};
   return {
     id: model.id,
+    key: "zen:" + model.id,
+    provider: "zen",
+    providerId: model.id,
+    displayId: "opencode/" + model.id,
     name: model.name || model.id,
     description: model.description || "",
     canonicalId: model.canonical_id || null,
@@ -119,6 +141,54 @@ export function normalizeZenModel(model) {
     structuredOutput: Boolean(caps.structured_output),
     releaseDate: model.release_date || null,
     lastUpdated: model.last_updated || null,
+    aa: null,
+    deltaIntelligence: null,
+    isNew: false,
+  };
+}
+
+export const OPENROUTER_URL = "https://openrouter.ai/api/v1/models";
+
+export function isFreeOpenRouterModel(model) {
+  if (!model || typeof model.id !== "string") return false;
+  if (model.id.startsWith("~")) return false;
+  if (!model.id.endsWith(":free")) return false;
+  const pricing = model.pricing || {};
+  const prompt = Number(pricing.prompt);
+  const completion = Number(pricing.completion);
+  if (!Number.isFinite(prompt) || !Number.isFinite(completion)) return false;
+  if (prompt !== 0 || completion !== 0) return false;
+  const modality = (model.architecture && model.architecture.modality) || "";
+  const output = modality.split("->")[1] || "";
+  return output === "text";
+}
+
+export function normalizeOpenRouterModel(model) {
+  const modality = (model.architecture && model.architecture.modality) || "";
+  const parts = modality.split("->");
+  const inputs = parts[0] ? parts[0].split("+").filter(Boolean) : [];
+  const params = model.supported_parameters || [];
+  const releaseDate = model.created ? new Date(model.created * 1000).toISOString().slice(0, 10) : null;
+  return {
+    id: model.id,
+    key: "openrouter:" + model.id,
+    provider: "openrouter",
+    providerId: model.id,
+    displayId: "openrouter/" + model.id,
+    name: model.name || model.id,
+    description: model.description || "",
+    canonicalId: model.canonical_slug || null,
+    family: null,
+    openWeights: Boolean(model.is_open_weight),
+    context: model.context_length || 0,
+    outputLimit: 0,
+    inputModalities: inputs,
+    outputModalities: ["text"],
+    reasoning: params.includes("reasoning"),
+    tools: params.includes("tools"),
+    structuredOutput: params.includes("response_format") || params.includes("structured_outputs"),
+    releaseDate,
+    lastUpdated: null,
     aa: null,
     deltaIntelligence: null,
     isNew: false,

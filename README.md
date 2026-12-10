@@ -13,6 +13,12 @@ Intelligence Index on Artificial Analysis, and shows them as a ranking.
   without it the sync refuses to run. Page scraping is deliberately not used: the AA
   Terms of Use prohibit automated scraping and require attribution for API use, which
   this site provides in its footer.
+- Free OpenRouter models are fetched the same way from the public
+  `https://openrouter.ai/api/v1/models` endpoint (ids ending in `:free` with
+  prompt and completion price 0 and text output). They are listed as separate
+  rows per provider, so the same underlying model can appear once for Zen and
+  once for OpenRouter, with a provider filter on the page. Ranks are computed
+  per provider.
 - Results go to `data/data.json` (scored models sorted descending, unrated models below
   them by largest context, plus the delta from the previous snapshot).
 - `index.html` + `assets/` only read that JSON. No server, no dependencies.

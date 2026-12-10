@@ -52,6 +52,14 @@
           <input id="q" name="q" type="search" placeholder="e.g. deepseek, mimo, nemotron" autocomplete="off">
         </div>
         <div class="field">
+          <label for="providerFilter">Provider</label>
+          <select id="providerFilter" name="providerFilter">
+            <option value="all">All providers</option>
+            <option value="zen">OpenCode Zen</option>
+            <option value="openrouter">OpenRouter</option>
+          </select>
+        </div>
+        <div class="field">
           <label for="onlyRated">Show</label>
           <select id="onlyRated" name="onlyRated">
             <option value="all">All models</option>
@@ -160,7 +168,7 @@
       <div class="method-grid">
         <article>
           <h3>1. Pulled from OpenCode Zen</h3>
-          <p>A daily script reads the <a href="https://opencode.ai/zen/v1/models">Zen models endpoint</a> and keeps only chat or decision models with input and output price 0. Paid models, embeddings, images, and video are filtered out.</p>
+          <p>A daily script reads the <a href="https://opencode.ai/zen/v1/models">Zen models endpoint</a> and keeps only chat or decision models with input and output price 0. Paid models, embeddings, images, and video are filtered out. Free OpenRouter models (ids ending in :free with price 0) are listed as separate rows, and the provider filter above switches between Zen and OpenRouter. The same underlying model may appear once per provider.</p>
         </article>
         <article>
           <h3>2. Matched to Artificial Analysis</h3>
