@@ -92,25 +92,25 @@
 
       <div class="table-wrapper" id="tableWrap" role="region" aria-labelledby="rankingTitle" tabindex="0" hidden>
         <table id="planets">
-          <caption id="ranking-kap">Free OpenCode Zen and OpenRouter models ranked by the Artificial Analysis Intelligence Index. Models without a score sit below the scored ones.</caption>
+          <caption id="ranking-kap">Free OpenCode Zen and OpenRouter models ranked by the Artificial Analysis Intelligence Index. Models without a score sit below the scored ones. Capabilities list enabled features only.</caption>
           <thead>
             <tr>
-              <th scope="col" data-type="number" aria-sort="descending" id="thRank">
+              <th scope="col" class="col-rank" data-type="number" aria-sort="descending" id="thRank">
                 <button type="button" commandfor="planets" command="--sort" data-key="rank" aria-description="Sortable">Rank</button>
               </th>
-              <th scope="col" data-type="text">
+              <th scope="col" class="col-model" data-type="text">
                 <button type="button" commandfor="planets" command="--sort" data-key="name" aria-description="Sortable">Model</button>
               </th>
-              <th scope="col" data-type="number">
-                <button type="button" commandfor="planets" command="--sort" data-key="intelligence" aria-description="Sortable">AA Intelligence</button>
+              <th scope="col" class="col-score" data-type="number">
+                <button type="button" commandfor="planets" command="--sort" data-key="intelligence" aria-description="Sortable">AA score</button>
               </th>
-              <th scope="col" data-type="number">
+              <th scope="col" class="col-context" data-type="number">
                 <button type="button" commandfor="planets" command="--sort" data-key="context" aria-description="Sortable">Context</button>
               </th>
-              <th scope="col" data-type="date">
+              <th scope="col" class="col-release" data-type="date">
                 <button type="button" commandfor="planets" command="--sort" data-key="release" aria-description="Sortable">Release</button>
               </th>
-              <th scope="col">Capabilities</th>
+              <th scope="col" class="col-caps">Capabilities</th>
             </tr>
           </thead>
           <tbody id="tbody"></tbody>

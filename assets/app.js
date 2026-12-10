@@ -24,16 +24,32 @@
   }
   function scoreOf(m) { return m.aa && typeof m.aa.intelligence === "number" ? m.aa.intelligence : null; }
 
-  function capBadges(m) {
-    var caps = [];
-    caps.push({ label: "reasoning", on: m.reasoning });
-    caps.push({ label: "tools", on: m.tools });
-    caps.push({ label: "vision", on: (m.inputModalities || []).some(function (x) { return x.indexOf("image") >= 0; }) });
-    caps.push({ label: "audio", on: (m.inputModalities || []).some(function (x) { return x.indexOf("audio") >= 0; }) });
-    caps.push({ label: "structured", on: m.structuredOutput });
-    return caps.map(function (c) {
-      return '<span class="cap' + (c.on ? " on" : "") + '">' + (c.on ? "✓ " : "") + esc(c.label) + "</span>";
-    }).join("");
+  function fmtCtx(n) {
+    if (!n) return "–";
+    if (n >= 1e6) return (n / 1e6).toFixed(2).replace(/\.?0+$/, "") + "M";
+    if (n >= 1e3) return Math.round(n / 1e3) + "K";
+    return String(n);
+  }
+
+  function capStates(m) {
+    var mods = m.inputModalities || [];
+    return [
+      { label: "reasoning", on: !!m.reasoning },
+      { label: "tools", on: !!m.tools },
+      { label: "vision", on: mods.some(function (x) { return x.indexOf("image") >= 0; }) },
+      { label: "audio", on: mods.some(function (x) { return x.indexOf("audio") >= 0; }) },
+      { label: "structured", on: !!m.structuredOutput }
+    ];
+  }
+
+  function capsHtml(m) {
+    var states = capStates(m);
+    var on = states.filter(function (c) { return c.on; });
+    var title = states.map(function (c) { return c.label + ": " + (c.on ? "yes" : "no"); }).join(" · ");
+    var body = on.length
+      ? esc(on.map(function (c) { return c.label; }).join(", "))
+      : "none";
+    return '<span class="caps" title="' + esc(title) + '">' + body + "</span>";
   }
 
   function rowHtml(m) {
@@ -41,25 +57,28 @@
     var rated = score !== null;
     var pct = rated && state.maxScore ? Math.max(4, Math.round((score / state.maxScore) * 100)) : 0;
     var rank = rated && m.aa.rankAmongFree ? "#" + m.aa.rankAmongFree : "–";
-    var scoreCell = rated
-      ? '<span class="score-num">' + score.toFixed(1) + '</span><span class="score-bar" aria-hidden="true"><span class="score-fill" style="display:block;width:' + pct + '%"></span></span><span class="score-sub">effort ' + esc(m.aa.effort || "default") + "</span>"
-      : '<span class="score-num none">Not rated yet</span>';
-    var aaCell = rated
-      ? '<a class="aa-link" href="' + esc(m.aa.url) + '" target="_blank" rel="noopener">AA ↗</a>'
-      : '<span class="score-sub">No AA entry</span>';
-    var providerChip = '<span class="chip">' + (m.provider === "openrouter" ? "OpenRouter" : "Zen") + '</span>';
-    var newChip = m.isNew ? '<span class="chip chip-new">new</span>' : "";
     var delta = "";
-    if (typeof m.deltaIntelligence === "number" && m.deltaIntelligence !== 0) {
-      delta = '<span class="score-sub">' + (m.deltaIntelligence > 0 ? "▲ +" : "▼ ") + m.deltaIntelligence.toFixed(1).replace(".", ".") + " vs yesterday</span>";
+    if (rated && typeof m.deltaIntelligence === "number" && m.deltaIntelligence !== 0) {
+      var up = m.deltaIntelligence > 0;
+      delta = '<span class="score-delta' + (up ? "" : " down") + '" title="Change since the previous snapshot">' + (up ? "▲" : "▼") + " " + Math.abs(m.deltaIntelligence).toFixed(1) + "</span>";
     }
+    var scoreWrap = rated
+      ? '<span class="score-wrap"><span class="score-line"><span class="score-num">' + score.toFixed(1) + "</span>" +
+        '<span class="score-meter" aria-hidden="true"><span class="score-meter-fill" style="width:' + pct + '%"></span></span>' + delta +
+        '<a class="aa-link" href="' + esc(m.aa.url) + '" target="_blank" rel="noopener" aria-label="Open the Artificial Analysis page for ' + esc(m.name) + '">AA ↗</a></span></span>'
+      : '<span class="score-wrap"><span class="score-line"><span class="score-num none">Not rated yet</span></span></span>';
+    var isOpenRouter = m.provider === "openrouter";
+    var providerChip = '<span class="chip chip-provider"><span class="dot' + (isOpenRouter ? " dot-openrouter" : "") + '" aria-hidden="true"></span>' + (isOpenRouter ? "OpenRouter" : "Zen") + "</span>";
+    var newChip = m.isNew ? '<span class="chip chip-new">new</span>' : "";
     return '<tr data-id="' + esc(m.id) + '" data-name="' + esc((m.name + " " + m.id + " " + (m.displayId || "")).toLowerCase()) + '" data-provider="' + esc(m.provider || "zen") + '" data-rated="' + (rated ? "1" : "0") + '" class="' + (rated ? "" : "is-unrated") + '">' +
       '<td class="rank-cell" data-value="' + (rated && m.aa.rankAmongFree ? m.aa.rankAmongFree : 9999) + '">' + esc(rank) + "</td>" +
-      '<td data-value="' + esc(m.name) + '"><button type="button" class="model-btn" data-select="' + esc(m.id) + '"><span class="model-name">' + esc(m.name) + '</span><span class="model-id">' + esc(m.displayId || ("opencode/" + m.id)) + "</span></button> " + providerChip + newChip + delta + "</td>" +
-      '<td class="score-cell" data-value="' + (rated ? score : -1) + '">' + scoreCell + '<span style="display:block;margin-top:4px">' + aaCell + "</span></td>" +
-      '<td class="num" data-value="' + (m.context || 0) + '">' + fmtNum(m.context) + "</td>" +
-      '<td class="date-cell" data-value="' + esc(m.releaseDate || "") + '">' + fmtDate(m.releaseDate) + "</td>" +
-      '<td>' + capBadges(m) + "</td></tr>";
+      '<td class="model-cell" data-value="' + esc(m.name) + '"><button type="button" class="model-btn" data-select="' + esc(m.id) + '">' +
+      '<span class="model-line"><span class="model-name">' + esc(m.name) + "</span>" + newChip + "</span>" +
+      '<span class="model-meta"><span class="model-id">' + esc(m.displayId || ("opencode/" + m.id)) + "</span>" + providerChip + "</span></button></td>" +
+      '<td class="score-cell" data-label="AA score" data-value="' + (rated ? score : -1) + '">' + scoreWrap + "</td>" +
+      '<td class="ctx-cell" data-label="Context" data-value="' + (m.context || 0) + '"><span class="ctx">' + fmtCtx(m.context) + "</span></td>" +
+      '<td class="date-cell" data-label="Release" data-value="' + esc(m.releaseDate || "") + '"><span class="date">' + fmtDate(m.releaseDate) + "</span></td>" +
+      '<td class="caps-cell" data-label="Capabilities">' + capsHtml(m) + "</td></tr>";
   }
 
   function render() {
@@ -109,7 +128,7 @@
     $("dUpdated").textContent = fmtDate(m.lastUpdated);
     $("dOpen").textContent = m.openWeights ? "Yes" : "No";
     $("dAa").textContent = score !== null
-      ? m.aa.name + " · rank " + m.aa.rankAmongFree + (m.provider === "openrouter" ? " among scored OpenRouter models" : " among scored Zen models")
+      ? m.aa.name + " · rank " + m.aa.rankAmongFree + (m.provider === "openrouter" ? " among scored OpenRouter models" : " among scored Zen models") + (m.aa.effort ? " · effort " + m.aa.effort : "")
       : "Not yet rated by AA";
     $("dAaLink").href = score !== null ? m.aa.url : "https://artificialanalysis.ai/models";
     var providerLink = $("dProviderLink");
