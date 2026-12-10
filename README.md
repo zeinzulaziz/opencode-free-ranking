@@ -1,4 +1,4 @@
-# ZENGRATIS: Free OpenCode Model Ranking
+# ZENFREE: Free OpenCode Model Ranking
 
 A static site that collects free OpenCode Zen models every day, compares them with the
 Intelligence Index on Artificial Analysis, and shows them as a ranking.

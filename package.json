@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Ranking model gratis OpenCode Zen menurut Intelligence Index Artificial Analysis, diperbarui tiap hari.",
+  "description": "Daily ranking of free OpenCode Zen models by the Artificial Analysis Intelligence Index.",
   "scripts": {
     "sync": "node scripts/sync.mjs",
     "test": "node --test scripts/lib.test.mjs",

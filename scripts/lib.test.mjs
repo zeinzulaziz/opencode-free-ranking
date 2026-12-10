@@ -20,7 +20,7 @@ test("isFreeChatModel only price 0 and chat/decision type", () => {
   assert.equal(isFreeChatModel(decision), true);
 });
 
-test("candidateAaSlugs memuat kandidat canonical dan creator", () => {
+test("candidateAaSlugs includes canonical and creator candidates", () => {
   const c = candidateAaSlugs({ id: "hy4-flash-free", name: "Hy4 Flash Free", canonical_id: "tencent/hy4-flash" });
   assert.ok(c.includes("hy4-flash"));
   assert.ok(c.includes("tencent-hy4-flash"));
@@ -28,7 +28,7 @@ test("candidateAaSlugs memuat kandidat canonical dan creator", () => {
   assert.ok(n.includes("nemotron-3-5-super-vl"));
 });
 
-test("extractAaIntelligence membaca objek model yang slugnya sama persis", () => {
+test("extractAaIntelligence reads the model object with the exact slug", () => {
   const uuid = "77d3633a-0341-4326-965b-6dd3fc23cb55";
   const html = '\\"id\\":\\"' + uuid + '\\",\\"slug\\":\\"muse-ember-1-1\\",\\"name\\":\\"Muse Ember 1.1 (Max)\\",\\"effort\\":{\\"slug\\":\\"max\\"},\\"intelligenceIndex\\":40.7613,\\"x\\":1';
   const hit = extractAaIntelligence(html, "muse-ember-1-1");
@@ -37,7 +37,7 @@ test("extractAaIntelligence membaca objek model yang slugnya sama persis", () =>
   assert.equal(extractAaIntelligence(html, "model-lain"), null);
 });
 
-test("rankModels: rated di atas menurut skor, unrated di bawah menurut context", () => {
+test("rankModels: rated on top by score, unrated below by context", () => {
   const models = [
     { id: "a", context: 100, aa: null },
     { id: "b", context: 10, aa: { intelligence: 20 } },

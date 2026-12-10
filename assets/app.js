@@ -47,7 +47,7 @@
     var aaCell = rated
       ? '<a class="aa-link" href="' + esc(m.aa.url) + '" target="_blank" rel="noopener">AA ↗</a>'
       : '<span class="score-sub">No AA entry</span>';
-    var newChip = m.isNew ? '<span class="chip chip-new">baru masuk</span>' : "";
+    var newChip = m.isNew ? '<span class="chip chip-new">new</span>' : "";
     var delta = "";
     if (typeof m.deltaIntelligence === "number" && m.deltaIntelligence !== 0) {
       delta = '<span class="score-sub">' + (m.deltaIntelligence > 0 ? "▲ +" : "▼ ") + m.deltaIntelligence.toFixed(1).replace(".", ".") + " vs yesterday</span>";
