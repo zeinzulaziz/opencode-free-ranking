@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T04:28:29.508Z",
+  "generatedAt": "2026-12-10T04:29:23.614Z",
   "sources": {
     "zen": "https://opencode.ai/zen/v1/models",
     "openrouter": "https://openrouter.ai/api/v1/models",
@@ -8,8 +8,8 @@
   },
   "summary": {
     "total": 22,
-    "rated": 10,
-    "unrated": 12,
+    "rated": 12,
+    "unrated": 10,
     "topModelId": "meta/muse-ember-1.1:free",
     "topProvider": "openrouter",
     "byProvider": {
@@ -19,7 +19,7 @@
       },
       "openrouter": {
         "total": 10,
-        "rated": 4
+        "rated": 6
       }
     }
   },
@@ -60,8 +60,8 @@
         "effort": null,
         "rankAmongFree": 1
       },
-      "deltaIntelligence": null,
-      "isNew": true
+      "deltaIntelligence": 0,
+      "isNew": false
     },
     {
       "id": "muse-ember-1.1-free",
@@ -265,8 +265,8 @@
         "effort": null,
         "rankAmongFree": 2
       },
-      "deltaIntelligence": null,
-      "isNew": true
+      "deltaIntelligence": 0,
+      "isNew": false
     },
     {
       "id": "nemotron-3.5-super-vl-free",
@@ -337,8 +337,8 @@
         "effort": null,
         "rankAmongFree": 3
       },
-      "deltaIntelligence": null,
-      "isNew": true
+      "deltaIntelligence": 0,
+      "isNew": false
     },
     {
       "id": "nvidia/nemotron-3.5-lightning:free",
@@ -372,8 +372,8 @@
         "effort": null,
         "rankAmongFree": 4
       },
-      "deltaIntelligence": null,
-      "isNew": true
+      "deltaIntelligence": 0,
+      "isNew": false
     },
     {
       "id": "nemotron-3.5-lightning-free",
@@ -408,6 +408,80 @@
         "rankAmongFree": 6
       },
       "deltaIntelligence": 0,
+      "isNew": false
+    },
+    {
+      "id": "google/gemma-4-26b-a4b-it:free",
+      "key": "openrouter:google/gemma-4-26b-a4b-it:free",
+      "provider": "openrouter",
+      "providerId": "google/gemma-4-26b-a4b-it:free",
+      "displayId": "openrouter/google/gemma-4-26b-a4b-it:free",
+      "name": "Google: Gemma 4 26B A4B  (free)",
+      "description": "Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts (MoE) model from Google DeepMind. Despite 25.2B total parameters, only 3.8B activate per token during inference — delivering near-31B quality at...",
+      "canonicalId": "google/gemma-4-26b-a4b-it-20260403",
+      "family": null,
+      "openWeights": true,
+      "context": 262144,
+      "outputLimit": 0,
+      "inputModalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tools": true,
+      "structuredOutput": true,
+      "releaseDate": "2026-04-03",
+      "lastUpdated": null,
+      "aa": {
+        "slug": "gemma-4-26b-a4b",
+        "name": "Gemma 4 26B A4B (Reasoning)",
+        "url": "https://artificialanalysis.ai/models/gemma-4-26b-a4b",
+        "intelligence": 4,
+        "effort": null,
+        "rankAmongFree": 5
+      },
+      "deltaIntelligence": null,
+      "isNew": false
+    },
+    {
+      "id": "google/gemma-4-31b-it:free",
+      "key": "openrouter:google/gemma-4-31b-it:free",
+      "provider": "openrouter",
+      "providerId": "google/gemma-4-31b-it:free",
+      "displayId": "openrouter/google/gemma-4-31b-it:free",
+      "name": "Google: Gemma 4 31B (free)",
+      "description": "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output. Features a 256K token context window, configurable thinking/reasoning mode, native function...",
+      "canonicalId": "google/gemma-4-31b-it-20260402",
+      "family": null,
+      "openWeights": true,
+      "context": 262144,
+      "outputLimit": 0,
+      "inputModalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tools": true,
+      "structuredOutput": true,
+      "releaseDate": "2026-04-02",
+      "lastUpdated": null,
+      "aa": {
+        "slug": "gemma-4-31b",
+        "name": "Gemma 4 31B (Reasoning)",
+        "url": "https://artificialanalysis.ai/models/gemma-4-31b",
+        "intelligence": 4,
+        "effort": null,
+        "rankAmongFree": 6
+      },
+      "deltaIntelligence": null,
       "isNew": false
     },
     {
@@ -496,67 +570,7 @@
       "lastUpdated": null,
       "aa": null,
       "deltaIntelligence": null,
-      "isNew": true
-    },
-    {
-      "id": "google/gemma-4-26b-a4b-it:free",
-      "key": "openrouter:google/gemma-4-26b-a4b-it:free",
-      "provider": "openrouter",
-      "providerId": "google/gemma-4-26b-a4b-it:free",
-      "displayId": "openrouter/google/gemma-4-26b-a4b-it:free",
-      "name": "Google: Gemma 4 26B A4B  (free)",
-      "description": "Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts (MoE) model from Google DeepMind. Despite 25.2B total parameters, only 3.8B activate per token during inference — delivering near-31B quality at...",
-      "canonicalId": "google/gemma-4-26b-a4b-it-20260403",
-      "family": null,
-      "openWeights": true,
-      "context": 262144,
-      "outputLimit": 0,
-      "inputModalities": [
-        "text",
-        "image",
-        "video"
-      ],
-      "outputModalities": [
-        "text"
-      ],
-      "reasoning": true,
-      "tools": true,
-      "structuredOutput": true,
-      "releaseDate": "2026-04-03",
-      "lastUpdated": null,
-      "aa": null,
-      "deltaIntelligence": null,
-      "isNew": true
-    },
-    {
-      "id": "google/gemma-4-31b-it:free",
-      "key": "openrouter:google/gemma-4-31b-it:free",
-      "provider": "openrouter",
-      "providerId": "google/gemma-4-31b-it:free",
-      "displayId": "openrouter/google/gemma-4-31b-it:free",
-      "name": "Google: Gemma 4 31B (free)",
-      "description": "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output. Features a 256K token context window, configurable thinking/reasoning mode, native function...",
-      "canonicalId": "google/gemma-4-31b-it-20260402",
-      "family": null,
-      "openWeights": true,
-      "context": 262144,
-      "outputLimit": 0,
-      "inputModalities": [
-        "text",
-        "image",
-        "video"
-      ],
-      "outputModalities": [
-        "text"
-      ],
-      "reasoning": true,
-      "tools": true,
-      "structuredOutput": true,
-      "releaseDate": "2026-04-02",
-      "lastUpdated": null,
-      "aa": null,
-      "deltaIntelligence": null,
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "liquid/lfm-3-1.7b:free",
@@ -584,7 +598,7 @@
       "lastUpdated": null,
       "aa": null,
       "deltaIntelligence": null,
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "recursive/flint-v1.1:free",
@@ -612,7 +626,7 @@
       "lastUpdated": null,
       "aa": null,
       "deltaIntelligence": null,
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "flint-v1.1-free",
@@ -699,7 +713,7 @@
       "lastUpdated": null,
       "aa": null,
       "deltaIntelligence": null,
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "big-pickle",
