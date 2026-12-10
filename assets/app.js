@@ -181,8 +181,14 @@
 
   function load() {
     els.loading.hidden = false; els.error.hidden = true; els.wrap.hidden = true; els.empty.hidden = true;
-    fetch("data/data.json", { cache: "no-cache" })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    // Data sudah inline di index.html hasil build, jadi tidak ada request tambahan.
+    // Fetch hanya cadangan saat template mentah dibuka langsung.
+    var inline = window.__ZENFREE_DATA__;
+    var hasInline = !!(inline && Array.isArray(inline.models));
+    var source = hasInline
+      ? Promise.resolve(inline)
+      : fetch("data/data.json").then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+    source
       .then(function (data) {
         state.models = Array.isArray(data.models) ? data.models : [];
         state.maxScore = state.models.reduce(function (mx, m) { var s = scoreOf(m); return s !== null && s > mx ? s : mx; }, 0);
@@ -203,7 +209,9 @@
       })
       .catch(function (e) {
         els.loading.hidden = true; els.error.hidden = false;
-        els.errorText.textContent = "Could not read data/data.json (" + e.message + "). Reload the page or run npm run sync.";
+        els.errorText.textContent = hasInline
+          ? "Could not render the inline data (" + e.message + "). Reload the page."
+          : "Could not read data/data.json (" + e.message + "). Reload the page or run npm run sync.";
         els.visibleCount.textContent = "Failed to load data";
       });
   }

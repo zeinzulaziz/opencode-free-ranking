@@ -21,7 +21,11 @@ Intelligence Index on Artificial Analysis, and shows them as a ranking.
   per provider.
 - Results go to `data/data.json` (scored models sorted descending, unrated models below
   them by largest context, plus the delta from the previous snapshot).
-- `index.html` + `assets/` only read that JSON. No server, no dependencies.
+- The same sync then builds `index.html`: one self-contained file with the CSS, the data,
+  and the client script inlined. A visit is a single request, so the table no longer waits
+  on a chain of HTML → JS → JSON. Sources live in `index.template.html`,
+  `assets/styles.css`, and `assets/app.js`; only the generated `index.html` is served.
+  No server, no dependencies.
 
 ## Data sources, attribution, and terms
 
@@ -74,20 +78,23 @@ Intelligence Index on Artificial Analysis, and shows them as a ranking.
 
 ```bash
 export AA_API_KEY="your-free-aa-api-key"  # keep secret; never commit it
-npm run sync    # pull fresh data into data/data.json
-npm test        # unit tests (slug, free filter, AA API matching, ranking)
-npm run serve   # http://localhost:4173
+npm run sync    # pull fresh data into data/data.json, then rebuild index.html
+npm run build   # rebuild index.html only (after editing the template, CSS, or JS)
+npm test        # unit tests (slug, free filter, AA API matching, ranking, build)
+npm run serve   # build, then serve http://localhost:4173
 ```
 
-You can skip `npm run serve` and use any static server. Opening the file directly
-(`file://`) cannot read `data.json` because of browser policy.
+Edit `index.template.html`, `assets/styles.css`, and `assets/app.js`. `index.html` is
+generated: `npm run build` overwrites it, so anything typed there directly is lost.
+The built page also works when opened straight from disk (`file://`), because the data
+travels inside the file.
 
 ## Deploy and daily updates
 
 1. Push this repo to GitHub.
 2. Enable GitHub Actions. The `.github/workflows/daily-sync.yml` workflow runs daily at
-   17:00 UTC (00:00 Jakarta time), runs sync + tests, then commits `data/data.json` when
-   it changes. It can also be run manually from the Actions tab.
+   17:00 UTC (00:00 Jakarta time), runs sync + tests, then commits `data/data.json` and the
+   rebuilt `index.html` when they change. It can also be run manually from the Actions tab.
 3. For hosting, enable GitHub Pages from the same branch (Settings, Pages, deploy from
    branch `main`, root folder), or host this folder on Vercel/Netlify as-is.
 

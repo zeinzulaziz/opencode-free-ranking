@@ -7,6 +7,7 @@ import {
   isFreeChatModel, isFreeOpenRouterModel, candidateAaSlugs, matchAaFromApiList,
   rankModels, normalizeZenModel, normalizeOpenRouterModel, findLostScores,
 } from "./lib.mjs";
+import { buildPage } from "./build.mjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const OUT = path.join(ROOT, "data", "data.json");
@@ -128,6 +129,8 @@ async function main() {
   await mkdir(path.dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(out, null, 2) + "\n", "utf8");
   console.log("Wrote", OUT, "| total", out.summary.total, "rated", out.summary.rated);
+  const page = await buildPage();
+  console.log("Wrote index.html |", page.bytes, "bytes |", page.models, "models inline");
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

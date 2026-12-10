@@ -25,15 +25,15 @@ jobs:
         env:
           AA_API_KEY: ${{ secrets.AA_API_KEY }}
       - name: Run tests
-        run: node --test scripts/lib.test.mjs
-      - name: Commit data when it changed
+        run: node --test scripts/*.test.mjs
+      - name: Commit data and page when they changed
         run: |
-          if git diff --quiet -- data/data.json; then
+          if git diff --quiet -- data/data.json index.html; then
             echo "No data changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/data.json
+          git add data/data.json index.html
           git commit -m "data: daily sync $(date -u +%Y-%m-%d)"
           git push

@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- GENERATED FILE: built from index.template.html by `npm run build`. Edit the template and rebuild, not this file. -->
 <html lang="en" data-type="software" data-ground="dark">
 <head>
 <meta charset="utf-8">
@@ -12,8 +13,197 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b0e11">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0e11'/%3E%3Ctext x='16' y='23' font-size='18' font-family='monospace' fill='%23ffb224' text-anchor='middle'%3E01%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css">
-<script src="assets/app.js" defer></script>
+<style>:root{
+  --bg:#0b0e11; --bg2:#10151a; --panel:#12181e; --panel2:#161e26;
+  --ink:#e9edf1; --muted:#9aa7b4; --line:#26313c; --line2:#1c252e;
+  --amber:#ffb224; --green:#43c98a; --red:#ff7a59; --blue:#6cb6ff;
+  --radius:8px; --wrap:1180px;
+  --font: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono: ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
+button,input,select{font:inherit;color:inherit}
+button,a[href],label[for],select,input[type="search"]{cursor:pointer}
+input[type="search"]{cursor:text}
+button:disabled{cursor:not-allowed;opacity:.5}
+.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:60;background:var(--amber);color:#14100a;font-weight:700;padding:10px 16px;border-radius:6px}
+.skip-link:focus{top:12px}
+.mono,code{font-family:var(--mono)}
+
+.topbar{position:sticky;top:0;z-index:40;background:rgba(11,14,17,.94);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:28px;min-height:60px;flex-wrap:wrap;padding-block:8px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:.02em}
+.brand-mark{background:var(--amber);color:#14100a;font-family:var(--mono);font-weight:800;font-size:14px;padding:4px 8px;border-radius:5px}
+.brand-accent{color:var(--amber)}
+.topbar nav{display:flex;gap:20px;flex-wrap:wrap}
+.topbar nav a{color:var(--muted);text-decoration:none;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.topbar nav a:hover{color:var(--ink)}
+.updated-pill{margin:0 0 0 auto;font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.updated-pill span[aria-hidden]{color:var(--green)}
+
+.hero{border-bottom:1px solid var(--line2);padding:56px 0 40px;background:radial-gradient(900px 380px at 85% -10%,#2a2113 0%,var(--bg) 60%)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--amber);margin:0 0 16px}
+h1{font-size:clamp(32px,5.2vw,58px);line-height:1.08;margin:0 0 18px;max-width:18ch;font-weight:850;letter-spacing:-.02em}
+h1 .hl{color:var(--amber)}
+.lead{color:var(--muted);font-size:18px;max-width:62ch;margin:0 0 30px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 30px}
+.stats>div{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.stats dt{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.stats dd{margin:0;font-size:30px;font-weight:800;font-family:var(--mono)}
+.stats dd.stat-top{font-size:18px;line-height:1.3;padding-top:6px}
+
+.controls{display:flex;gap:16px;align-items:end;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field-grow{flex:1 1 280px}
+.field label{font-size:13px;font-weight:600;color:var(--muted)}
+.field input,.field select{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-height:48px;color:var(--ink)}
+.field input::placeholder{color:#6b7a89}
+.controls-note{margin:0;font-family:var(--mono);font-size:13px;color:var(--muted)}
+
+.section{padding:52px 0}
+.section-head{max-width:72ch;margin-bottom:24px}
+.section-head h2{font-size:clamp(24px,3vw,34px);margin:0 0 8px;letter-spacing:-.01em}
+.section-head p{color:var(--muted);margin:0}
+
+.state{background:var(--panel);border:1px dashed var(--line);border-radius:var(--radius);padding:28px;text-align:center;color:var(--muted)}
+.state h3{color:var(--ink);margin-top:0}
+.state-error{border-color:#5a3428}
+.btn{background:var(--amber);color:#14100a;border:0;border-radius:6px;font-weight:700;padding:12px 20px;min-height:48px}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(1px)}
+.btn-small{padding:8px 14px;font-size:13px;min-height:40px}
+
+.table-wrapper{overflow:auto;max-inline-size:100%;container-type:inline-size;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;width:100%;min-inline-size:900px;table-layout:fixed;font-size:13px}
+caption{text-align:left;padding:12px 16px 6px;color:var(--muted);font-size:12.5px;line-height:1.5}
+thead th{position:sticky;top:0;z-index:3;background:var(--panel2);text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);border-bottom:1px solid var(--line);padding:0}
+thead th button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;min-height:44px;padding:0 14px;cursor:pointer;font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit}
+thead th button:hover{color:var(--ink)}
+thead th button:focus-visible{outline:3px solid var(--amber);outline-offset:-3px}
+thead th[aria-sort="ascending"] button::after{content:"↑";color:var(--amber)}
+thead th[aria-sort="descending"] button::after{content:"↓";color:var(--amber)}
+.col-rank{width:58px}
+.col-score{width:184px}
+.col-context{width:94px}
+.col-release{width:112px}
+.col-caps{width:236px}
+tbody td{padding:8px 14px;border-bottom:1px solid var(--line2);vertical-align:middle;text-align:left}
+tbody tr:last-child td{border-bottom:0}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:#151c23}
+tbody tr.is-selected{background:#1a222b}
+tbody tr.is-selected td:first-child{box-shadow:inset 2px 0 0 var(--amber)}
+.rank-cell{font-family:var(--mono);font-weight:700;font-size:13px;color:var(--amber);white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.is-unrated .rank-cell{color:var(--muted);font-weight:500}
+.model-btn{all:unset;display:block;max-width:100%;cursor:pointer;text-align:left;color:var(--ink);border-radius:4px}
+.model-btn:hover .model-name{text-decoration:underline;text-decoration-color:var(--amber);text-underline-offset:3px}
+.model-btn:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.model-line{display:block;line-height:1.35}
+.model-name{font-size:14px;font-weight:650;letter-spacing:-.005em}
+.model-meta{display:flex;align-items:center;gap:8px;margin-top:2px;min-width:0}
+.model-id{min-width:0;font-family:var(--mono);font-size:11px;line-height:1.45;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{display:inline-flex;align-items:center;gap:5px;flex:none;font-family:var(--mono);font-size:10px;line-height:1.2;padding:1px 6px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--amber)}
+.dot-openrouter{background:var(--blue)}
+.chip-new{margin-left:6px;vertical-align:2px;color:#14100a;background:var(--green);border-color:var(--green);font-weight:700}
+.score-wrap{display:block}
+.score-line{display:flex;align-items:center;gap:7px;min-width:0}
+.score-num{font-family:var(--mono);font-weight:700;font-size:15px;line-height:1.2;font-variant-numeric:tabular-nums}
+.score-num.none{font-family:var(--font);font-size:12px;font-weight:500;line-height:1.5;color:var(--muted)}
+.score-meter{display:block;flex:none;width:40px;height:4px;background:#1e2934;border-radius:2px;overflow:hidden}
+.score-meter-fill{display:block;height:100%;background:var(--amber);border-radius:2px}
+.score-delta{font-family:var(--mono);font-size:10.5px;color:var(--green);white-space:nowrap;font-variant-numeric:tabular-nums}
+.score-delta.down{color:var(--red)}
+.aa-link{margin-left:auto;padding:4px 0;font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap;text-decoration:none;border-bottom:1px solid transparent}
+.aa-link:hover{color:var(--ink);border-bottom-color:var(--line)}
+.ctx-cell{font-family:var(--mono);font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.date-cell{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.caps{display:block;font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--muted)}
+
+@container (width < 700px){
+  table,tbody{display:block;min-inline-size:0}
+  thead{display:none}
+  caption{display:block;padding:12px 14px 2px}
+  tbody tr{display:grid;grid-template-columns:1fr;margin:12px;padding:2px 14px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel2)}
+  tbody tr:hover{background:var(--panel2)}
+  tbody tr.is-selected{border-color:#4a432a;background:#1a222b}
+  tbody tr.is-selected td:first-child{box-shadow:none}
+  tbody td{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;column-gap:12px;padding:6px 0;border-bottom:1px solid var(--line2)}
+  tbody td:last-child{border-bottom:0}
+  tbody td::before{content:attr(data-label);font-family:var(--font);font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .rank-cell{display:block;padding:10px 0 0;border-bottom:0;font-size:12px}
+  .rank-cell::before{content:none}
+  .model-cell{display:block;padding:2px 0 10px;border-bottom:1px solid var(--line2)}
+  .model-cell::before{content:none}
+  .model-name{font-size:15px}
+  .model-meta{flex-wrap:wrap;gap:6px 8px}
+  .model-id{flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .score-meter{width:56px;height:5px}
+  .aa-link{display:inline-flex;align-items:center;justify-content:flex-end;min-width:44px;min-height:32px;padding:0}
+}
+
+@container (width < 420px){
+  tbody td{grid-template-columns:84px minmax(0,1fr);column-gap:10px}
+  .score-line{gap:6px}
+  .score-meter{width:40px}
+  .aa-link{min-width:38px;font-size:10px}
+}
+
+.detail-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.detail-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:start}
+.detail-top h3{margin:0;font-size:26px}
+.d-id{color:var(--muted);margin:6px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.d-score{text-align:right;margin:0}
+.d-score span{font-family:var(--mono);font-size:40px;font-weight:850;color:var(--amber);display:block;line-height:1}
+.d-score small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.d-desc{color:var(--muted);max-width:75ch}
+.d-delta{font-family:var(--mono);font-size:14px;color:var(--green)}
+.d-delta.down{color:var(--red)}
+.d-delta.flat{color:var(--muted)}
+.d-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.d-facts>div{border-top:2px solid var(--line);padding-top:10px}
+.d-facts dt{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:4px}
+.d-facts dd{margin:0;font-weight:600;word-break:break-word}
+.d-links{display:flex;gap:22px;flex-wrap:wrap}
+.copy-note{color:var(--green);min-height:1.4em}
+
+.method-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.method-grid article{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.method-grid h3{margin:0 0 8px;font-size:17px}
+.method-grid p{color:var(--muted);margin:0}
+.method-grid code{color:var(--amber);font-size:.92em}
+
+.footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:14px}
+.footer-in{display:flex;flex-direction:column;gap:8px}
+.footer p{margin:0}
+.footer-src{font-size:12px;word-break:break-all}
+.noscript{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+
+@media (max-width:900px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .d-facts{grid-template-columns:repeat(2,1fr)}
+  .method-grid{grid-template-columns:1fr}
+  .updated-pill{margin-left:0}
+}
+@media (max-width:520px){
+  .wrap{width:calc(100% - 28px)}
+  .hero{padding-top:38px}
+  .stats dd{font-size:24px}
+  .detail-card{padding:18px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#ranking">Skip to ranking</a>
@@ -193,5 +383,253 @@
     <p class="mono footer-src">Sources: <a href="https://opencode.ai/zen/v1/models">opencode.ai/zen/v1/models</a> · <a href="https://openrouter.ai/api/v1/models">openrouter.ai/api/v1/models</a> · <a href="https://artificialanalysis.ai/api-reference">Artificial Analysis API</a></p>
   </div>
 </footer>
+<script>window.__ZENFREE_DATA__ = {"generatedAt":"2026-12-10T04:29:23.614Z","sources":{"zen":"https://opencode.ai/zen/v1/models","openrouter":"https://openrouter.ai/api/v1/models","artificialAnalysis":"https://artificialanalysis.ai/api/v2/language/models/free","attribution":"https://artificialanalysis.ai/models"},"summary":{"total":22,"rated":12,"unrated":10,"topModelId":"meta/muse-ember-1.1:free","topProvider":"openrouter","byProvider":{"zen":{"total":12,"rated":6},"openrouter":{"total":10,"rated":6}}},"models":[{"id":"meta/muse-ember-1.1:free","key":"openrouter:meta/muse-ember-1.1:free","provider":"openrouter","providerId":"meta/muse-ember-1.1:free","displayId":"openrouter/meta/muse-ember-1.1:free","name":"Meta: Muse Ember 1.1 (free)","description":"Muse Ember 1.1 is a lightweight execution model from Meta and the successor to [Muse Ember](/meta/muse-ember). It is suited for high-volume coding and agent work, such as coding subtasks, document...","canonicalId":"meta/muse-ember-1.1-20261208","family":null,"openWeights":false,"context":1048576,"outputLimit":0,"inputModalities":["text","image","file","audio","video"],"outputModalities":["text"],"reasoning":true,"tools":true,"structuredOutput":true,"releaseDate":"2026-12-08","lastUpdated":null,"aa":{"slug":"muse-ember-1-1","name":"Muse Ember 1.1 (Max)","url":"https://artificialanalysis.ai/models/muse-ember-1-1","intelligence":41,"effort":null,"rankAmongFree":1},"deltaIntelligence":0,"isNew":false},{"id":"muse-ember-1.1-free","key":"zen:muse-ember-1.1-free","provider":"zen","providerId":"muse-ember-1.1-free","displayId":"opencode/muse-ember-1.1-free","name":"Muse Ember 1.1 Free","description":"Muse Ember 1.1 is Meta's efficient reasoning model for agent work, free for a limited time","canonicalId":"meta/muse-ember-1.1","family":"muse-ember-free","openWeights":false,"context":1048576,"outputLimit":270000,"inputModalities":["text","image/jpeg","image/png","image/gif","image/webp","video/mp4","application/pdf"],"outputModalities":["text"],"reasoning":true,"tools":true,"structuredOutput":true,"releaseDate":"2026-12-08","lastUpdated":"2026-12-08","aa":{"slug":"muse-ember-1-1","name":"Muse Ember 1.1 (Max)","url":"https://artificialanalysis.ai/models/muse-ember-1-1","intelligence":41,"effort":null,"rankAmongFree":1},"deltaIntelligence":0,"isNew":false},{"id":"deepseek-v4.1-flash-free","key":"zen:deepseek-v4.1-flash-free","provider":"zen","providerId":"deepseek-v4.1-flash-free","displayId":"opencode/deepseek-v4.1-flash-free","name":"DeepSeek V4.1 Flash Free","description":"October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding","canonicalId":"deepseek/deepseek-v4.1-flash-1017","family":"deepseek-flash-free","openWeights":true,"context":200000,"outputLimit":32000,"inputModalities":["text","image/jpeg","image/png","image/gif","image/webp"],"outputModalities":["text"],"reasoning":true,"tools":true,"structuredOutput":true,"releaseDate":"2026-10-17","lastUpdated":"2026-10-17","aa":{"slug":"deepseek-v4-1-flash-1017","name":"DeepSeek V4.1 Flash 1017 (Max)","url":"https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017","intelligence":32,"effort":null,"rankAmongFree":2},"deltaIntelligence":0,"isNew":false},{"id":"mimo-v2.6-flash-free","key":"zen:mimo-v2.6-flash-free","provider":"zen","providerId":"mimo-v2.6-flash-free","displayId":"opencode/mimo-v2.6-flash-free","name":"MiMo-V2.6-Flash Free","description":"MiMo Flash model for multimodal coding agents and long-context automation","canonicalId":"xiaomi/mimo-v2.6-flash","family":"mimo-flash-free","openWeights":true,"context":200000,"outputLimit":32000,"inputModalities":["text","image/jpeg","image/png","image/gif","image/webp","image/bmp","audio/mpeg","audio/wav","audio/flac","audio/mp4","audio/ogg","video/mp4","video/quicktime","video/x-msvideo","video/x-ms-wmv"],"outputModalities":["text"],"reasoning":true,"tools":true,"structuredOutput":false,"releaseDate":"2026-09-22","lastUpdated":"2026-09-22","aa":{"slug":"mimo-v2-6-flash","name":"MiMo-V2.6-Flash","url":"https://artificialanalysis.ai/models/mimo-v2-6-flash","intelligence":27,"effort":null,"rankAmongFree":3},"deltaIntelligence":0,"isNew":false},{"id":"hy4-flash-free","key":"zen:hy4-flash-free","provider":"zen","providerId":"hy4-flash-free","displayId":"opencode/hy4-flash-free","name":"Hy4 flash Free","description":"Tencent's lower-cost Hy4 tier for everyday agent and productivity tasks, with image understanding and a 1M-token context window.","canonicalId":"tencent/hy4-flash","family":"hy-flash-free","openWeights":true,"context":1048576,"outputLimit":65536,"inputModalities":["text","image/jpeg","image/png","image/webp","image/gif"],"outputModalities":["text"],"reasoning":true,"tools":true,"structuredOutput":false,"releaseDate":"2026-11-16","lastUpdated":"2026-11-16","aa":{"slug":"tencent-hy4-flash","name":"Tencent Hy4 Flash","url":"https://artificialanalysis.ai/models/tencent-hy4-flash","intelligence":24,"effort":null,"rankAmongFree":4},"deltaIntelligence":0,"isNew":false},{"id":"nvidia/nemotron-3.5-super-vl:free","key":"openrouter:nvidia/nemotron-3.5-super-vl:free","provider":"openrouter","providerId":"nvidia/nemotron-3.5-super-vl:free","displayId":"openrouter/nvidia/nemotron-3.5-super-vl:free","name":"NVIDIA: Nemotron 3.5 Super VL (free)","description":"NVIDIA Nemotron 3.5 Super VL is an open multimodal mixture-of-experts model from NVIDIA, with 12B active parameters out of 120B total. It takes text, images, documents, GUI screenshots, and video...","canonicalId":"nvidia/nemotron-3.5-super-vl-20261015","family":null,"openWeights":true,"context":1000000,"outputLimit":0,"inputModalities":["text","image","video"],"outputModalities":["text"],"reasoning":true,"tools":true,"structuredOutput":true,"releaseDate":"2026-10-15","lastUpdated":null,"aa":{"slug":"nemotron-3-5-super-vl","name":"Nemotron 3.5 Super VL","url":"https://artificialanalysis.ai/models/nemotron-3-5-super-vl","intelligence":14,"effort":null,"rankAmongFree":2},"deltaIntelligence":0,"isNew":false},{"id":"nemotron-3.5-super-vl-free","key":"zen:nemotron-3.5-super-vl-free","provider":"zen","providerId":"nemotron-3.5-super-vl-free","displayId":"opencode/nemotron-3.5-super-vl-free","name":"Nemotron 3.5 Super VL Free","description":"NVIDIA vision-language reasoning model for text, image, and video understanding and agentic tool use","canonicalId":"nvidia/nemotron-3.5-super-vl-120b-a12b","family":"nemotron-super-free","openWeights":true,"context":1048576,"outputLimit":131072,"inputModalities":["text","image/jpeg","image/png"],"outputModalities":["text"],"reasoning":true,"tools":true,"structuredOutput":false,"releaseDate":"2026-10-15","lastUpdated":"2026-10-15","aa":{"slug":"nemotron-3-5-super-vl","name":"Nemotron 3.5 Super VL","url":"https://artificialanalysis.ai/models/nemotron-3-5-super-vl","intelligence":14,"effort":null,"rankAmongFree":5},"deltaIntelligence":0,"isNew":false},{"id":"nvidia/nemotron-3-ultra-550b-a55b:free","key":"openrouter:nvidia/nemotron-3-ultra-550b-a55b:free","provider":"openrouter","providerId":"nvidia/nemotron-3-ultra-550b-a55b:free","displayId":"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free","name":"NVIDIA: Nemotron 3 Ultra (free)","description":"NVIDIA Nemotron 3 Ultra is an open frontier-reasoning and orchestration model from NVIDIA, with 55B active parameters out of 550B total (MoE). Built on a hybrid Transformer-Mamba mixture-of-experts architecture, it...","canonicalId":"nvidia/nemotron-3-ultra-550b-a55b-20260604","family":null,"openWeights":true,"context":1000000,"outputLimit":0,"inputModalities":["text"],"outputModalities":["text"],"reasoning":true,"tools":true,"structuredOutput":false,"releaseDate":"2026-06-04","lastUpdated":null,"aa":{"slug":"nvidia-nemotron-3-ultra-550b-a55b","name":"Nemotron 3 Ultra 550B A55B (Reasoning)","url":"https://artificialanalysis.ai/models/nvidia-nemotron-3-ultra-550b-a55b","intelligence":12,"effort":null,"rankAmongFree":3},"deltaIntelligence":0,"isNew":false},{"id":"nvidia/nemotron-3.5-lightning:free","key":"openrouter:nvidia/nemotron-3.5-lightning:free","provider":"openrouter","providerId":"nvidia/nemotron-3.5-lightning:free","displayId":"openrouter/nvidia/nemotron-3.5-lightning:free","name":"NVIDIA: Nemotron 3.5 Lightning (free)","description":"NVIDIA Nemotron 3.5 Lightning is an open mixture-of-experts model from NVIDIA, with 3B active parameters out of 30B total. It is suited for high-throughput agentic workloads and specialized tasks that...","canonicalId":"nvidia/nemotron-3.5-lightning-20260807","family":null,"openWeights":true,"context":1000000,"outputLimit":0,"inputModalities":["text"],"outputModalities":["text"],"reasoning":true,"tools":true,"structuredOutput":false,"releaseDate":"2026-08-11","lastUpdated":null,"aa":{"slug":"nemotron-3-5-lightning","name":"Nemotron 3.5 Lightning","url":"https://artificialanalysis.ai/models/nemotron-3-5-lightning","intelligence":6,"effort":null,"rankAmongFree":4},"deltaIntelligence":0,"isNew":false},{"id":"nemotron-3.5-lightning-free","key":"zen:nemotron-3.5-lightning-free","provider":"zen","providerId":"nemotron-3.5-lightning-free","displayId":"opencode/nemotron-3.5-lightning-free","name":"Nemotron 3.5 Lightning Free","description":"Fast NVIDIA Nemotron MoE for reliable agentic tasks across enterprise workloads","canonicalId":"nvidia/nemotron-3.5-lightning","family":"nemotron-lightning-free","openWeights":true,"context":262144,"outputLimit":262144,"inputModalities":["text"],"outputModalities":["text"],"reasoning":true,"tools":true,"structuredOutput":true,"releaseDate":"2026-08-11","lastUpdated":"2026-08-11","aa":{"slug":"nemotron-3-5-lightning","name":"Nemotron 3.5 Lightning","url":"https://artificialanalysis.ai/models/nemotron-3-5-lightning","intelligence":6,"effort":null,"rankAmongFree":6},"deltaIntelligence":0,"isNew":false},{"id":"google/gemma-4-26b-a4b-it:free","key":"openrouter:google/gemma-4-26b-a4b-it:free","provider":"openrouter","providerId":"google/gemma-4-26b-a4b-it:free","displayId":"openrouter/google/gemma-4-26b-a4b-it:free","name":"Google: Gemma 4 26B A4B  (free)","description":"Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts (MoE) model from Google DeepMind. Despite 25.2B total parameters, only 3.8B activate per token during inference — delivering near-31B quality at...","canonicalId":"google/gemma-4-26b-a4b-it-20260403","family":null,"openWeights":true,"context":262144,"outputLimit":0,"inputModalities":["text","image","video"],"outputModalities":["text"],"reasoning":true,"tools":true,"structuredOutput":true,"releaseDate":"2026-04-03","lastUpdated":null,"aa":{"slug":"gemma-4-26b-a4b","name":"Gemma 4 26B A4B (Reasoning)","url":"https://artificialanalysis.ai/models/gemma-4-26b-a4b","intelligence":4,"effort":null,"rankAmongFree":5},"deltaIntelligence":null,"isNew":false},{"id":"google/gemma-4-31b-it:free","key":"openrouter:google/gemma-4-31b-it:free","provider":"openrouter","providerId":"google/gemma-4-31b-it:free","displayId":"openrouter/google/gemma-4-31b-it:free","name":"Google: Gemma 4 31B (free)","description":"Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output. Features a 256K token context window, configurable thinking/reasoning mode, native function...","canonicalId":"google/gemma-4-31b-it-20260402","family":null,"openWeights":true,"context":262144,"outputLimit":0,"inputModalities":["text","image","video"],"outputModalities":["text"],"reasoning":true,"tools":true,"structuredOutput":true,"releaseDate":"2026-04-02","lastUpdated":null,"aa":{"slug":"gemma-4-31b","name":"Gemma 4 31B (Reasoning)","url":"https://artificialanalysis.ai/models/gemma-4-31b","intelligence":4,"effort":null,"rankAmongFree":6},"deltaIntelligence":null,"isNew":false},{"id":"subq-savant-1.4-free","key":"zen:subq-savant-1.4-free","provider":"zen","providerId":"subq-savant-1.4-free","displayId":"opencode/subq-savant-1.4-free","name":"SubQ Savant 1.4 Free","description":"Subquadratic's long-context reasoning model that reads up to 4M tokens in one request, with tool calling, structured outputs, and image and PDF input","canonicalId":"subquadratic/subq-savant-1.4","family":"subq-savant","openWeights":false,"context":4194304,"outputLimit":4194304,"inputModalities":["text","image/png","image/jpeg","image/webp","application/pdf"],"outputModalities":["text"],"reasoning":true,"tools":true,"structuredOutput":true,"releaseDate":"2026-12-04","lastUpdated":"2026-12-04","aa":null,"deltaIntelligence":null,"isNew":false},{"id":"seaglass-alpha-free","key":"zen:seaglass-alpha-free","provider":"zen","providerId":"seaglass-alpha-free","displayId":"opencode/seaglass-alpha-free","name":"Seaglass Alpha Free","description":"Stealth reasoning model, free for a limited time","canonicalId":null,"family":null,"openWeights":false,"context":1048576,"outputLimit":131072,"inputModalities":["text"],"outputModalities":["text"],"reasoning":true,"tools":true,"structuredOutput":false,"releaseDate":"2026-11-26","lastUpdated":"2026-11-26","aa":null,"deltaIntelligence":null,"isNew":false},{"id":"scaledown/toolcall:free","key":"openrouter:scaledown/toolcall:free","provider":"openrouter","providerId":"scaledown/toolcall:free","displayId":"openrouter/scaledown/toolcall:free","name":"ScaleDown: Toolcall (free)","description":"Toolcall is a Constrained Decoding Model (CDM) from ScaleDown. ScaleDown Toolcall is constrained to the tools you supply, so it never generates text or content: it only returns the tool...","canonicalId":"scaledown/toolcall-20261201","family":null,"openWeights":false,"context":1000000,"outputLimit":0,"inputModalities":["text"],"outputModalities":["text"],"reasoning":false,"tools":true,"structuredOutput":false,"releaseDate":"2026-12-01","lastUpdated":null,"aa":null,"deltaIntelligence":null,"isNew":false},{"id":"liquid/lfm-3-1.7b:free","key":"openrouter:liquid/lfm-3-1.7b:free","provider":"openrouter","providerId":"liquid/lfm-3-1.7b:free","displayId":"openrouter/liquid/lfm-3-1.7b:free","name":"LiquidAI: LFM3-1.7B (free)","description":"A compact 1.7B-parameter text model with a 256K-token context, post-trained for agents, tool calling, and structured outputs. It reasons before it answers. Prompts and outputs may be retained and used...","canonicalId":"liquid/lfm-3-1.7b-20261106","family":null,"openWeights":true,"context":262144,"outputLimit":0,"inputModalities":["text"],"outputModalities":["text"],"reasoning":true,"tools":true,"structuredOutput":true,"releaseDate":"2026-11-06","lastUpdated":null,"aa":null,"deltaIntelligence":null,"isNew":false},{"id":"recursive/flint-v1.1:free","key":"openrouter:recursive/flint-v1.1:free","provider":"openrouter","providerId":"recursive/flint-v1.1:free","displayId":"openrouter/recursive/flint-v1.1:free","name":"Recursive: Flint 1.1 (free)","description":"Flint 1.1 is an open-weight mixture-of-experts model from Recursive, with about 2.5B active parameters out of 39.8B total, built for coding agents. It improves agentic coding, multi-turn tool use, and...","canonicalId":"recursive/flint-v1.1-20261202","family":null,"openWeights":true,"context":262144,"outputLimit":0,"inputModalities":["text"],"outputModalities":["text"],"reasoning":true,"tools":true,"structuredOutput":true,"releaseDate":"2026-12-02","lastUpdated":null,"aa":null,"deltaIntelligence":null,"isNew":false},{"id":"flint-v1.1-free","key":"zen:flint-v1.1-free","provider":"zen","providerId":"flint-v1.1-free","displayId":"opencode/flint-v1.1-free","name":"Flint 1.1 Free","description":"Recursive's mixture-of-experts coding model, tuned for harness support and tool calling, free for a limited time","canonicalId":null,"family":"flint-free","openWeights":false,"context":262144,"outputLimit":262144,"inputModalities":["text"],"outputModalities":["text"],"reasoning":true,"tools":true,"structuredOutput":false,"releaseDate":"2026-12-09","lastUpdated":"2026-12-09","aa":null,"deltaIntelligence":null,"isNew":false},{"id":"iceman-free","key":"zen:iceman-free","provider":"zen","providerId":"iceman-free","displayId":"opencode/iceman-free","name":"Iceman Free","description":"Stealth model, free for a limited time","canonicalId":null,"family":null,"openWeights":false,"context":262144,"outputLimit":131072,"inputModalities":["text"],"outputModalities":["text"],"reasoning":true,"tools":true,"structuredOutput":false,"releaseDate":"2026-11-06","lastUpdated":"2026-11-06","aa":null,"deltaIntelligence":null,"isNew":false},{"id":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","key":"openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","provider":"openrouter","providerId":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","displayId":"openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","name":"NVIDIA: Nemotron 3 Nano Omni (free)","description":"NVIDIA Nemotron™ 3 Nano Omni is a 30B-A3B open multimodal model designed to function as a perception and context sub-agent in enterprise agent systems. It accepts text, image, video, and...","canonicalId":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning-20260428","family":null,"openWeights":true,"context":256000,"outputLimit":0,"inputModalities":["text","image","audio","video"],"outputModalities":["text"],"reasoning":true,"tools":true,"structuredOutput":false,"releaseDate":"2026-04-28","lastUpdated":null,"aa":null,"deltaIntelligence":null,"isNew":false},{"id":"big-pickle","key":"zen:big-pickle","provider":"zen","providerId":"big-pickle","displayId":"opencode/big-pickle","name":"Big Pickle","description":"Reasoning model for deliberate analysis, multi-step problem solving, and tool use","canonicalId":null,"family":"big-pickle","openWeights":false,"context":200000,"outputLimit":32000,"inputModalities":["text"],"outputModalities":["text"],"reasoning":true,"tools":true,"structuredOutput":true,"releaseDate":"2025-10-17","lastUpdated":"2025-10-17","aa":null,"deltaIntelligence":null,"isNew":false},{"id":"jev-1.13-free","key":"zen:jev-1.13-free","provider":"zen","providerId":"jev-1.13-free","displayId":"opencode/jev-1.13-free","name":"Jev 1.13 Free","description":"System One model for fast, typed probabilistic decisions over text or structured state","canonicalId":"typesafe/jev-1.13.0","family":"jev-free","openWeights":false,"context":64000,"outputLimit":0,"inputModalities":["text","image/png","image/jpeg"],"outputModalities":["decision"],"reasoning":false,"tools":false,"structuredOutput":true,"releaseDate":"2026-09-15","lastUpdated":"2026-09-15","aa":null,"deltaIntelligence":null,"isNew":false}]};
+(function () {
+  "use strict";
+  var state = { models: [], maxScore: 0, selectedId: null };
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {
+    tbody: $("tbody"), wrap: $("tableWrap"), loading: $("stateLoading"),
+    error: $("stateError"), errorText: $("errorText"), empty: $("stateEmpty"),
+    q: $("q"), onlyRated: $("onlyRated"), provider: $("providerFilter"), visibleCount: $("visibleCount"),
+    updatedAt: $("updatedAt"), sortStatus: $("sortStatus"),
+  };
+  var collator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+
+  function fmtNum(n) { return n ? n.toLocaleString("en-US") : "–"; }
+  function fmtDate(iso) {
+    if (!iso) return "–";
+    var d = new Date(iso.length === 10 ? iso + "T00:00:00" : iso);
+    if (isNaN(d)) return iso;
+    return new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" }).format(d);
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function scoreOf(m) { return m.aa && typeof m.aa.intelligence === "number" ? m.aa.intelligence : null; }
+
+  function fmtCtx(n) {
+    if (!n) return "–";
+    if (n >= 1e6) return (n / 1e6).toFixed(2).replace(/\.?0+$/, "") + "M";
+    if (n >= 1e3) return Math.round(n / 1e3) + "K";
+    return String(n);
+  }
+
+  function capStates(m) {
+    var mods = m.inputModalities || [];
+    return [
+      { label: "reasoning", on: !!m.reasoning },
+      { label: "tools", on: !!m.tools },
+      { label: "vision", on: mods.some(function (x) { return x.indexOf("image") >= 0; }) },
+      { label: "audio", on: mods.some(function (x) { return x.indexOf("audio") >= 0; }) },
+      { label: "structured", on: !!m.structuredOutput }
+    ];
+  }
+
+  function capsHtml(m) {
+    var states = capStates(m);
+    var on = states.filter(function (c) { return c.on; });
+    var title = states.map(function (c) { return c.label + ": " + (c.on ? "yes" : "no"); }).join(" · ");
+    var body = on.length
+      ? esc(on.map(function (c) { return c.label; }).join(", "))
+      : "none";
+    return '<span class="caps" title="' + esc(title) + '">' + body + "</span>";
+  }
+
+  function rowHtml(m) {
+    var score = scoreOf(m);
+    var rated = score !== null;
+    var pct = rated && state.maxScore ? Math.max(4, Math.round((score / state.maxScore) * 100)) : 0;
+    var rank = rated && m.aa.rankAmongFree ? "#" + m.aa.rankAmongFree : "–";
+    var delta = "";
+    if (rated && typeof m.deltaIntelligence === "number" && m.deltaIntelligence !== 0) {
+      var up = m.deltaIntelligence > 0;
+      delta = '<span class="score-delta' + (up ? "" : " down") + '" title="Change since the previous snapshot">' + (up ? "▲" : "▼") + " " + Math.abs(m.deltaIntelligence).toFixed(1) + "</span>";
+    }
+    var scoreWrap = rated
+      ? '<span class="score-wrap"><span class="score-line"><span class="score-num">' + score.toFixed(1) + "</span>" +
+        '<span class="score-meter" aria-hidden="true"><span class="score-meter-fill" style="width:' + pct + '%"></span></span>' + delta +
+        '<a class="aa-link" href="' + esc(m.aa.url) + '" target="_blank" rel="noopener" aria-label="Open the Artificial Analysis page for ' + esc(m.name) + '">AA ↗</a></span></span>'
+      : '<span class="score-wrap"><span class="score-line"><span class="score-num none">Not rated yet</span></span></span>';
+    var isOpenRouter = m.provider === "openrouter";
+    var providerChip = '<span class="chip chip-provider"><span class="dot' + (isOpenRouter ? " dot-openrouter" : "") + '" aria-hidden="true"></span>' + (isOpenRouter ? "OpenRouter" : "Zen") + "</span>";
+    var newChip = m.isNew ? '<span class="chip chip-new">new</span>' : "";
+    return '<tr data-id="' + esc(m.id) + '" data-name="' + esc((m.name + " " + m.id + " " + (m.displayId || "")).toLowerCase()) + '" data-provider="' + esc(m.provider || "zen") + '" data-rated="' + (rated ? "1" : "0") + '" class="' + (rated ? "" : "is-unrated") + '">' +
+      '<td class="rank-cell" data-value="' + (rated && m.aa.rankAmongFree ? m.aa.rankAmongFree : 9999) + '">' + esc(rank) + "</td>" +
+      '<td class="model-cell" data-value="' + esc(m.name) + '"><button type="button" class="model-btn" data-select="' + esc(m.id) + '">' +
+      '<span class="model-line"><span class="model-name">' + esc(m.name) + "</span>" + newChip + "</span>" +
+      '<span class="model-meta"><span class="model-id">' + esc(m.displayId || ("opencode/" + m.id)) + "</span>" + providerChip + "</span></button></td>" +
+      '<td class="score-cell" data-label="AA score" data-value="' + (rated ? score : -1) + '">' + scoreWrap + "</td>" +
+      '<td class="ctx-cell" data-label="Context" data-value="' + (m.context || 0) + '"><span class="ctx">' + fmtCtx(m.context) + "</span></td>" +
+      '<td class="date-cell" data-label="Release" data-value="' + esc(m.releaseDate || "") + '"><span class="date">' + fmtDate(m.releaseDate) + "</span></td>" +
+      '<td class="caps-cell" data-label="Capabilities">' + capsHtml(m) + "</td></tr>";
+  }
+
+  function render() {
+    els.tbody.innerHTML = state.models.map(rowHtml).join("");
+    applyFilter();
+  }
+
+  function applyFilter() {
+    var q = (els.q.value || "").trim().toLowerCase();
+    var mode = els.onlyRated.value;
+    var providerMode = els.provider ? els.provider.value : "all";
+    var visible = 0;
+    Array.prototype.forEach.call(els.tbody.rows, function (tr) {
+      var okQ = !q || tr.dataset.name.indexOf(q) >= 0;
+      var okMode = mode === "all" || (mode === "rated" ? tr.dataset.rated === "1" : tr.dataset.rated === "0");
+      var okProvider = providerMode === "all" || tr.dataset.provider === providerMode;
+      var show = okQ && okMode && okProvider;
+      tr.hidden = !show;
+      if (show) visible++;
+    });
+    els.visibleCount.textContent = visible + " of " + state.models.length + " models shown";
+  }
+
+  function selectModel(id, scroll) {
+    var m = state.models.filter(function (x) { return x.id === id; })[0];
+    if (!m) return;
+    state.selectedId = id;
+    $("detailEmpty").hidden = true;
+    $("detailBody").hidden = false;
+    $("dName").textContent = m.name;
+    $("dId").textContent = m.displayId || ("opencode/" + m.id);
+    $("dDesc").textContent = m.description || "No description from the provider.";
+    var score = scoreOf(m);
+    $("dScore").textContent = score !== null ? score.toFixed(1) : "–";
+    var deltaEl = $("dDelta");
+    if (m.isNew) { deltaEl.textContent = "New to the list in the latest sync."; deltaEl.className = "d-delta flat"; }
+    else if (typeof m.deltaIntelligence === "number" && m.deltaIntelligence !== 0) {
+      deltaEl.textContent = (m.deltaIntelligence > 0 ? "Up " : "Down ") + Math.abs(m.deltaIntelligence).toFixed(1) + " points since the previous snapshot.";
+      deltaEl.className = "d-delta" + (m.deltaIntelligence < 0 ? " down" : "");
+    } else if (score !== null) { deltaEl.textContent = "Score unchanged since the previous snapshot."; deltaEl.className = "d-delta flat"; }
+    else { deltaEl.textContent = "No Artificial Analysis score for this model yet."; deltaEl.className = "d-delta flat"; }
+    $("dCanonical").textContent = m.canonicalId || "– (not published by the provider)";
+    $("dContext").textContent = fmtNum(m.context) + " token";
+    $("dOutput").textContent = m.outputLimit ? fmtNum(m.outputLimit) + " token" : "–";
+    $("dIn").textContent = (m.inputModalities || []).join(", ") || "–";
+    $("dRelease").textContent = fmtDate(m.releaseDate);
+    $("dUpdated").textContent = fmtDate(m.lastUpdated);
+    $("dOpen").textContent = m.openWeights ? "Yes" : "No";
+    $("dAa").textContent = score !== null
+      ? m.aa.name + " · rank " + m.aa.rankAmongFree + (m.provider === "openrouter" ? " among scored OpenRouter models" : " among scored Zen models") + (m.aa.effort ? " · effort " + m.aa.effort : "")
+      : "Not yet rated by AA";
+    $("dAaLink").href = score !== null ? m.aa.url : "https://artificialanalysis.ai/models";
+    var providerLink = $("dProviderLink");
+    if (providerLink) {
+      if (m.provider === "openrouter") {
+        providerLink.href = "https://openrouter.ai/" + (m.providerId || m.id);
+        providerLink.textContent = "View on OpenRouter";
+      } else {
+        providerLink.href = "https://opencode.ai/docs/zen/";
+        providerLink.textContent = "OpenCode Zen docs";
+      }
+    }
+    $("copyNote").textContent = "";
+    Array.prototype.forEach.call(els.tbody.rows, function (tr) {
+      tr.classList.toggle("is-selected", tr.dataset.id === id);
+    });
+    if (scroll) document.getElementById("detail").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function sortBy(button) {
+    var th = button.closest("th");
+    var key = button.dataset.key;
+    var direction = th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
+    Array.prototype.forEach.call(document.querySelectorAll("#planets thead th"), function (h) { h.removeAttribute("aria-sort"); });
+    th.setAttribute("aria-sort", direction);
+    var colIndex = th.cellIndex;
+    var type = th.dataset.type;
+    var rows = Array.prototype.slice.call(els.tbody.rows);
+    function val(row) {
+      var cell = row.cells[colIndex];
+      if (!cell) return "";
+      if (key === "rank") return Number(cell.dataset.value || 9999);
+      if (key === "intelligence") return Number(cell.dataset.value || -1);
+      if (key === "context") return Number(cell.dataset.value || 0);
+      if (key === "release") return cell.dataset.value || "";
+      return cell.dataset.value || cell.textContent.trim();
+    }
+    rows.sort(function (a, b) {
+      var va = val(a), vb = val(b), c;
+      if (type === "number") c = va - vb;
+      else c = collator.compare(String(va), String(vb));
+      return direction === "ascending" ? c : -c;
+    });
+    rows.forEach(function (r) {
+      if (typeof els.tbody.moveBefore === "function") els.tbody.moveBefore(r, null);
+      else els.tbody.appendChild(r);
+    });
+    els.sortStatus.textContent = "Table sorted by " + button.textContent.trim() + ", " + (direction === "ascending" ? "ascending" : "descending") + ", " + rows.length + " rows";
+  }
+
+  function load() {
+    els.loading.hidden = false; els.error.hidden = true; els.wrap.hidden = true; els.empty.hidden = true;
+    // Data sudah inline di index.html hasil build, jadi tidak ada request tambahan.
+    // Fetch hanya cadangan saat template mentah dibuka langsung.
+    var inline = window.__ZENFREE_DATA__;
+    var hasInline = !!(inline && Array.isArray(inline.models));
+    var source = hasInline
+      ? Promise.resolve(inline)
+      : fetch("data/data.json").then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+    source
+      .then(function (data) {
+        state.models = Array.isArray(data.models) ? data.models : [];
+        state.maxScore = state.models.reduce(function (mx, m) { var s = scoreOf(m); return s !== null && s > mx ? s : mx; }, 0);
+        var s = data.summary || {};
+        $("statTotal").textContent = s.total != null ? s.total : state.models.length;
+        $("statRated").textContent = s.rated != null ? s.rated : "–";
+        $("statUnrated").textContent = s.unrated != null ? s.unrated : "–";
+        var top = state.models.filter(function (m) { return scoreOf(m) !== null; })[0];
+        $("statTop").textContent = top ? top.name : "–";
+        if (data.generatedAt) {
+          els.updatedAt.textContent = "Updated " + new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }).format(new Date(data.generatedAt)) + " (Jakarta time)";
+        }
+        els.loading.hidden = true;
+        if (!state.models.length) { els.empty.hidden = false; return; }
+        els.wrap.hidden = false;
+        render();
+        if (top) selectModel(top.id, false);
+      })
+      .catch(function (e) {
+        els.loading.hidden = true; els.error.hidden = false;
+        els.errorText.textContent = hasInline
+          ? "Could not render the inline data (" + e.message + "). Reload the page."
+          : "Could not read data/data.json (" + e.message + "). Reload the page or run npm run sync.";
+        els.visibleCount.textContent = "Failed to load data";
+      });
+  }
+
+  document.getElementById("planets").addEventListener("command", function (event) {
+    if (event.command === "--sort") sortBy(event.source);
+  });
+  if (!("commandForElement" in HTMLButtonElement.prototype)) {
+    document.querySelectorAll('#planets thead th button[command="--sort"]').forEach(function (btn) {
+      btn.addEventListener("click", function () { sortBy(btn); });
+    });
+  }
+  els.q.addEventListener("input", applyFilter);
+  els.onlyRated.addEventListener("change", applyFilter);
+  if (els.provider) els.provider.addEventListener("change", applyFilter);
+  $("retryBtn").addEventListener("click", load);
+  els.tbody.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-select]");
+    if (btn) selectModel(btn.dataset.select, true);
+  });
+  $("copyBtn").addEventListener("click", function () {
+    if (!state.selectedId) return;
+    var sel = state.models.filter(function (x) { return x.id === state.selectedId; })[0];
+    var text = sel && sel.displayId ? sel.displayId : "opencode/" + state.selectedId;
+    function done() { $("copyNote").textContent = "Copied: " + text; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { $("copyNote").textContent = text; });
+    } else { $("copyNote").textContent = text; }
+  });
+
+  load();
+})();
+</script>
 </body>
 </html>

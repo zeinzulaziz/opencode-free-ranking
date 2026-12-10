@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { slugify, isFreeChatModel, candidateAaSlugs, rankModels, findLostScores, matchAaFromApiList, isFreeOpenRouterModel } from "./lib.mjs";
+import { slugify, isFreeChatModel, candidateAaSlugs, rankModels, findLostScores, matchAaFromApiList, isFreeOpenRouterModel, buildHtml, CSS_TAG, APP_TAG, DATA_MARKER } from "./lib.mjs";
 
 test("slugify", () => {
   assert.equal(slugify("MiMo-V2.6-Flash"), "mimo-v2-6-flash");
@@ -103,4 +103,30 @@ test("findLostScores mengabaikan model yang hilang dari Zen dan run pertama", ()
   const prev = [{ id: "gone", aa: { intelligence: 10 } }];
   assert.deepEqual(findLostScores(prev, []), []);
   assert.deepEqual(findLostScores(null, [{ id: "x", aa: null }]), []);
+});
+
+test("buildHtml menaruh CSS, data, dan JS inline dalam satu dokumen", () => {
+  const tpl = "<head>" + CSS_TAG + APP_TAG + "</head><body><p>hi</p><script>" + DATA_MARKER + "</script></body>";
+  const html = buildHtml(tpl, { css: "body{color:red}", js: "console.log(1)", data: { models: [{ id: "x" }] } });
+  assert.ok(html.includes("<style>body{color:red}</style>"));
+  assert.ok(html.includes('window.__ZENFREE_DATA__ = {"models":[{"id":"x"}]};'));
+  assert.ok(html.includes("console.log(1)"));
+  assert.ok(!html.includes("assets/styles.css"));
+  assert.ok(!html.includes("assets/app.js"));
+  assert.ok(!html.includes(DATA_MARKER));
+  assert.equal((html.match(/<script/g) || []).length, 1);
+});
+
+test("buildHtml meng-escape </script> dari JS dan JSON", () => {
+  const tpl = CSS_TAG + APP_TAG + "<script>" + DATA_MARKER + "</script>";
+  const html = buildHtml(tpl, { css: "", js: 'var a = "</script>";', data: { name: "</script><b>x</b>" } });
+  assert.equal((html.match(/<\/script>/g) || []).length, 1);
+  assert.ok(html.includes("<\\/script"));
+  assert.ok(html.includes("\\u003c/script"));
+});
+
+test("buildHtml menolak template tanpa tag atau penanda, dan CSS dengan </style>", () => {
+  assert.throws(() => buildHtml("<p>no markers</p>", { css: "", js: "", data: {} }), /Template harus memuat/);
+  assert.throws(() => buildHtml(CSS_TAG + CSS_TAG + APP_TAG + DATA_MARKER, { css: "", js: "", data: {} }), /tepat satu/);
+  assert.throws(() => buildHtml(CSS_TAG + APP_TAG + DATA_MARKER, { css: "a{}</style>", js: "", data: {} }), /style/);
 });

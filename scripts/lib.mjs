@@ -196,3 +196,31 @@ export function normalizeOpenRouterModel(model) {
     isNew: false,
   };
 }
+
+export const SOURCE_NOTICE = "<!-- SOURCE TEMPLATE: edit this file, then run `npm run build` to write the deployable index.html (CSS, data, and JS inlined). -->";
+export const BUILT_NOTICE = "<!-- GENERATED FILE: built from index.template.html by `npm run build`. Edit the template and rebuild, not this file. -->";
+
+export const CSS_TAG = '<link rel="stylesheet" href="assets/styles.css">';
+export const APP_TAG = '<script src="assets/app.js" defer></script>';
+export const DATA_MARKER = "/*__BUILD_DATA__*/";
+
+function scriptSafe(source) {
+  return String(source).replace(/<\/script/gi, "<\\/script");
+}
+
+// Satu file HTML: CSS di head, lalu data dan JS inline di akhir body,
+// jadi satu kunjungan hanya butuh satu request.
+export function buildHtml(template, { css, js, data }) {
+  const html = String(template);
+  for (const needle of [CSS_TAG, APP_TAG, DATA_MARKER]) {
+    const count = html.split(needle).length - 1;
+    if (count !== 1) throw new Error("Template harus memuat tepat satu " + needle + " (ditemukan " + count + ")");
+  }
+  if (/<\/style/i.test(css)) throw new Error("CSS memuat </style sehingga tidak bisa di-inline");
+  const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  return html
+    .replace(SOURCE_NOTICE, () => BUILT_NOTICE)
+    .replace(CSS_TAG, () => "<style>" + css + "</style>")
+    .replace(APP_TAG, () => "")
+    .replace(DATA_MARKER, () => "window.__ZENFREE_DATA__ = " + json + ";\n" + scriptSafe(js));
+}
