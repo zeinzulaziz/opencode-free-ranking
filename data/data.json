@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T02:56:43.367Z",
+  "generatedAt": "2026-12-10T03:03:17.917Z",
   "sources": {
     "zen": "https://opencode.ai/zen/v1/models",
     "artificialAnalysis": "https://artificialanalysis.ai/models"
@@ -375,7 +375,7 @@
       "lastUpdated": "2026-09-15",
       "aa": null,
       "deltaIntelligence": null,
-      "isNew": true
+      "isNew": false
     }
   ]
 }
