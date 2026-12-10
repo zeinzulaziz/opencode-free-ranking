@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T03:48:16.070Z",
+  "generatedAt": "2026-12-10T03:48:31.515Z",
   "sources": {
     "zen": "https://opencode.ai/zen/v1/models",
     "artificialAnalysis": "https://artificialanalysis.ai/api/v2/language/models/free",
@@ -46,7 +46,7 @@
         "effort": null,
         "rankAmongFree": 1
       },
-      "deltaIntelligence": 0.24,
+      "deltaIntelligence": 0,
       "isNew": false
     },
     {
@@ -81,7 +81,7 @@
         "effort": null,
         "rankAmongFree": 2
       },
-      "deltaIntelligence": -0.4,
+      "deltaIntelligence": 0,
       "isNew": false
     },
     {
@@ -126,7 +126,7 @@
         "effort": null,
         "rankAmongFree": 3
       },
-      "deltaIntelligence": 0.17,
+      "deltaIntelligence": 0,
       "isNew": false
     },
     {
@@ -161,7 +161,7 @@
         "effort": null,
         "rankAmongFree": 4
       },
-      "deltaIntelligence": -0.3,
+      "deltaIntelligence": 0,
       "isNew": false
     },
     {
@@ -194,7 +194,7 @@
         "effort": null,
         "rankAmongFree": 5
       },
-      "deltaIntelligence": 0.38,
+      "deltaIntelligence": 0,
       "isNew": false
     },
     {
@@ -225,7 +225,7 @@
         "effort": null,
         "rankAmongFree": 6
       },
-      "deltaIntelligence": 0.47,
+      "deltaIntelligence": 0,
       "isNew": false
     },
     {
