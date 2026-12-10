@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZENFREE: Free OpenCode Models Ranked by Artificial Analysis</title>
-<meta name="description" content="Free OpenCode Zen models, refreshed daily and ranked by the Artificial Analysis Intelligence Index.">
+<meta name="description" content="Free OpenCode Zen and OpenRouter models, refreshed daily and ranked by the Artificial Analysis Intelligence Index.">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <meta property="og:title" content="ZENFREE: Free OpenCode Models Ranked by Artificial Analysis">
-<meta property="og:description" content="Free OpenCode Zen models refreshed daily and ranked by the Artificial Analysis Intelligence Index.">
+<meta property="og:description" content="Free OpenCode Zen and OpenRouter models refreshed daily and ranked by the Artificial Analysis Intelligence Index.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b0e11">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0e11'/%3E%3Ctext x='16' y='23' font-size='18' font-family='monospace' fill='%23ffb224' text-anchor='middle'%3E01%3C/text%3E%3C/svg%3E">
@@ -35,9 +35,9 @@
 <main id="atas">
   <section class="hero" data-enter aria-labelledby="judul">
     <div class="wrap">
-      <p class="eyebrow">FRESH DATA EVERY DAY FROM OPENCODE ZEN AND ARTIFICIAL ANALYSIS</p>
+      <p class="eyebrow">FRESH DATA EVERY DAY FROM OPENCODE ZEN, OPENROUTER, AND ARTIFICIAL ANALYSIS</p>
       <h1 id="judul">Free OpenCode models, <span class="hl">ranked by Artificial Analysis.</span></h1>
-      <p class="lead">Every free model in OpenCode Zen is pulled from the official endpoint, matched against the Intelligence Index on Artificial Analysis, then sorted highest score first. Models with no AA score still appear, below the scored ones.</p>
+      <p class="lead">Every free model in OpenCode Zen and on OpenRouter is pulled from the official endpoints, matched against the Intelligence Index on Artificial Analysis, then sorted highest score first. The same underlying model may appear once per provider, as separate rows. Models with no AA score still appear, below the scored ones.</p>
 
       <dl class="stats" aria-label="Data summary">
         <div><dt>Total free models</dt><dd id="statTotal">–</dd></div>
@@ -76,7 +76,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="rankingTitle">Free model ranking</h2>
-        <p>Input and output price 0 on OpenCode Zen. Scores are the Artificial Analysis Intelligence Index (higher is better). Click a column heading to re-sort. Click a model name to see its detail.</p>
+        <p>Input and output price 0 at the source provider (OpenCode Zen or OpenRouter). Rows are listed separately per provider and ranks are per provider. Scores are the Artificial Analysis Intelligence Index (higher is better). Click a column heading to re-sort. Click a model name to see its detail.</p>
       </div>
 
       <div class="state" id="stateLoading"><p class="mono">loading data…</p></div>
@@ -92,7 +92,7 @@
 
       <div class="table-wrapper" id="tableWrap" role="region" aria-labelledby="rankingTitle" tabindex="0" hidden>
         <table id="planets">
-          <caption id="ranking-kap">Free OpenCode Zen models ranked by the Artificial Analysis Intelligence Index. Models without a score sit below the scored ones.</caption>
+          <caption id="ranking-kap">Free OpenCode Zen and OpenRouter models ranked by the Artificial Analysis Intelligence Index. Models without a score sit below the scored ones.</caption>
           <thead>
             <tr>
               <th scope="col" data-type="number" aria-sort="descending" id="thRank">
@@ -117,7 +117,7 @@
         </table>
       </div>
       <p class="visually-hidden" role="status" id="sortStatus"></p>
-      <noscript><p class="noscript">The ranking needs JavaScript to read the data. Sources: <a href="https://opencode.ai/zen/v1/models">OpenCode Zen</a> and <a href="https://artificialanalysis.ai/models">Artificial Analysis</a>.</p></noscript>
+      <noscript><p class="noscript">The ranking needs JavaScript to read the data. Sources: <a href="https://opencode.ai/zen/v1/models">OpenCode Zen</a>, <a href="https://openrouter.ai/api/v1/models">OpenRouter</a>, and <a href="https://artificialanalysis.ai/models">Artificial Analysis</a>.</p></noscript>
     </div>
   </section>
 
@@ -125,7 +125,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="detailTitle">Model detail</h2>
-        <p>Pick a model from the table above. The OpenCode ID is ready to copy into your config.</p>
+        <p>Pick a model from the table above. The provider-specific ID is ready to copy into your config.</p>
       </div>
       <div class="detail-card" id="detailCard">
         <p class="mono" id="detailEmpty">No model selected yet. Click a model name in the table.</p>
@@ -151,7 +151,7 @@
           </dl>
           <p class="d-links">
             <a id="dAaLink" href="https://artificialanalysis.ai/models" target="_blank" rel="noopener">View on Artificial Analysis</a>
-            <a href="https://opencode.ai/docs/zen/" target="_blank" rel="noopener">OpenCode Zen docs</a>
+            <a id="dProviderLink" href="https://opencode.ai/docs/zen/" target="_blank" rel="noopener">OpenCode Zen docs</a>
           </p>
           <p class="mono copy-note" id="copyNote" role="status"></p>
         </div>
@@ -167,12 +167,12 @@
       </div>
       <div class="method-grid">
         <article>
-          <h3>1. Pulled from OpenCode Zen</h3>
-          <p>A daily script reads the <a href="https://opencode.ai/zen/v1/models">Zen models endpoint</a> and keeps only chat or decision models with input and output price 0. Paid models, embeddings, images, and video are filtered out. Free OpenRouter models (ids ending in :free with price 0) are listed as separate rows, and the provider filter above switches between Zen and OpenRouter. The same underlying model may appear once per provider.</p>
+          <h3>1. Pulled from OpenCode Zen and OpenRouter</h3>
+          <p>A daily script reads the <a href="https://opencode.ai/zen/v1/models">Zen models endpoint</a> and the <a href="https://openrouter.ai/api/v1/models">OpenRouter models endpoint</a> and keeps only free chat or decision models with input and output price 0. Paid models, embeddings, images, and video are filtered out. Free OpenRouter models (ids ending in :free with price 0) are listed as separate rows, and the provider filter above switches between Zen and OpenRouter. The same underlying model may appear once per provider.</p>
         </article>
         <article>
           <h3>2. Matched to Artificial Analysis</h3>
-          <p>Each model is matched by its Zen <code>canonical_id</code> to a slug in the official free Artificial Analysis API. The score used is the Intelligence Index from the exactly matching API record, and this site attributes all AA data to <a href="https://artificialanalysis.ai/">artificialanalysis.ai</a> as their API terms require.</p>
+          <p>Each model is matched by its canonical id (Zen <code>canonical_id</code> or OpenRouter <code>canonical_slug</code>) to a slug in the official free Artificial Analysis API. The score used is the Intelligence Index from the exactly matching API record, and this site attributes all AA data to <a href="https://artificialanalysis.ai/">artificialanalysis.ai</a> as their API terms require.</p>
         </article>
         <article>
           <h3>3. Unrated means empty</h3>
@@ -190,7 +190,7 @@
 <footer class="footer">
   <div class="wrap footer-in">
     <p><strong>ZENFREE</strong> <span class="muted">Based on data from Artificial Analysis. Source: <a href="https://artificialanalysis.ai/">Artificial Analysis (artificialanalysis.ai)</a>. Rankings and deltas are created by ZENFREE; they do not represent the views of, or endorsement by, Artificial Analysis or OpenCode.</span></p>
-    <p class="mono footer-src">Sources: <a href="https://opencode.ai/zen/v1/models">opencode.ai/zen/v1/models</a> · <a href="https://artificialanalysis.ai/api-reference">Artificial Analysis API</a></p>
+    <p class="mono footer-src">Sources: <a href="https://opencode.ai/zen/v1/models">opencode.ai/zen/v1/models</a> · <a href="https://openrouter.ai/api/v1/models">openrouter.ai/api/v1/models</a> · <a href="https://artificialanalysis.ai/api-reference">Artificial Analysis API</a></p>
   </div>
 </footer>
 </body>

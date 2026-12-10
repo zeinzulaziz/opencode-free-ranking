@@ -1,6 +1,6 @@
 # ZENFREE: Free OpenCode Model Ranking
 
-A static site that collects free OpenCode Zen models every day, compares them with the
+A static site that collects free OpenCode Zen and OpenRouter models every day, compares them with the
 Intelligence Index on Artificial Analysis, and shows them as a ranking.
 
 ## How it works
@@ -47,10 +47,10 @@ Intelligence Index on Artificial Analysis, and shows them as a ranking.
   appropriate agreement from Artificial Analysis. If permission is unavailable or
   Artificial Analysis objects, the AA-derived display and sync should be suspended.
 
-### OpenCode Zen model metadata
+### OpenCode Zen and OpenRouter model metadata
 
 - Model listings, prices, canonical IDs, context sizes, and related metadata are read
-  from the public OpenCode Zen models endpoint. Model and provider names and
+  from the public OpenCode Zen models endpoint and the public OpenRouter models endpoint. Model and provider names and
   trademarks belong to their respective owners.
 - ZENFREE is not affiliated with or endorsed by OpenCode. Deployers are responsible
   for complying with the [OpenCode Terms of Service](https://opencode.ai/legal/terms-of-service)
@@ -94,11 +94,11 @@ You can skip `npm run serve` and use any static server. Opening the file directl
 ## Known limits
 
 - The free AA API returns rounded headline Intelligence Index values and may omit
-  some models. Models without a canonical ID in Zen (e.g. Big Pickle) or without a
+  some models. Models without a canonical ID in their provider listing (e.g. Big Pickle) or without a
   matching AA API record are marked unrated, never given a guessed score.
-- Slug matching uses candidates derived from the Zen canonical ID and name. If AA changes
+- Slug matching uses candidates derived from the provider canonical ID and name. If AA changes
   a slug, that model drops to unrated until the candidates are updated.
 - A guardrail protects against API shape or slug changes: if a model that had a score
-  yesterday is still in the Zen list but gets no AA score today, the sync exits(1)
+  yesterday is still listed by its provider but gets no AA score today, the sync exits(1)
   without touching data.json, so the workflow fails instead of committing a silently
-  degraded ranking. Models that disappear from Zen entirely do not trigger it.
+  degraded ranking. Models that disappear from a provider entirely do not trigger it.

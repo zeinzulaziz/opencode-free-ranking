@@ -91,7 +91,7 @@
     $("detailBody").hidden = false;
     $("dName").textContent = m.name;
     $("dId").textContent = m.displayId || ("opencode/" + m.id);
-    $("dDesc").textContent = m.description || "No description from Zen.";
+    $("dDesc").textContent = m.description || "No description from the provider.";
     var score = scoreOf(m);
     $("dScore").textContent = score !== null ? score.toFixed(1) : "–";
     var deltaEl = $("dDelta");
@@ -101,7 +101,7 @@
       deltaEl.className = "d-delta" + (m.deltaIntelligence < 0 ? " down" : "");
     } else if (score !== null) { deltaEl.textContent = "Score unchanged since the previous snapshot."; deltaEl.className = "d-delta flat"; }
     else { deltaEl.textContent = "No Artificial Analysis score for this model yet."; deltaEl.className = "d-delta flat"; }
-    $("dCanonical").textContent = m.canonicalId || "– (not published by Zen)";
+    $("dCanonical").textContent = m.canonicalId || "– (not published by the provider)";
     $("dContext").textContent = fmtNum(m.context) + " token";
     $("dOutput").textContent = m.outputLimit ? fmtNum(m.outputLimit) + " token" : "–";
     $("dIn").textContent = (m.inputModalities || []).join(", ") || "–";
@@ -112,6 +112,16 @@
       ? m.aa.name + " · rank " + m.aa.rankAmongFree + (m.provider === "openrouter" ? " among scored OpenRouter models" : " among scored Zen models")
       : "Not yet rated by AA";
     $("dAaLink").href = score !== null ? m.aa.url : "https://artificialanalysis.ai/models";
+    var providerLink = $("dProviderLink");
+    if (providerLink) {
+      if (m.provider === "openrouter") {
+        providerLink.href = "https://openrouter.ai/" + (m.providerId || m.id);
+        providerLink.textContent = "View on OpenRouter";
+      } else {
+        providerLink.href = "https://opencode.ai/docs/zen/";
+        providerLink.textContent = "OpenCode Zen docs";
+      }
+    }
     $("copyNote").textContent = "";
     Array.prototype.forEach.call(els.tbody.rows, function (tr) {
       tr.classList.toggle("is-selected", tr.dataset.id === id);
