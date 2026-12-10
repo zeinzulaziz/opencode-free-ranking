@@ -17,11 +17,59 @@ Intelligence Index on Artificial Analysis, and shows them as a ranking.
   them by largest context, plus the delta from the previous snapshot).
 - `index.html` + `assets/` only read that JSON. No server, no dependencies.
 
+## Data sources, attribution, and terms
+
+### Artificial Analysis scores
+
+- Scores are obtained only through the official free Artificial Analysis API
+  (`GET /api/v2/language/models/free`) using the operator's own `AA_API_KEY`.
+  The key is stored only as a GitHub Actions secret or a local environment
+  variable. Never commit it, publish it, or share it with third parties.
+- **Source: [Artificial Analysis (artificialanalysis.ai)](https://artificialanalysis.ai/)**
+- Rankings, ordering, and score deltas shown by ZENFREE are derived by this project
+  and are based on data from Artificial Analysis. They do not represent the views
+  of, or endorsement, validation, or approval by, Artificial Analysis.
+- Artificial Analysis data remains the property of Artificial Analysis. Use is
+  governed by the [Artificial Analysis Terms of Use](https://artificialanalysis.ai/docs/legal/Terms-of-Use.pdf)
+  and the [Data Platform Terms](https://artificialanalysiscdn.com/legal/ProDataPlatformTerms.pdf).
+  Those terms limit free-tier use, require attribution, and require prior written
+  consent for certain third-party benchmarking, ranking, comparison, or
+  model-selection uses, including restrictions on structured, tabular, or
+  machine-readable reproduction. Nothing in this README grants rights in AA data.
+  Before publishing AA-derived rankings, an operator must confirm that the intended
+  use fits the applicable subscription tier or obtain written permission or another
+  appropriate agreement from Artificial Analysis. If permission is unavailable or
+  Artificial Analysis objects, the AA-derived display and sync should be suspended.
+
+### OpenCode Zen model metadata
+
+- Model listings, prices, canonical IDs, context sizes, and related metadata are read
+  from the public OpenCode Zen models endpoint. Model and provider names and
+  trademarks belong to their respective owners.
+- ZENFREE is not affiliated with or endorsed by OpenCode. Deployers are responsible
+  for complying with the [OpenCode Terms of Service](https://opencode.ai/legal/terms-of-service)
+  and any other applicable terms for the sources they use.
+
+### Purpose, warranty, and rights-holder contact
+
+- ZENFREE is a free, noncommercial information project. That statement is
+  descriptive only; it is not a license and does not by itself grant permission to
+  reuse third-party data.
+- Scores and model metadata may be delayed, rounded, incomplete, or changed by
+  their sources. No warranty is made about accuracy or completeness. Check the
+  original sources before making decisions.
+- Rights holders who believe content here infringes their rights, or who object to
+  an AA-derived display, can open an issue at
+  https://github.com/zeinzulaziz/opencode-free-ranking/issues. The maintainer will
+  review the notice promptly and remove or suspend disputed content while it is
+  resolved.
+
 ## Run locally
 
 ```bash
+export AA_API_KEY="your-free-aa-api-key"  # keep secret; never commit it
 npm run sync    # pull fresh data into data/data.json
-npm test        # unit tests (slug, free filter, AA parsing, ranking)
+npm test        # unit tests (slug, free filter, AA API matching, ranking)
 npm run serve   # http://localhost:4173
 ```
 
@@ -39,8 +87,9 @@ You can skip `npm run serve` and use any static server. Opening the file directl
 
 ## Known limits
 
-- AA serves `intelligenceIndex` per model page. Models without a canonical ID in Zen
-  (e.g. Big Pickle) or without an AA page are marked unrated, never given a guessed score.
+- The free AA API returns rounded headline Intelligence Index values and may omit
+  some models. Models without a canonical ID in Zen (e.g. Big Pickle) or without a
+  matching AA API record are marked unrated, never given a guessed score.
 - Slug matching uses candidates derived from the Zen canonical ID and name. If AA changes
   a slug, that model drops to unrated until the candidates are updated.
 - A guardrail protects against API shape or slug changes: if a model that had a score

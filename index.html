@@ -172,7 +172,7 @@
         </article>
         <article>
           <h3>4. Refreshed every day</h3>
-          <p>GitHub Actions runs the sync daily, rewrites <code>data/data.json</code>, and commits the result when it changes. Score deltas are computed from the previous snapshot in that same file. A guardrail cancels the update if a scored model suddenly loses its score, which signals an AA page format change.</p>
+          <p>GitHub Actions runs the sync daily, rewrites <code>data/data.json</code>, and commits the result when it changes. Score deltas are computed from the previous snapshot in that same file. A guardrail cancels the update if a scored model suddenly loses its score, which signals an AA API or slug change.</p>
         </article>
       </div>
     </div>
@@ -181,8 +181,8 @@
 
 <footer class="footer">
   <div class="wrap footer-in">
-    <p><strong>ZENFREE</strong> <span class="muted">A ranking of free OpenCode models from Artificial Analysis data. Not an official OpenCode or Artificial Analysis site.</span></p>
-    <p class="mono footer-src">Sources: <a href="https://opencode.ai/zen/v1/models">opencode.ai/zen/v1/models</a> · <a href="https://artificialanalysis.ai/#intelligence">artificialanalysis.ai/#intelligence</a></p>
+    <p><strong>ZENFREE</strong> <span class="muted">Based on data from Artificial Analysis. Source: <a href="https://artificialanalysis.ai/">Artificial Analysis (artificialanalysis.ai)</a>. Rankings and deltas are created by ZENFREE; they do not represent the views of, or endorsement by, Artificial Analysis or OpenCode.</span></p>
+    <p class="mono footer-src">Sources: <a href="https://opencode.ai/zen/v1/models">opencode.ai/zen/v1/models</a> · <a href="https://artificialanalysis.ai/api-reference">Artificial Analysis API</a></p>
   </div>
 </footer>
 </body>
