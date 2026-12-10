@@ -38,5 +38,8 @@ You can skip `npm run serve` and use any static server. Opening the file directl
   (e.g. Big Pickle) or without an AA page are marked unrated, never given a guessed score.
 - Slug matching uses candidates derived from the Zen canonical ID and name. If AA changes
   a slug, that model drops to unrated until the candidates are updated.
-- AA page parsing reads the embedded JSON (RSC). If the page format changes, the sync
-  fails loudly in the Actions log instead of silently writing wrong scores.
+- AA page parsing reads the embedded JSON (RSC). A guardrail protects against format
+  changes: if a model that had a score yesterday is still in the Zen list but gets no AA
+  score today, the sync exits(1) without touching data.json, so the workflow fails
+  instead of committing a silently degraded ranking. Models that disappear from Zen
+  entirely do not trigger it.

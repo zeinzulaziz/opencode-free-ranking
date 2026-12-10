@@ -96,6 +96,21 @@ export function rankModels(models) {
   return [...rated, ...unrated];
 }
 
+
+export function findLostScores(prevModels, currentModels) {
+  const currentById = new Map((currentModels || []).map((m) => [m.id, m]));
+  const lost = [];
+  for (const prev of prevModels || []) {
+    const prevScore = prev.aa && typeof prev.aa.intelligence === "number" ? prev.aa.intelligence : null;
+    if (prevScore === null) continue;
+    const current = currentById.get(prev.id);
+    if (!current) continue;
+    const currentScore = current.aa && typeof current.aa.intelligence === "number" ? current.aa.intelligence : null;
+    if (currentScore === null) lost.push({ id: prev.id, prevIntelligence: prevScore });
+  }
+  return lost;
+}
+
 export function normalizeZenModel(model) {
   const caps = model.capabilities || {};
   const modalities = model.modalities || {};

@@ -5,7 +5,7 @@ import path from "node:path";
 import {
   ZEN_URL, AA_BASE, AA_MODELS_URL,
   isFreeChatModel, candidateAaSlugs, extractAaIntelligence, extractAaCatalog,
-  rankModels, normalizeZenModel,
+  rankModels, normalizeZenModel, findLostScores,
 } from "./lib.mjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -80,6 +80,13 @@ async function main() {
   }
 
   const ranked = rankModels(free);
+  const lostScores = findLostScores(prev && prev.models, ranked);
+  if (lostScores.length > 0) {
+    console.error("Guardrail: model berikut berskor kemarin tapi sekarang tidak dapat skor AA (kemungkinan format halaman AA berubah):");
+    for (const lost of lostScores) console.error(" -", lost.id, "prev", lost.prevIntelligence);
+    console.error("Sync dibatalkan, data/data.json tidak ditimpa.");
+    process.exit(1);
+  }
   const ratedCount = ranked.filter((m) => m.aa).length;
   const out = {
     generatedAt: new Date().toISOString(),

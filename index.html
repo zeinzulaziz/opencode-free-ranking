@@ -172,7 +172,7 @@
         </article>
         <article>
           <h3>4. Refreshed every day</h3>
-          <p>GitHub Actions runs the sync daily, rewrites <code>data/data.json</code>, and commits the result when it changes. Score deltas are computed from the previous snapshot in that same file.</p>
+          <p>GitHub Actions runs the sync daily, rewrites <code>data/data.json</code>, and commits the result when it changes. Score deltas are computed from the previous snapshot in that same file. A guardrail cancels the update if a scored model suddenly loses its score, which signals an AA page format change.</p>
         </article>
       </div>
     </div>

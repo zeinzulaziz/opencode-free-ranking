@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { slugify, isFreeChatModel, candidateAaSlugs, extractAaIntelligence, rankModels } from "./lib.mjs";
+import { slugify, isFreeChatModel, candidateAaSlugs, extractAaIntelligence, rankModels, findLostScores } from "./lib.mjs";
 
 test("slugify", () => {
   assert.equal(slugify("MiMo-V2.6-Flash"), "mimo-v2-6-flash");
@@ -47,4 +47,24 @@ test("rankModels: rated on top by score, unrated below by context", () => {
   const ranked = rankModels(models);
   assert.deepEqual(ranked.map((x) => x.id), ["c", "b", "d", "a"]);
   assert.equal(ranked[0].aa.rankAmongFree, 1);
+});
+
+test("findLostScores menandai model yang masih ada tapi kehilangan skor", () => {
+  const prev = [
+    { id: "a", aa: { intelligence: 30 } },
+    { id: "b", aa: { intelligence: 20 } },
+    { id: "c", aa: null },
+  ];
+  const current = [
+    { id: "a", aa: null },
+    { id: "b", aa: { intelligence: 25 } },
+    { id: "c", aa: null },
+  ];
+  assert.deepEqual(findLostScores(prev, current), [{ id: "a", prevIntelligence: 30 }]);
+});
+
+test("findLostScores mengabaikan model yang hilang dari Zen dan run pertama", () => {
+  const prev = [{ id: "gone", aa: { intelligence: 10 } }];
+  assert.deepEqual(findLostScores(prev, []), []);
+  assert.deepEqual(findLostScores(null, [{ id: "x", aa: null }]), []);
 });
