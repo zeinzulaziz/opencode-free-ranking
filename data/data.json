@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T04:29:23.614Z",
+  "generatedAt": "2026-12-11T08:23:52.200Z",
   "sources": {
     "zen": "https://opencode.ai/zen/v1/models",
     "openrouter": "https://openrouter.ai/api/v1/models",
@@ -444,7 +444,7 @@
         "effort": null,
         "rankAmongFree": 5
       },
-      "deltaIntelligence": null,
+      "deltaIntelligence": 0,
       "isNew": false
     },
     {
@@ -481,7 +481,7 @@
         "effort": null,
         "rankAmongFree": 6
       },
-      "deltaIntelligence": null,
+      "deltaIntelligence": 0,
       "isNew": false
     },
     {
@@ -636,9 +636,9 @@
       "displayId": "opencode/flint-v1.1-free",
       "name": "Flint 1.1 Free",
       "description": "Recursive's mixture-of-experts coding model, tuned for harness support and tool calling, free for a limited time",
-      "canonicalId": null,
+      "canonicalId": "recursive/flint-v1.1",
       "family": "flint-free",
-      "openWeights": false,
+      "openWeights": true,
       "context": 262144,
       "outputLimit": 262144,
       "inputModalities": [
@@ -650,8 +650,8 @@
       "reasoning": true,
       "tools": true,
       "structuredOutput": false,
-      "releaseDate": "2026-12-09",
-      "lastUpdated": "2026-12-09",
+      "releaseDate": "2026-12-02",
+      "lastUpdated": "2026-12-02",
       "aa": null,
       "deltaIntelligence": null,
       "isNew": false
