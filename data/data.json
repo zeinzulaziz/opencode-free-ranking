@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T08:39:31.583Z",
+  "generatedAt": "2026-12-13T06:47:55.125Z",
   "sources": {
     "zen": "https://opencode.ai/zen/v1/models",
     "openrouter": "https://openrouter.ai/api/v1/models",
@@ -7,14 +7,14 @@
     "attribution": "https://artificialanalysis.ai/models"
   },
   "summary": {
-    "total": 22,
+    "total": 21,
     "rated": 12,
-    "unrated": 10,
+    "unrated": 9,
     "topModelId": "meta/muse-ember-1.1:free",
     "topProvider": "openrouter",
     "byProvider": {
       "zen": {
-        "total": 12,
+        "total": 11,
         "rated": 6
       },
       "openrouter": {
@@ -512,34 +512,6 @@
       "structuredOutput": true,
       "releaseDate": "2026-12-04",
       "lastUpdated": "2026-12-04",
-      "aa": null,
-      "deltaIntelligence": null,
-      "isNew": false
-    },
-    {
-      "id": "seaglass-alpha-free",
-      "key": "zen:seaglass-alpha-free",
-      "provider": "zen",
-      "providerId": "seaglass-alpha-free",
-      "displayId": "opencode/seaglass-alpha-free",
-      "name": "Seaglass Alpha Free",
-      "description": "Stealth reasoning model, free for a limited time",
-      "canonicalId": null,
-      "family": null,
-      "openWeights": false,
-      "context": 1048576,
-      "outputLimit": 131072,
-      "inputModalities": [
-        "text"
-      ],
-      "outputModalities": [
-        "text"
-      ],
-      "reasoning": true,
-      "tools": true,
-      "structuredOutput": false,
-      "releaseDate": "2026-11-26",
-      "lastUpdated": "2026-11-26",
       "aa": null,
       "deltaIntelligence": null,
       "isNew": false
