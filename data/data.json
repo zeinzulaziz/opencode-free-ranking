@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T07:55:23.436Z",
+  "generatedAt": "2026-12-16T23:22:17.357Z",
   "sources": {
     "zen": "https://opencode.ai/zen/v1/models",
     "openrouter": "https://openrouter.ai/api/v1/models",
@@ -7,62 +7,23 @@
     "attribution": "https://artificialanalysis.ai/models"
   },
   "summary": {
-    "total": 23,
-    "rated": 13,
+    "total": 22,
+    "rated": 12,
     "unrated": 10,
-    "topModelId": "meta/muse-ember-1.1:free",
-    "topProvider": "openrouter",
+    "topModelId": "deepseek-v4.1-flash-free",
+    "topProvider": "zen",
     "byProvider": {
       "zen": {
         "total": 11,
         "rated": 6
       },
       "openrouter": {
-        "total": 12,
-        "rated": 7
+        "total": 11,
+        "rated": 6
       }
     }
   },
   "models": [
-    {
-      "id": "meta/muse-ember-1.1:free",
-      "key": "openrouter:meta/muse-ember-1.1:free",
-      "provider": "openrouter",
-      "providerId": "meta/muse-ember-1.1:free",
-      "displayId": "openrouter/meta/muse-ember-1.1:free",
-      "name": "Meta: Muse Ember 1.1 (free)",
-      "description": "Muse Ember 1.1 is a lightweight execution model from Meta and the successor to [Muse Ember](/meta/muse-ember). It is suited for high-volume coding and agent work, such as coding subtasks, document...",
-      "canonicalId": "meta/muse-ember-1.1-20261208",
-      "family": null,
-      "openWeights": false,
-      "context": 1048576,
-      "outputLimit": 0,
-      "inputModalities": [
-        "text",
-        "image",
-        "file",
-        "audio",
-        "video"
-      ],
-      "outputModalities": [
-        "text"
-      ],
-      "reasoning": true,
-      "tools": true,
-      "structuredOutput": true,
-      "releaseDate": "2026-12-08",
-      "lastUpdated": null,
-      "aa": {
-        "slug": "muse-ember-1-1",
-        "name": "Muse Ember 1.1 (Max)",
-        "url": "https://artificialanalysis.ai/models/muse-ember-1-1",
-        "intelligence": 41,
-        "effort": null,
-        "rankAmongFree": 1
-      },
-      "deltaIntelligence": 0,
-      "isNew": false
-    },
     {
       "id": "deepseek-v4.1-flash-free",
       "key": "zen:deepseek-v4.1-flash-free",
@@ -99,7 +60,7 @@
         "effort": null,
         "rankAmongFree": 1
       },
-      "deltaIntelligence": 9,
+      "deltaIntelligence": 0,
       "isNew": false
     },
     {
@@ -173,10 +134,10 @@
         "url": "https://artificialanalysis.ai/models/glm-5-3",
         "intelligence": 32,
         "effort": null,
-        "rankAmongFree": 2
+        "rankAmongFree": 1
       },
-      "deltaIntelligence": null,
-      "isNew": true
+      "deltaIntelligence": 0,
+      "isNew": false
     },
     {
       "id": "mimo-v2.6-flash-free",
@@ -298,7 +259,7 @@
         "url": "https://artificialanalysis.ai/models/nemotron-3-5-super-vl",
         "intelligence": 14,
         "effort": null,
-        "rankAmongFree": 3
+        "rankAmongFree": 2
       },
       "deltaIntelligence": 0,
       "isNew": false
@@ -370,7 +331,7 @@
         "url": "https://artificialanalysis.ai/models/nvidia-nemotron-3-ultra-550b-a55b",
         "intelligence": 12,
         "effort": null,
-        "rankAmongFree": 4
+        "rankAmongFree": 3
       },
       "deltaIntelligence": 0,
       "isNew": false
@@ -405,7 +366,7 @@
         "url": "https://artificialanalysis.ai/models/nemotron-3-5-lightning",
         "intelligence": 6,
         "effort": null,
-        "rankAmongFree": 5
+        "rankAmongFree": 4
       },
       "deltaIntelligence": 0,
       "isNew": false
@@ -477,7 +438,7 @@
         "url": "https://artificialanalysis.ai/models/gemma-4-26b-a4b",
         "intelligence": 4,
         "effort": null,
-        "rankAmongFree": 6
+        "rankAmongFree": 5
       },
       "deltaIntelligence": 0,
       "isNew": false
@@ -514,7 +475,7 @@
         "url": "https://artificialanalysis.ai/models/gemma-4-31b",
         "intelligence": 4,
         "effort": null,
-        "rankAmongFree": 7
+        "rankAmongFree": 6
       },
       "deltaIntelligence": 0,
       "isNew": false
@@ -776,7 +737,7 @@
       "lastUpdated": null,
       "aa": null,
       "deltaIntelligence": null,
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "jev-1.13-free",
