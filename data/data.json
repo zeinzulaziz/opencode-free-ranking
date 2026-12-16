@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T06:58:44.613Z",
+  "generatedAt": "2026-12-16T07:55:23.436Z",
   "sources": {
     "zen": "https://opencode.ai/zen/v1/models",
     "openrouter": "https://openrouter.ai/api/v1/models",
@@ -7,9 +7,9 @@
     "attribution": "https://artificialanalysis.ai/models"
   },
   "summary": {
-    "total": 21,
-    "rated": 12,
-    "unrated": 9,
+    "total": 23,
+    "rated": 13,
+    "unrated": 10,
     "topModelId": "meta/muse-ember-1.1:free",
     "topProvider": "openrouter",
     "byProvider": {
@@ -18,8 +18,8 @@
         "rated": 6
       },
       "openrouter": {
-        "total": 10,
-        "rated": 6
+        "total": 12,
+        "rated": 7
       }
     }
   },
@@ -64,6 +64,45 @@
       "isNew": false
     },
     {
+      "id": "deepseek-v4.1-flash-free",
+      "key": "zen:deepseek-v4.1-flash-free",
+      "provider": "zen",
+      "providerId": "deepseek-v4.1-flash-free",
+      "displayId": "opencode/deepseek-v4.1-flash-free",
+      "name": "DeepSeek V4.1 Flash 1214 Free",
+      "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
+      "canonicalId": "deepseek/deepseek-v4.1-flash-1214",
+      "family": "deepseek-flash-free",
+      "openWeights": true,
+      "context": 200000,
+      "outputLimit": 32000,
+      "inputModalities": [
+        "text",
+        "image/jpeg",
+        "image/png",
+        "image/gif",
+        "image/webp"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tools": true,
+      "structuredOutput": true,
+      "releaseDate": "2026-12-14",
+      "lastUpdated": "2026-12-14",
+      "aa": {
+        "slug": "deepseek-v4-1-flash",
+        "name": "DeepSeek V4.1 Flash 1214 (Max)",
+        "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+        "intelligence": 41,
+        "effort": null,
+        "rankAmongFree": 1
+      },
+      "deltaIntelligence": 9,
+      "isNew": false
+    },
+    {
       "id": "muse-ember-1.1-free",
       "key": "zen:muse-ember-1.1-free",
       "provider": "zen",
@@ -99,30 +138,26 @@
         "url": "https://artificialanalysis.ai/models/muse-ember-1-1",
         "intelligence": 41,
         "effort": null,
-        "rankAmongFree": 1
+        "rankAmongFree": 2
       },
       "deltaIntelligence": 0,
       "isNew": false
     },
     {
-      "id": "deepseek-v4.1-flash-free",
-      "key": "zen:deepseek-v4.1-flash-free",
-      "provider": "zen",
-      "providerId": "deepseek-v4.1-flash-free",
-      "displayId": "opencode/deepseek-v4.1-flash-free",
-      "name": "DeepSeek V4.1 Flash Free",
-      "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
-      "canonicalId": "deepseek/deepseek-v4.1-flash-1017",
-      "family": "deepseek-flash-free",
+      "id": "z-ai/glm-5.3:free",
+      "key": "openrouter:z-ai/glm-5.3:free",
+      "provider": "openrouter",
+      "providerId": "z-ai/glm-5.3:free",
+      "displayId": "openrouter/z-ai/glm-5.3:free",
+      "name": "Z.ai: GLM 5.3 (free)",
+      "description": "GLM-5.3 is a large-scale reasoning model from Z.ai, built for complex software engineering and long-horizon agent tasks. It supports text input and output with a 1M-token context window, and improves...",
+      "canonicalId": "z-ai/glm-5.3-20260816",
+      "family": null,
       "openWeights": true,
-      "context": 200000,
-      "outputLimit": 32000,
+      "context": 1048576,
+      "outputLimit": 0,
       "inputModalities": [
-        "text",
-        "image/jpeg",
-        "image/png",
-        "image/gif",
-        "image/webp"
+        "text"
       ],
       "outputModalities": [
         "text"
@@ -130,18 +165,18 @@
       "reasoning": true,
       "tools": true,
       "structuredOutput": true,
-      "releaseDate": "2026-10-17",
-      "lastUpdated": "2026-10-17",
+      "releaseDate": "2026-08-18",
+      "lastUpdated": null,
       "aa": {
-        "slug": "deepseek-v4-1-flash-1017",
-        "name": "DeepSeek V4.1 Flash 1017 (Max)",
-        "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
+        "slug": "glm-5-3",
+        "name": "GLM-5.3 (Max)",
+        "url": "https://artificialanalysis.ai/models/glm-5-3",
         "intelligence": 32,
         "effort": null,
         "rankAmongFree": 2
       },
-      "deltaIntelligence": 0,
-      "isNew": false
+      "deltaIntelligence": null,
+      "isNew": true
     },
     {
       "id": "mimo-v2.6-flash-free",
@@ -263,7 +298,7 @@
         "url": "https://artificialanalysis.ai/models/nemotron-3-5-super-vl",
         "intelligence": 14,
         "effort": null,
-        "rankAmongFree": 2
+        "rankAmongFree": 3
       },
       "deltaIntelligence": 0,
       "isNew": false
@@ -335,7 +370,7 @@
         "url": "https://artificialanalysis.ai/models/nvidia-nemotron-3-ultra-550b-a55b",
         "intelligence": 12,
         "effort": null,
-        "rankAmongFree": 3
+        "rankAmongFree": 4
       },
       "deltaIntelligence": 0,
       "isNew": false
@@ -370,7 +405,7 @@
         "url": "https://artificialanalysis.ai/models/nemotron-3-5-lightning",
         "intelligence": 6,
         "effort": null,
-        "rankAmongFree": 4
+        "rankAmongFree": 5
       },
       "deltaIntelligence": 0,
       "isNew": false
@@ -442,7 +477,7 @@
         "url": "https://artificialanalysis.ai/models/gemma-4-26b-a4b",
         "intelligence": 4,
         "effort": null,
-        "rankAmongFree": 5
+        "rankAmongFree": 6
       },
       "deltaIntelligence": 0,
       "isNew": false
@@ -479,7 +514,7 @@
         "url": "https://artificialanalysis.ai/models/gemma-4-31b",
         "intelligence": 4,
         "effort": null,
-        "rankAmongFree": 6
+        "rankAmongFree": 7
       },
       "deltaIntelligence": 0,
       "isNew": false
@@ -714,6 +749,34 @@
       "aa": null,
       "deltaIntelligence": null,
       "isNew": false
+    },
+    {
+      "id": "scaledown/toolcall-fast:free",
+      "key": "openrouter:scaledown/toolcall-fast:free",
+      "provider": "openrouter",
+      "providerId": "scaledown/toolcall-fast:free",
+      "displayId": "openrouter/scaledown/toolcall-fast:free",
+      "name": "ScaleDown: Toolcall Fast (free)",
+      "description": "Toolcall-Fast is the same Constrained Decoding Model (CDM) as ScaleDown Toolcall, with input capped at 100k tokens so it responds with lower latency. It is constrained to the tools you...",
+      "canonicalId": "scaledown/toolcall-fast-20261215",
+      "family": null,
+      "openWeights": false,
+      "context": 100000,
+      "outputLimit": 0,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": false,
+      "tools": true,
+      "structuredOutput": false,
+      "releaseDate": "2026-12-15",
+      "lastUpdated": null,
+      "aa": null,
+      "deltaIntelligence": null,
+      "isNew": true
     },
     {
       "id": "jev-1.13-free",
