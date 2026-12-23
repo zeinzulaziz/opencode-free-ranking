@@ -23,6 +23,7 @@
     });
   }
   function scoreOf(m) { return m.aa && typeof m.aa.intelligence === "number" ? m.aa.intelligence : null; }
+  function arenaOf(m) { return m.arena && typeof m.arena.rating === "number" ? m.arena : null; }
 
   function fmtCtx(n) {
     if (!n) return "–";
@@ -67,6 +68,11 @@
         '<span class="score-meter" aria-hidden="true"><span class="score-meter-fill" style="width:' + pct + '%"></span></span>' + delta +
         '<a class="aa-link" href="' + esc(m.aa.url) + '" target="_blank" rel="noopener" aria-label="Open the Artificial Analysis page for ' + esc(m.name) + '">AA ↗</a></span></span>'
       : '<span class="score-wrap"><span class="score-line"><span class="score-num none">Not rated yet</span></span></span>';
+    var arena = arenaOf(m);
+    var arenaWrap = arena
+      ? '<span class="arena-num" title="' + esc(arena.name) + (arena.rank ? " · Arena rank " + arena.rank : "") + '">' + Math.round(arena.rating) + "</span>" +
+        '<span class="arena-votes">' + fmtNum(arena.votes) + " votes</span>"
+      : '<span class="score-num none">—</span>';
     var isOpenRouter = m.provider === "openrouter";
     var providerChip = '<span class="chip chip-provider"><span class="dot' + (isOpenRouter ? " dot-openrouter" : "") + '" aria-hidden="true"></span>' + (isOpenRouter ? "OpenRouter" : "Zen") + "</span>";
     var newChip = m.isNew ? '<span class="chip chip-new">new</span>' : "";
@@ -76,6 +82,7 @@
       '<span class="model-line"><span class="model-name">' + esc(m.name) + "</span>" + newChip + "</span>" +
       '<span class="model-meta"><span class="model-id">' + esc(m.displayId || ("opencode/" + m.id)) + "</span>" + providerChip + "</span></button></td>" +
       '<td class="score-cell" data-label="AA score" data-value="' + (rated ? score : -1) + '">' + scoreWrap + "</td>" +
+      '<td class="arena-cell" data-label="Arena Elo" data-value="' + (arena ? arena.rating : -1) + '">' + arenaWrap + "</td>" +
       '<td class="ctx-cell" data-label="Context" data-value="' + (m.context || 0) + '"><span class="ctx">' + fmtCtx(m.context) + "</span></td>" +
       '<td class="date-cell" data-label="Release" data-value="' + esc(m.releaseDate || "") + '"><span class="date">' + fmtDate(m.releaseDate) + "</span></td>" +
       '<td class="caps-cell" data-label="Capabilities">' + capsHtml(m) + "</td></tr>";
@@ -119,6 +126,7 @@
       deltaEl.textContent = (m.deltaIntelligence > 0 ? "Up " : "Down ") + Math.abs(m.deltaIntelligence).toFixed(1) + " points since the previous snapshot.";
       deltaEl.className = "d-delta" + (m.deltaIntelligence < 0 ? " down" : "");
     } else if (score !== null) { deltaEl.textContent = "Score unchanged since the previous snapshot."; deltaEl.className = "d-delta flat"; }
+    else if (arenaOf(m)) { deltaEl.textContent = "No Artificial Analysis score yet; Arena Elo " + Math.round(arenaOf(m).rating) + " from " + fmtNum(arenaOf(m).votes) + " votes."; deltaEl.className = "d-delta flat"; }
     else { deltaEl.textContent = "No Artificial Analysis score for this model yet."; deltaEl.className = "d-delta flat"; }
     $("dCanonical").textContent = m.canonicalId || "– (not published by the provider)";
     $("dContext").textContent = fmtNum(m.context) + " token";
@@ -131,6 +139,13 @@
       ? m.aa.name + " · rank " + m.aa.rankAmongFree + (m.provider === "openrouter" ? " among scored OpenRouter models" : " among scored Zen models") + (m.aa.effort ? " · effort " + m.aa.effort : "")
       : "Not yet rated by AA";
     $("dAaLink").href = score !== null ? m.aa.url : "https://artificialanalysis.ai/models";
+    var arenaDetail = arenaOf(m);
+    var dArenaEl = $("dArena");
+    if (dArenaEl) {
+      dArenaEl.textContent = arenaDetail
+        ? arenaDetail.name + " · Elo " + Math.round(arenaDetail.rating) + (arenaDetail.rank ? " · overall rank " + arenaDetail.rank : "") + " · " + fmtNum(arenaDetail.votes) + " votes"
+        : "Not on the Arena leaderboard";
+    }
     var providerLink = $("dProviderLink");
     if (providerLink) {
       if (m.provider === "openrouter") {
@@ -162,6 +177,7 @@
       if (!cell) return "";
       if (key === "rank") return Number(cell.dataset.value || 9999);
       if (key === "intelligence") return Number(cell.dataset.value || -1);
+      if (key === "arena") return Number(cell.dataset.value || -1);
       if (key === "context") return Number(cell.dataset.value || 0);
       if (key === "release") return cell.dataset.value || "";
       return cell.dataset.value || cell.textContent.trim();

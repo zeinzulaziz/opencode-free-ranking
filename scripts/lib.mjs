@@ -2,6 +2,8 @@ export const ZEN_URL = "https://opencode.ai/zen/v1/models";
 export const AA_BASE = "https://artificialanalysis.ai";
 export const AA_MODELS_URL = AA_BASE + "/models";
 export const AA_API_URL = AA_BASE + "/api/v2/language/models/free";
+export const ARENA_DATASET_URL = "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset";
+export const ARENA_ROWS_URL = "https://datasets-server.huggingface.co/filter?dataset=lmarena-ai%2Fleaderboard-dataset&config=text&split=latest&where=%22category%22%3D%27overall%27";
 
 export function slugify(value) {
   return String(value || "")
@@ -82,6 +84,34 @@ export function matchAaFromApiList(items, candidates) {
   return null;
 }
 
+export function arenaSlugFromName(name) {
+  return slugify(String(name || "").replace(/\s*\([^)]*\)/g, " "));
+}
+
+export function matchArenaFromApiList(items, candidates) {
+  const bySlug = new Map();
+  for (const item of items || []) {
+    if (!item || (item.category && item.category !== "overall")) continue;
+    const slug = arenaSlugFromName(item.model_name);
+    const rating = Number(item.rating);
+    if (!slug || !Number.isFinite(rating)) continue;
+    const prev = bySlug.get(slug);
+    if (!prev || rating > prev.rating) {
+      bySlug.set(slug, {
+        name: String(item.model_name),
+        rating: Math.round(rating * 10) / 10,
+        votes: Number.isFinite(Number(item.vote_count)) ? Math.round(Number(item.vote_count)) : 0,
+        rank: Number.isFinite(Number(item.rank)) ? Math.round(Number(item.rank)) : null,
+      });
+    }
+  }
+  for (const slug of candidates || []) {
+    const hit = bySlug.get(slug);
+    if (hit) return hit;
+  }
+  return null;
+}
+
 export function rankModels(models) {
   const providerOf = (x) => x.provider || "zen";
   const ratedAll = models.filter((x) => x.aa && typeof x.aa.intelligence === "number");
@@ -98,10 +128,14 @@ export function rankModels(models) {
   const tieBreak = (a, b) =>
     providerOf(a).localeCompare(providerOf(b)) || String(a.id).localeCompare(String(b.id));
   const rated = [...ratedAll].sort((a, b) => b.aa.intelligence - a.aa.intelligence || tieBreak(a, b));
-  const unrated = models
-    .filter((x) => !(x.aa && typeof x.aa.intelligence === "number"))
+  const unrated = models.filter((x) => !(x.aa && typeof x.aa.intelligence === "number"));
+  const arenaFallback = unrated
+    .filter((x) => x.arena && typeof x.arena.rating === "number")
+    .sort((a, b) => b.arena.rating - a.arena.rating || (b.context || 0) - (a.context || 0) || tieBreak(a, b));
+  const rest = unrated
+    .filter((x) => !(x.arena && typeof x.arena.rating === "number"))
     .sort((a, b) => (b.context || 0) - (a.context || 0) || tieBreak(a, b));
-  return [...rated, ...unrated];
+  return [...rated, ...arenaFallback, ...rest];
 }
 
 
@@ -144,6 +178,7 @@ export function normalizeZenModel(model) {
     releaseDate: model.release_date || null,
     lastUpdated: model.last_updated || null,
     aa: null,
+    arena: null,
     deltaIntelligence: null,
     isNew: false,
   };
@@ -192,6 +227,7 @@ export function normalizeOpenRouterModel(model) {
     releaseDate,
     lastUpdated: null,
     aa: null,
+    arena: null,
     deltaIntelligence: null,
     isNew: false,
   };

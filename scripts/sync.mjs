@@ -3,8 +3,8 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import {
-  ZEN_URL, AA_API_URL, AA_MODELS_URL, OPENROUTER_URL,
-  isFreeChatModel, isFreeOpenRouterModel, candidateAaSlugs, matchAaFromApiList,
+  ZEN_URL, AA_API_URL, AA_MODELS_URL, OPENROUTER_URL, ARENA_ROWS_URL, ARENA_DATASET_URL,
+  isFreeChatModel, isFreeOpenRouterModel, candidateAaSlugs, matchAaFromApiList, matchArenaFromApiList,
   rankModels, normalizeZenModel, normalizeOpenRouterModel, findLostScores,
 } from "./lib.mjs";
 import { buildPage } from "./build.mjs";
@@ -14,6 +14,8 @@ const OUT = path.join(ROOT, "data", "data.json");
 const UA = "zen-free-ranking/1.0 (+https://github.com/zeinzulaziz/opencode-free-ranking)";
 const TIMEOUT_MS = 20000;
 const MAX_AA_PAGES = 10;
+const ARENA_PAGE_SIZE = 100;
+const MAX_ARENA_PAGES = 20;
 
 async function fetchJson(url, headers, tries = 3) {
   let lastErr;
@@ -43,6 +45,20 @@ async function fetchAaModels(apiKey) {
     const pagination = body.pagination || {};
     if (!pagination.has_more) break;
     if (page === MAX_AA_PAGES) throw new Error("AA API pagination exceeds cap of " + MAX_AA_PAGES + " pages");
+  }
+  return items;
+}
+
+async function fetchArenaRows() {
+  const items = [];
+  for (let page = 0; page < MAX_ARENA_PAGES; page++) {
+    const offset = page * ARENA_PAGE_SIZE;
+    const body = await fetchJson(ARENA_ROWS_URL + "&offset=" + offset + "&length=" + ARENA_PAGE_SIZE);
+    const rows = Array.isArray(body.rows) ? body.rows : [];
+    for (const r of rows) if (r && r.row) items.push(r.row);
+    const total = typeof body.num_rows_total === "number" ? body.num_rows_total : null;
+    if (rows.length === 0 || (total !== null && items.length >= total)) break;
+    if (page === MAX_ARENA_PAGES - 1) throw new Error("Arena rows exceed cap of " + MAX_ARENA_PAGES + " pages");
   }
   return items;
 }
@@ -78,6 +94,14 @@ async function main() {
   const aaItems = await fetchAaModels(aaKey);
   console.log("AA free API models read:", aaItems.length);
 
+  let arenaItems = [];
+  try {
+    arenaItems = await fetchArenaRows();
+    console.log("Arena (LMArena) rows read:", arenaItems.length);
+  } catch (e) {
+    console.warn("Warning: Arena fetch failed, continuing without Arena ratings:", e && e.message ? e.message : e);
+  }
+
   const prev = await previousData();
   const prevById = new Map(((prev && prev.models) || []).map((m) => [m.key || ((m.provider || "zen") + ":" + m.id), m]));
 
@@ -99,6 +123,11 @@ async function main() {
       model.isNew = !prevById.has(model.key);
       console.log(model.id, "-> not rated by AA yet");
     }
+    const arenaMatched = matchArenaFromApiList(arenaItems, candidates);
+    if (arenaMatched) {
+      model.arena = arenaMatched;
+      console.log(model.id, "-> Arena", arenaMatched.name, arenaMatched.rating);
+    }
   }
 
   const ranked = rankModels(free);
@@ -110,10 +139,11 @@ async function main() {
   const ratedCount = ranked.filter((m) => m.aa).length;
   const out = {
     generatedAt: new Date().toISOString(),
-    sources: { zen: ZEN_URL, openrouter: OPENROUTER_URL, artificialAnalysis: AA_API_URL, attribution: AA_MODELS_URL },
+    sources: { zen: ZEN_URL, openrouter: OPENROUTER_URL, artificialAnalysis: AA_API_URL, attribution: AA_MODELS_URL, arena: ARENA_DATASET_URL },
     summary: {
       total: ranked.length,
       rated: ratedCount,
+      arenaRated: ranked.filter((m) => m.arena).length,
       unrated: ranked.length - ratedCount,
       topModelId: ratedCount ? ranked[0].id : null,
       topProvider: ratedCount ? ranked[0].provider || "zen" : null,

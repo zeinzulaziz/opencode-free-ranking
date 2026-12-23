@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { slugify, isFreeChatModel, candidateAaSlugs, rankModels, findLostScores, matchAaFromApiList, isFreeOpenRouterModel, buildHtml, CSS_TAG, APP_TAG, DATA_MARKER } from "./lib.mjs";
+import { slugify, isFreeChatModel, candidateAaSlugs, rankModels, findLostScores, matchAaFromApiList, matchArenaFromApiList, arenaSlugFromName, isFreeOpenRouterModel, buildHtml, CSS_TAG, APP_TAG, DATA_MARKER } from "./lib.mjs";
 
 test("slugify", () => {
   assert.equal(slugify("MiMo-V2.6-Flash"), "mimo-v2-6-flash");
@@ -51,6 +51,33 @@ test("rankModels: rated on top by score, unrated below by context", () => {
   const ranked = rankModels(models);
   assert.deepEqual(ranked.map((x) => x.id), ["c", "b", "d", "a"]);
   assert.equal(ranked[0].aa.rankAmongFree, 1);
+});
+
+test("matchArenaFromApiList: slug dari nama Arena, strip kualifikasi dalam kurung, hanya kategori overall", () => {
+  const items = [
+    { model_name: "MiMo-V2.6-Flash", rating: 1451.24, vote_count: 49539, rank: 58, category: "overall" },
+    { model_name: "NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)", rating: 1445.7, vote_count: 11320, rank: 68, category: "overall" },
+    { model_name: "MiMo-V2.6-Flash", rating: 1600, vote_count: 10, rank: 1, category: "expert" },
+    { model_name: "GLM-5.1", rating: "bukan-angka", vote_count: 1, rank: 45, category: "overall" },
+  ];
+  assert.equal(arenaSlugFromName("NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)"), "nvidia-nemotron-3-ultra-550b-a55b");
+  const mimo = matchArenaFromApiList(items, ["mimo-v2-6-flash"]);
+  assert.equal(mimo.rating, 1451.2);
+  assert.equal(mimo.votes, 49539);
+  assert.equal(mimo.rank, 58);
+  assert.equal(matchArenaFromApiList(items, ["nvidia-nemotron-3-ultra-550b-a55b"]).rating, 1445.7);
+  assert.equal(matchArenaFromApiList(items, ["glm-5-1"]), null);
+  assert.equal(matchArenaFromApiList(items, ["glm-5-3"]), null);
+});
+
+test("rankModels: model tanpa AA tapi ada Arena berada di bawah yang terAA, di atas yang tanpa keduanya", () => {
+  const models = [
+    { id: "plain", context: 999, aa: null, arena: null },
+    { id: "arena-low", context: 1, aa: null, arena: { rating: 1300 } },
+    { id: "aa", context: 1, aa: { intelligence: 10 }, arena: { rating: 1500 } },
+    { id: "arena-high", context: 1, aa: null, arena: { rating: 1450 } },
+  ];
+  assert.deepEqual(rankModels(models).map((x) => x.id), ["aa", "arena-high", "arena-low", "plain"]);
 });
 
 test("findLostScores menandai model yang masih ada tapi kehilangan skor", () => {
