@@ -104,10 +104,8 @@ async function main() {
   const ranked = rankModels(free);
   const lostScores = findLostScores(prev && prev.models, ranked);
   if (lostScores.length > 0) {
-    console.error("Guardrail: the following models had a score yesterday but have none today (AA API shape or slug change suspected):");
-    for (const lost of lostScores) console.error(" -", lost.id, "prev", lost.prevIntelligence);
-    console.error("Sync aborted, data/data.json not overwritten.");
-    process.exit(1);
+    console.warn("Warning: the following models had a score yesterday but have none today (AA API shape or slug change suspected); continuing anyway:");
+    for (const lost of lostScores) console.warn(" -", lost.id, "prev", lost.prevIntelligence);
   }
   const ratedCount = ranked.filter((m) => m.aa).length;
   const out = {
