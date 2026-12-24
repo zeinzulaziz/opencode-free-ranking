@@ -90,20 +90,24 @@ export function arenaSlugFromName(name) {
 
 export function matchArenaFromApiList(items, candidates) {
   const bySlug = new Map();
+  const register = (key, entry) => {
+    if (!key) return;
+    const prev = bySlug.get(key);
+    if (!prev || entry.rating > prev.rating) bySlug.set(key, entry);
+  };
   for (const item of items || []) {
     if (!item || (item.category && item.category !== "overall")) continue;
     const slug = arenaSlugFromName(item.model_name);
     const rating = Number(item.rating);
     if (!slug || !Number.isFinite(rating)) continue;
-    const prev = bySlug.get(slug);
-    if (!prev || rating > prev.rating) {
-      bySlug.set(slug, {
-        name: String(item.model_name),
-        rating: Math.round(rating * 10) / 10,
-        votes: Number.isFinite(Number(item.vote_count)) ? Math.round(Number(item.vote_count)) : 0,
-        rank: Number.isFinite(Number(item.rank)) ? Math.round(Number(item.rank)) : null,
-      });
-    }
+    const entry = {
+      name: String(item.model_name),
+      rating: Math.round(rating * 10) / 10,
+      votes: Number.isFinite(Number(item.vote_count)) ? Math.round(Number(item.vote_count)) : 0,
+      rank: Number.isFinite(Number(item.rank)) ? Math.round(Number(item.rank)) : null,
+    };
+    register(slug, entry);
+    register(stripParamSuffix(slug), entry);
   }
   for (const slug of candidates || []) {
     const hit = bySlug.get(slug);

@@ -59,6 +59,7 @@ test("matchArenaFromApiList: slug dari nama Arena, strip kualifikasi dalam kurun
     { model_name: "NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)", rating: 1445.7, vote_count: 11320, rank: 68, category: "overall" },
     { model_name: "MiMo-V2.6-Flash", rating: 1600, vote_count: 10, rank: 1, category: "expert" },
     { model_name: "GLM-5.1", rating: "bukan-angka", vote_count: 1, rank: 45, category: "overall" },
+    { model_name: "NVIDIA-Nemotron-3.5-Lightning-30B-A3B (NVFP4)", rating: 1329.1, vote_count: 24815, rank: 246, category: "overall" },
   ];
   assert.equal(arenaSlugFromName("NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)"), "nvidia-nemotron-3-ultra-550b-a55b");
   const mimo = matchArenaFromApiList(items, ["mimo-v2-6-flash"]);
@@ -68,6 +69,8 @@ test("matchArenaFromApiList: slug dari nama Arena, strip kualifikasi dalam kurun
   assert.equal(matchArenaFromApiList(items, ["nvidia-nemotron-3-ultra-550b-a55b"]).rating, 1445.7);
   assert.equal(matchArenaFromApiList(items, ["glm-5-1"]), null);
   assert.equal(matchArenaFromApiList(items, ["glm-5-3"]), null);
+  assert.equal(matchArenaFromApiList(items, ["nvidia-nemotron-3-5-lightning"]).rating, 1329.1);
+  assert.equal(matchArenaFromApiList(items, candidateAaSlugs({ id: "nvidia/nemotron-3.5-lightning", name: "Nemotron 3.5 Lightning", canonical_id: "nvidia/nemotron-3.5-lightning-30b-a3b" })).rating, 1329.1);
 });
 
 test("rankModels: model tanpa AA tapi ada Arena berada di bawah yang terAA, di atas yang tanpa keduanya", () => {
