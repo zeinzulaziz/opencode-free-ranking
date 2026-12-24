@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T21:52:10.954Z",
+  "generatedAt": "2026-12-24T04:50:58.436Z",
   "sources": {
     "zen": "https://opencode.ai/zen/v1/models",
     "openrouter": "https://openrouter.ai/api/v1/models",
@@ -8,15 +8,15 @@
     "arena": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
   },
   "summary": {
-    "total": 23,
+    "total": 22,
     "rated": 5,
-    "arenaRated": 6,
-    "unrated": 18,
+    "arenaRated": 9,
+    "unrated": 17,
     "topModelId": "deepseek-v4.1-flash-free",
     "topProvider": "zen",
     "byProvider": {
       "zen": {
-        "total": 11,
+        "total": 10,
         "rated": 4
       },
       "openrouter": {
@@ -58,12 +58,12 @@
         "slug": "deepseek-v4-1-flash",
         "name": "DeepSeek V4.1 Flash 1214 (Max)",
         "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
-        "intelligence": 38,
+        "intelligence": 40,
         "effort": null,
         "rankAmongFree": 1
       },
       "arena": null,
-      "deltaIntelligence": 0,
+      "deltaIntelligence": 2,
       "isNew": false
     },
     {
@@ -114,7 +114,7 @@
       "provider": "zen",
       "providerId": "hy4-flash-free",
       "displayId": "opencode/hy4-flash-free",
-      "name": "Hy4 flash Free",
+      "name": "Hy4.1 flash Free",
       "description": "Tencent's lower-cost Hy4 tier for everyday agent and productivity tasks, with image understanding and a 1M-token context window.",
       "canonicalId": "tencent/hy4-flash",
       "family": "hy-flash-free",
@@ -182,7 +182,12 @@
         "effort": null,
         "rankAmongFree": 1
       },
-      "arena": null,
+      "arena": {
+        "name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)",
+        "rating": 1407.8,
+        "votes": 3993,
+        "rank": 155
+      },
       "deltaIntelligence": 0,
       "isNew": false
     },
@@ -222,9 +227,9 @@
       },
       "arena": {
         "name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)",
-        "rating": 1408.2,
-        "votes": 3990,
-        "rank": 154
+        "rating": 1407.8,
+        "votes": 3993,
+        "rank": 155
       },
       "deltaIntelligence": 0,
       "isNew": false
@@ -256,8 +261,8 @@
       "aa": null,
       "arena": {
         "name": "GLM-5.3 (Max)",
-        "rating": 1476.6,
-        "votes": 43393,
+        "rating": 1476.1,
+        "votes": 44214,
         "rank": 30
       },
       "deltaIntelligence": null,
@@ -304,9 +309,9 @@
       "aa": null,
       "arena": {
         "name": "MiMo-V2.6-Flash",
-        "rating": 1451.2,
-        "votes": 49539,
-        "rank": 58
+        "rating": 1451.6,
+        "votes": 52955,
+        "rank": 57
       },
       "deltaIntelligence": null,
       "isNew": false
@@ -338,9 +343,9 @@
       "aa": null,
       "arena": {
         "name": "NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)",
-        "rating": 1445.7,
-        "votes": 11320,
-        "rank": 68
+        "rating": 1445.3,
+        "votes": 11313,
+        "rank": 69
       },
       "deltaIntelligence": null,
       "isNew": false
@@ -374,9 +379,9 @@
       "aa": null,
       "arena": {
         "name": "Gemma 4 31B",
-        "rating": 1443.4,
-        "votes": 6098,
-        "rank": 76
+        "rating": 1443.1,
+        "votes": 6097,
+        "rank": 77
       },
       "deltaIntelligence": null,
       "isNew": false
@@ -410,32 +415,62 @@
       "aa": null,
       "arena": {
         "name": "Gemma 4 26B A4B",
-        "rating": 1434.5,
+        "rating": 1434.7,
         "votes": 6043,
-        "rank": 97
+        "rank": 98
       },
       "deltaIntelligence": null,
       "isNew": false
     },
     {
-      "id": "subq-savant-1.4-free",
-      "key": "zen:subq-savant-1.4-free",
-      "provider": "zen",
-      "providerId": "subq-savant-1.4-free",
-      "displayId": "opencode/subq-savant-1.4-free",
-      "name": "SubQ Savant 1.4 Free",
-      "description": "Subquadratic's long-context reasoning model that reads up to 4M tokens in one request, with tool calling, structured outputs, and image and PDF input",
-      "canonicalId": "subquadratic/subq-savant-1.4",
-      "family": "subq-savant",
-      "openWeights": false,
-      "context": 4194304,
-      "outputLimit": 4194304,
+      "id": "nvidia/nemotron-3.5-lightning:free",
+      "key": "openrouter:nvidia/nemotron-3.5-lightning:free",
+      "provider": "openrouter",
+      "providerId": "nvidia/nemotron-3.5-lightning:free",
+      "displayId": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "name": "NVIDIA: Nemotron 3.5 Lightning (free)",
+      "description": "NVIDIA Nemotron 3.5 Lightning is an open mixture-of-experts model from NVIDIA, with 3B active parameters out of 30B total. It is suited for high-throughput agentic workloads and specialized tasks that...",
+      "canonicalId": "nvidia/nemotron-3.5-lightning-20260807",
+      "family": null,
+      "openWeights": true,
+      "context": 1000000,
+      "outputLimit": 0,
       "inputModalities": [
-        "text",
-        "image/png",
-        "image/jpeg",
-        "image/webp",
-        "application/pdf"
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tools": true,
+      "structuredOutput": false,
+      "releaseDate": "2026-08-11",
+      "lastUpdated": null,
+      "aa": null,
+      "arena": {
+        "name": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B (NVFP4)",
+        "rating": 1329.4,
+        "votes": 24815,
+        "rank": 246
+      },
+      "deltaIntelligence": null,
+      "isNew": false
+    },
+    {
+      "id": "nemotron-3.5-lightning-free",
+      "key": "zen:nemotron-3.5-lightning-free",
+      "provider": "zen",
+      "providerId": "nemotron-3.5-lightning-free",
+      "displayId": "opencode/nemotron-3.5-lightning-free",
+      "name": "Nemotron 3.5 Lightning Free",
+      "description": "Fast NVIDIA Nemotron MoE for reliable agentic tasks across enterprise workloads",
+      "canonicalId": "nvidia/nemotron-3.5-lightning",
+      "family": "nemotron-lightning-free",
+      "openWeights": true,
+      "context": 262144,
+      "outputLimit": 262144,
+      "inputModalities": [
+        "text"
       ],
       "outputModalities": [
         "text"
@@ -443,10 +478,15 @@
       "reasoning": true,
       "tools": true,
       "structuredOutput": true,
-      "releaseDate": "2026-12-04",
-      "lastUpdated": "2026-12-04",
+      "releaseDate": "2026-08-11",
+      "lastUpdated": "2026-08-11",
       "aa": null,
-      "arena": null,
+      "arena": {
+        "name": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B (NVFP4)",
+        "rating": 1329.4,
+        "votes": 24815,
+        "rank": 246
+      },
       "deltaIntelligence": null,
       "isNew": false
     },
@@ -503,35 +543,6 @@
       "tools": true,
       "structuredOutput": true,
       "releaseDate": "2026-12-19",
-      "lastUpdated": null,
-      "aa": null,
-      "arena": null,
-      "deltaIntelligence": null,
-      "isNew": false
-    },
-    {
-      "id": "nvidia/nemotron-3.5-lightning:free",
-      "key": "openrouter:nvidia/nemotron-3.5-lightning:free",
-      "provider": "openrouter",
-      "providerId": "nvidia/nemotron-3.5-lightning:free",
-      "displayId": "openrouter/nvidia/nemotron-3.5-lightning:free",
-      "name": "NVIDIA: Nemotron 3.5 Lightning (free)",
-      "description": "NVIDIA Nemotron 3.5 Lightning is an open mixture-of-experts model from NVIDIA, with 3B active parameters out of 30B total. It is suited for high-throughput agentic workloads and specialized tasks that...",
-      "canonicalId": "nvidia/nemotron-3.5-lightning-20260807",
-      "family": null,
-      "openWeights": true,
-      "context": 1000000,
-      "outputLimit": 0,
-      "inputModalities": [
-        "text"
-      ],
-      "outputModalities": [
-        "text"
-      ],
-      "reasoning": true,
-      "tools": true,
-      "structuredOutput": false,
-      "releaseDate": "2026-08-11",
       "lastUpdated": null,
       "aa": null,
       "arena": null,
@@ -678,35 +689,6 @@
       "structuredOutput": false,
       "releaseDate": "2026-11-06",
       "lastUpdated": "2026-11-06",
-      "aa": null,
-      "arena": null,
-      "deltaIntelligence": null,
-      "isNew": false
-    },
-    {
-      "id": "nemotron-3.5-lightning-free",
-      "key": "zen:nemotron-3.5-lightning-free",
-      "provider": "zen",
-      "providerId": "nemotron-3.5-lightning-free",
-      "displayId": "opencode/nemotron-3.5-lightning-free",
-      "name": "Nemotron 3.5 Lightning Free",
-      "description": "Fast NVIDIA Nemotron MoE for reliable agentic tasks across enterprise workloads",
-      "canonicalId": "nvidia/nemotron-3.5-lightning",
-      "family": "nemotron-lightning-free",
-      "openWeights": true,
-      "context": 262144,
-      "outputLimit": 262144,
-      "inputModalities": [
-        "text"
-      ],
-      "outputModalities": [
-        "text"
-      ],
-      "reasoning": true,
-      "tools": true,
-      "structuredOutput": true,
-      "releaseDate": "2026-08-11",
-      "lastUpdated": "2026-08-11",
       "aa": null,
       "arena": null,
       "deltaIntelligence": null,
