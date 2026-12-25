@@ -17,11 +17,11 @@ const MAX_AA_PAGES = 10;
 const ARENA_PAGE_SIZE = 100;
 const MAX_ARENA_PAGES = 20;
 
-async function fetchJson(url, headers, tries = 3) {
+async function fetchJson(url, headers, tries = 3, timeoutMs = TIMEOUT_MS) {
   let lastErr;
   for (let i = 0; i < tries; i++) {
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
     try {
       const res = await fetch(url, { signal: ctrl.signal, headers: { "user-agent": UA, accept: "application/json", ...(headers || {}) } });
       clearTimeout(timer);
@@ -49,16 +49,32 @@ async function fetchAaModels(apiKey) {
   return items;
 }
 
+async function fetchArenaPage(page) {
+  const offset = page * ARENA_PAGE_SIZE;
+  // The HF datasets-server filter endpoint is slow (single pages took >20s in
+  // Actions and aborted); give Arena fetches a longer timeout.
+  const body = await fetchJson(ARENA_ROWS_URL + "&offset=" + offset + "&length=" + ARENA_PAGE_SIZE, null, 3, 60000);
+  return body;
+}
+
 async function fetchArenaRows() {
+  const first = await fetchArenaPage(0);
+  const firstRows = Array.isArray(first.rows) ? first.rows : [];
+  const total = typeof first.num_rows_total === "number" ? first.num_rows_total : null;
+  if (firstRows.length === 0) return [];
+  if (total !== null && total > MAX_ARENA_PAGES * ARENA_PAGE_SIZE) {
+    throw new Error("Arena rows exceed cap of " + MAX_ARENA_PAGES + " pages");
+  }
+  const pageCount = total !== null ? Math.ceil(total / ARENA_PAGE_SIZE) : MAX_ARENA_PAGES;
+  // Fetch the remaining pages in parallel instead of sequentially.
+  const rest = await Promise.all(
+    Array.from({ length: Math.max(0, pageCount - 1) }, (_, i) => fetchArenaPage(i + 1))
+  );
   const items = [];
-  for (let page = 0; page < MAX_ARENA_PAGES; page++) {
-    const offset = page * ARENA_PAGE_SIZE;
-    const body = await fetchJson(ARENA_ROWS_URL + "&offset=" + offset + "&length=" + ARENA_PAGE_SIZE);
+  for (const r of firstRows) if (r && r.row) items.push(r.row);
+  for (const body of rest) {
     const rows = Array.isArray(body.rows) ? body.rows : [];
     for (const r of rows) if (r && r.row) items.push(r.row);
-    const total = typeof body.num_rows_total === "number" ? body.num_rows_total : null;
-    if (rows.length === 0 || (total !== null && items.length >= total)) break;
-    if (page === MAX_ARENA_PAGES - 1) throw new Error("Arena rows exceed cap of " + MAX_ARENA_PAGES + " pages");
   }
   return items;
 }
