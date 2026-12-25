@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T21:53:52.373Z",
+  "generatedAt": "2026-12-25T08:42:01.826Z",
   "sources": {
     "zen": "https://opencode.ai/zen/v1/models",
     "openrouter": "https://openrouter.ai/api/v1/models",
@@ -10,7 +10,7 @@
   "summary": {
     "total": 22,
     "rated": 5,
-    "arenaRated": 0,
+    "arenaRated": 9,
     "unrated": 17,
     "topModelId": "deepseek-v4.1-flash-free",
     "topProvider": "zen",
@@ -182,7 +182,12 @@
         "effort": null,
         "rankAmongFree": 1
       },
-      "arena": null,
+      "arena": {
+        "name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)",
+        "rating": 1408,
+        "votes": 3989,
+        "rank": 157
+      },
       "deltaIntelligence": 0,
       "isNew": false
     },
@@ -218,8 +223,269 @@
         "effort": null,
         "rankAmongFree": 4
       },
-      "arena": null,
+      "arena": {
+        "name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)",
+        "rating": 1408,
+        "votes": 3989,
+        "rank": 157
+      },
       "deltaIntelligence": 0,
+      "isNew": false
+    },
+    {
+      "id": "z-ai/glm-5.3:free",
+      "key": "openrouter:z-ai/glm-5.3:free",
+      "provider": "openrouter",
+      "providerId": "z-ai/glm-5.3:free",
+      "displayId": "openrouter/z-ai/glm-5.3:free",
+      "name": "Z.ai: GLM 5.3 (free)",
+      "description": "GLM-5.3 is a large-scale reasoning model from Z.ai, built for complex software engineering and long-horizon agent tasks. It supports text input and output with a 1M-token context window, and improves...",
+      "canonicalId": "z-ai/glm-5.3-20260816",
+      "family": null,
+      "openWeights": true,
+      "context": 1048576,
+      "outputLimit": 0,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tools": true,
+      "structuredOutput": true,
+      "releaseDate": "2026-08-18",
+      "lastUpdated": null,
+      "aa": null,
+      "arena": {
+        "name": "GLM-5.3 (Max)",
+        "rating": 1476.5,
+        "votes": 44463,
+        "rank": 30
+      },
+      "deltaIntelligence": null,
+      "isNew": false
+    },
+    {
+      "id": "mimo-v2.6-flash-free",
+      "key": "zen:mimo-v2.6-flash-free",
+      "provider": "zen",
+      "providerId": "mimo-v2.6-flash-free",
+      "displayId": "opencode/mimo-v2.6-flash-free",
+      "name": "MiMo-V2.6-Flash Free",
+      "description": "MiMo Flash model for multimodal coding agents and long-context automation",
+      "canonicalId": "xiaomi/mimo-v2.6-flash",
+      "family": "mimo-flash-free",
+      "openWeights": true,
+      "context": 200000,
+      "outputLimit": 32000,
+      "inputModalities": [
+        "text",
+        "image/jpeg",
+        "image/png",
+        "image/gif",
+        "image/webp",
+        "image/bmp",
+        "audio/mpeg",
+        "audio/wav",
+        "audio/flac",
+        "audio/mp4",
+        "audio/ogg",
+        "video/mp4",
+        "video/quicktime",
+        "video/x-msvideo",
+        "video/x-ms-wmv"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tools": true,
+      "structuredOutput": false,
+      "releaseDate": "2026-09-22",
+      "lastUpdated": "2026-09-22",
+      "aa": null,
+      "arena": {
+        "name": "MiMo-V2.6-Flash",
+        "rating": 1451.3,
+        "votes": 54011,
+        "rank": 60
+      },
+      "deltaIntelligence": null,
+      "isNew": false
+    },
+    {
+      "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "key": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "openrouter",
+      "providerId": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "displayId": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "name": "NVIDIA: Nemotron 3 Ultra (free)",
+      "description": "NVIDIA Nemotron 3 Ultra is an open frontier-reasoning and orchestration model from NVIDIA, with 55B active parameters out of 550B total (MoE). Built on a hybrid Transformer-Mamba mixture-of-experts architecture, it...",
+      "canonicalId": "nvidia/nemotron-3-ultra-550b-a55b-20260604",
+      "family": null,
+      "openWeights": true,
+      "context": 1000000,
+      "outputLimit": 0,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tools": true,
+      "structuredOutput": false,
+      "releaseDate": "2026-06-04",
+      "lastUpdated": null,
+      "aa": null,
+      "arena": {
+        "name": "NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)",
+        "rating": 1445.4,
+        "votes": 11310,
+        "rank": 71
+      },
+      "deltaIntelligence": null,
+      "isNew": false
+    },
+    {
+      "id": "google/gemma-4-31b-it:free",
+      "key": "openrouter:google/gemma-4-31b-it:free",
+      "provider": "openrouter",
+      "providerId": "google/gemma-4-31b-it:free",
+      "displayId": "openrouter/google/gemma-4-31b-it:free",
+      "name": "Google: Gemma 4 31B (free)",
+      "description": "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output. Features a 256K token context window, configurable thinking/reasoning mode, native function...",
+      "canonicalId": "google/gemma-4-31b-it-20260402",
+      "family": null,
+      "openWeights": true,
+      "context": 262144,
+      "outputLimit": 0,
+      "inputModalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tools": true,
+      "structuredOutput": true,
+      "releaseDate": "2026-04-02",
+      "lastUpdated": null,
+      "aa": null,
+      "arena": {
+        "name": "Gemma 4 31B",
+        "rating": 1443.1,
+        "votes": 6097,
+        "rank": 78
+      },
+      "deltaIntelligence": null,
+      "isNew": false
+    },
+    {
+      "id": "google/gemma-4-26b-a4b-it:free",
+      "key": "openrouter:google/gemma-4-26b-a4b-it:free",
+      "provider": "openrouter",
+      "providerId": "google/gemma-4-26b-a4b-it:free",
+      "displayId": "openrouter/google/gemma-4-26b-a4b-it:free",
+      "name": "Google: Gemma 4 26B A4B  (free)",
+      "description": "Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts (MoE) model from Google DeepMind. Despite 25.2B total parameters, only 3.8B activate per token during inference — delivering near-31B quality at...",
+      "canonicalId": "google/gemma-4-26b-a4b-it-20260403",
+      "family": null,
+      "openWeights": true,
+      "context": 262144,
+      "outputLimit": 0,
+      "inputModalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tools": true,
+      "structuredOutput": true,
+      "releaseDate": "2026-04-03",
+      "lastUpdated": null,
+      "aa": null,
+      "arena": {
+        "name": "Gemma 4 26B A4B",
+        "rating": 1434.7,
+        "votes": 6045,
+        "rank": 100
+      },
+      "deltaIntelligence": null,
+      "isNew": false
+    },
+    {
+      "id": "nvidia/nemotron-3.5-lightning:free",
+      "key": "openrouter:nvidia/nemotron-3.5-lightning:free",
+      "provider": "openrouter",
+      "providerId": "nvidia/nemotron-3.5-lightning:free",
+      "displayId": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "name": "NVIDIA: Nemotron 3.5 Lightning (free)",
+      "description": "NVIDIA Nemotron 3.5 Lightning is an open mixture-of-experts model from NVIDIA, with 3B active parameters out of 30B total. It is suited for high-throughput agentic workloads and specialized tasks that...",
+      "canonicalId": "nvidia/nemotron-3.5-lightning-20260807",
+      "family": null,
+      "openWeights": true,
+      "context": 1000000,
+      "outputLimit": 0,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tools": true,
+      "structuredOutput": false,
+      "releaseDate": "2026-08-11",
+      "lastUpdated": null,
+      "aa": null,
+      "arena": {
+        "name": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B (NVFP4)",
+        "rating": 1329.5,
+        "votes": 24790,
+        "rank": 248
+      },
+      "deltaIntelligence": null,
+      "isNew": false
+    },
+    {
+      "id": "nemotron-3.5-lightning-free",
+      "key": "zen:nemotron-3.5-lightning-free",
+      "provider": "zen",
+      "providerId": "nemotron-3.5-lightning-free",
+      "displayId": "opencode/nemotron-3.5-lightning-free",
+      "name": "Nemotron 3.5 Lightning Free",
+      "description": "Fast NVIDIA Nemotron MoE for reliable agentic tasks across enterprise workloads",
+      "canonicalId": "nvidia/nemotron-3.5-lightning",
+      "family": "nemotron-lightning-free",
+      "openWeights": true,
+      "context": 262144,
+      "outputLimit": 262144,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "tools": true,
+      "structuredOutput": true,
+      "releaseDate": "2026-08-11",
+      "lastUpdated": "2026-08-11",
+      "aa": null,
+      "arena": {
+        "name": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B (NVFP4)",
+        "rating": 1329.5,
+        "votes": 24790,
+        "rank": 248
+      },
+      "deltaIntelligence": null,
       "isNew": false
     },
     {
@@ -282,93 +548,6 @@
       "isNew": false
     },
     {
-      "id": "z-ai/glm-5.3:free",
-      "key": "openrouter:z-ai/glm-5.3:free",
-      "provider": "openrouter",
-      "providerId": "z-ai/glm-5.3:free",
-      "displayId": "openrouter/z-ai/glm-5.3:free",
-      "name": "Z.ai: GLM 5.3 (free)",
-      "description": "GLM-5.3 is a large-scale reasoning model from Z.ai, built for complex software engineering and long-horizon agent tasks. It supports text input and output with a 1M-token context window, and improves...",
-      "canonicalId": "z-ai/glm-5.3-20260816",
-      "family": null,
-      "openWeights": true,
-      "context": 1048576,
-      "outputLimit": 0,
-      "inputModalities": [
-        "text"
-      ],
-      "outputModalities": [
-        "text"
-      ],
-      "reasoning": true,
-      "tools": true,
-      "structuredOutput": true,
-      "releaseDate": "2026-08-18",
-      "lastUpdated": null,
-      "aa": null,
-      "arena": null,
-      "deltaIntelligence": null,
-      "isNew": false
-    },
-    {
-      "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "key": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
-      "provider": "openrouter",
-      "providerId": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "displayId": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
-      "name": "NVIDIA: Nemotron 3 Ultra (free)",
-      "description": "NVIDIA Nemotron 3 Ultra is an open frontier-reasoning and orchestration model from NVIDIA, with 55B active parameters out of 550B total (MoE). Built on a hybrid Transformer-Mamba mixture-of-experts architecture, it...",
-      "canonicalId": "nvidia/nemotron-3-ultra-550b-a55b-20260604",
-      "family": null,
-      "openWeights": true,
-      "context": 1000000,
-      "outputLimit": 0,
-      "inputModalities": [
-        "text"
-      ],
-      "outputModalities": [
-        "text"
-      ],
-      "reasoning": true,
-      "tools": true,
-      "structuredOutput": false,
-      "releaseDate": "2026-06-04",
-      "lastUpdated": null,
-      "aa": null,
-      "arena": null,
-      "deltaIntelligence": null,
-      "isNew": false
-    },
-    {
-      "id": "nvidia/nemotron-3.5-lightning:free",
-      "key": "openrouter:nvidia/nemotron-3.5-lightning:free",
-      "provider": "openrouter",
-      "providerId": "nvidia/nemotron-3.5-lightning:free",
-      "displayId": "openrouter/nvidia/nemotron-3.5-lightning:free",
-      "name": "NVIDIA: Nemotron 3.5 Lightning (free)",
-      "description": "NVIDIA Nemotron 3.5 Lightning is an open mixture-of-experts model from NVIDIA, with 3B active parameters out of 30B total. It is suited for high-throughput agentic workloads and specialized tasks that...",
-      "canonicalId": "nvidia/nemotron-3.5-lightning-20260807",
-      "family": null,
-      "openWeights": true,
-      "context": 1000000,
-      "outputLimit": 0,
-      "inputModalities": [
-        "text"
-      ],
-      "outputModalities": [
-        "text"
-      ],
-      "reasoning": true,
-      "tools": true,
-      "structuredOutput": false,
-      "releaseDate": "2026-08-11",
-      "lastUpdated": null,
-      "aa": null,
-      "arena": null,
-      "deltaIntelligence": null,
-      "isNew": false
-    },
-    {
       "id": "scaledown/toolcall:free",
       "key": "openrouter:scaledown/toolcall:free",
       "provider": "openrouter",
@@ -391,68 +570,6 @@
       "tools": true,
       "structuredOutput": false,
       "releaseDate": "2026-12-01",
-      "lastUpdated": null,
-      "aa": null,
-      "arena": null,
-      "deltaIntelligence": null,
-      "isNew": false
-    },
-    {
-      "id": "google/gemma-4-26b-a4b-it:free",
-      "key": "openrouter:google/gemma-4-26b-a4b-it:free",
-      "provider": "openrouter",
-      "providerId": "google/gemma-4-26b-a4b-it:free",
-      "displayId": "openrouter/google/gemma-4-26b-a4b-it:free",
-      "name": "Google: Gemma 4 26B A4B  (free)",
-      "description": "Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts (MoE) model from Google DeepMind. Despite 25.2B total parameters, only 3.8B activate per token during inference — delivering near-31B quality at...",
-      "canonicalId": "google/gemma-4-26b-a4b-it-20260403",
-      "family": null,
-      "openWeights": true,
-      "context": 262144,
-      "outputLimit": 0,
-      "inputModalities": [
-        "text",
-        "image",
-        "video"
-      ],
-      "outputModalities": [
-        "text"
-      ],
-      "reasoning": true,
-      "tools": true,
-      "structuredOutput": true,
-      "releaseDate": "2026-04-03",
-      "lastUpdated": null,
-      "aa": null,
-      "arena": null,
-      "deltaIntelligence": null,
-      "isNew": false
-    },
-    {
-      "id": "google/gemma-4-31b-it:free",
-      "key": "openrouter:google/gemma-4-31b-it:free",
-      "provider": "openrouter",
-      "providerId": "google/gemma-4-31b-it:free",
-      "displayId": "openrouter/google/gemma-4-31b-it:free",
-      "name": "Google: Gemma 4 31B (free)",
-      "description": "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output. Features a 256K token context window, configurable thinking/reasoning mode, native function...",
-      "canonicalId": "google/gemma-4-31b-it-20260402",
-      "family": null,
-      "openWeights": true,
-      "context": 262144,
-      "outputLimit": 0,
-      "inputModalities": [
-        "text",
-        "image",
-        "video"
-      ],
-      "outputModalities": [
-        "text"
-      ],
-      "reasoning": true,
-      "tools": true,
-      "structuredOutput": true,
-      "releaseDate": "2026-04-02",
       "lastUpdated": null,
       "aa": null,
       "arena": null,
@@ -576,35 +693,6 @@
       "isNew": false
     },
     {
-      "id": "nemotron-3.5-lightning-free",
-      "key": "zen:nemotron-3.5-lightning-free",
-      "provider": "zen",
-      "providerId": "nemotron-3.5-lightning-free",
-      "displayId": "opencode/nemotron-3.5-lightning-free",
-      "name": "Nemotron 3.5 Lightning Free",
-      "description": "Fast NVIDIA Nemotron MoE for reliable agentic tasks across enterprise workloads",
-      "canonicalId": "nvidia/nemotron-3.5-lightning",
-      "family": "nemotron-lightning-free",
-      "openWeights": true,
-      "context": 262144,
-      "outputLimit": 262144,
-      "inputModalities": [
-        "text"
-      ],
-      "outputModalities": [
-        "text"
-      ],
-      "reasoning": true,
-      "tools": true,
-      "structuredOutput": true,
-      "releaseDate": "2026-08-11",
-      "lastUpdated": "2026-08-11",
-      "aa": null,
-      "arena": null,
-      "deltaIntelligence": null,
-      "isNew": false
-    },
-    {
       "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
       "key": "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
       "provider": "openrouter",
@@ -660,49 +748,6 @@
       "structuredOutput": true,
       "releaseDate": "2025-10-17",
       "lastUpdated": "2025-10-17",
-      "aa": null,
-      "arena": null,
-      "deltaIntelligence": null,
-      "isNew": false
-    },
-    {
-      "id": "mimo-v2.6-flash-free",
-      "key": "zen:mimo-v2.6-flash-free",
-      "provider": "zen",
-      "providerId": "mimo-v2.6-flash-free",
-      "displayId": "opencode/mimo-v2.6-flash-free",
-      "name": "MiMo-V2.6-Flash Free",
-      "description": "MiMo Flash model for multimodal coding agents and long-context automation",
-      "canonicalId": "xiaomi/mimo-v2.6-flash",
-      "family": "mimo-flash-free",
-      "openWeights": true,
-      "context": 200000,
-      "outputLimit": 32000,
-      "inputModalities": [
-        "text",
-        "image/jpeg",
-        "image/png",
-        "image/gif",
-        "image/webp",
-        "image/bmp",
-        "audio/mpeg",
-        "audio/wav",
-        "audio/flac",
-        "audio/mp4",
-        "audio/ogg",
-        "video/mp4",
-        "video/quicktime",
-        "video/x-msvideo",
-        "video/x-ms-wmv"
-      ],
-      "outputModalities": [
-        "text"
-      ],
-      "reasoning": true,
-      "tools": true,
-      "structuredOutput": false,
-      "releaseDate": "2026-09-22",
-      "lastUpdated": "2026-09-22",
       "aa": null,
       "arena": null,
       "deltaIntelligence": null,
