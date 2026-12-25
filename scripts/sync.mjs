@@ -3,9 +3,9 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import {
-  ZEN_URL, AA_API_URL, AA_MODELS_URL, OPENROUTER_URL, ARENA_ROWS_URL, ARENA_DATASET_URL,
-  isFreeChatModel, isFreeOpenRouterModel, candidateAaSlugs, matchAaFromApiList, matchArenaFromApiList,
-  rankModels, normalizeZenModel, normalizeOpenRouterModel, findLostScores,
+  ZEN_URL, AA_API_URL, AA_MODELS_URL, ARENA_ROWS_URL, ARENA_DATASET_URL,
+  isFreeChatModel, candidateAaSlugs, matchAaFromApiList, matchArenaFromApiList,
+  rankModels, normalizeZenModel, findLostScores,
 } from "./lib.mjs";
 import { buildPage } from "./build.mjs";
 
@@ -96,15 +96,7 @@ async function main() {
   const zenFree = all.filter(isFreeChatModel).map(normalizeZenModel);
   console.log("Free Zen models (price 0):", zenFree.length);
 
-  const orAll = await fetchJson(OPENROUTER_URL);
-  const orList = Array.isArray(orAll.data) ? orAll.data : [];
-  const orFree = orList.filter(isFreeOpenRouterModel).map(normalizeOpenRouterModel);
-  console.log("Free OpenRouter models (:free, price 0):", orFree.length);
-
-  const entries = [
-    ...zenFree.map((model) => ({ model, raw: all.find((x) => x.id === model.id) || {} })),
-    ...orFree.map((model) => ({ model, raw: orList.find((x) => x.id === model.id) || {} })),
-  ];
+  const entries = zenFree.map((model) => ({ model, raw: all.find((x) => x.id === model.id) || {} }));
   const free = entries.map((e) => e.model);
 
   const aaItems = await fetchAaModels(aaKey);
@@ -155,7 +147,7 @@ async function main() {
   const ratedCount = ranked.filter((m) => m.aa).length;
   const out = {
     generatedAt: new Date().toISOString(),
-    sources: { zen: ZEN_URL, openrouter: OPENROUTER_URL, artificialAnalysis: AA_API_URL, attribution: AA_MODELS_URL, arena: ARENA_DATASET_URL },
+    sources: { zen: ZEN_URL, artificialAnalysis: AA_API_URL, attribution: AA_MODELS_URL, arena: ARENA_DATASET_URL },
     summary: {
       total: ranked.length,
       rated: ratedCount,
@@ -163,10 +155,6 @@ async function main() {
       unrated: ranked.length - ratedCount,
       topModelId: ratedCount ? ranked[0].id : null,
       topProvider: ratedCount ? ranked[0].provider || "zen" : null,
-      byProvider: Object.fromEntries(["zen", "openrouter"].map((p) => {
-        const list = ranked.filter((m) => (m.provider || "zen") === p);
-        return [p, { total: list.length, rated: list.filter((m) => m.aa).length }];
-      })),
     },
     models: ranked,
   };

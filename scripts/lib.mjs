@@ -188,55 +188,6 @@ export function normalizeZenModel(model) {
   };
 }
 
-export const OPENROUTER_URL = "https://openrouter.ai/api/v1/models";
-
-export function isFreeOpenRouterModel(model) {
-  if (!model || typeof model.id !== "string") return false;
-  if (model.id.startsWith("~")) return false;
-  if (!model.id.endsWith(":free")) return false;
-  const pricing = model.pricing || {};
-  const prompt = Number(pricing.prompt);
-  const completion = Number(pricing.completion);
-  if (!Number.isFinite(prompt) || !Number.isFinite(completion)) return false;
-  if (prompt !== 0 || completion !== 0) return false;
-  const modality = (model.architecture && model.architecture.modality) || "";
-  const output = modality.split("->")[1] || "";
-  return output === "text";
-}
-
-export function normalizeOpenRouterModel(model) {
-  const modality = (model.architecture && model.architecture.modality) || "";
-  const parts = modality.split("->");
-  const inputs = parts[0] ? parts[0].split("+").filter(Boolean) : [];
-  const params = model.supported_parameters || [];
-  const releaseDate = model.created ? new Date(model.created * 1000).toISOString().slice(0, 10) : null;
-  return {
-    id: model.id,
-    key: "openrouter:" + model.id,
-    provider: "openrouter",
-    providerId: model.id,
-    displayId: "openrouter/" + model.id,
-    name: model.name || model.id,
-    description: model.description || "",
-    canonicalId: model.canonical_slug || null,
-    family: null,
-    openWeights: Boolean(model.is_open_weight),
-    context: model.context_length || 0,
-    outputLimit: 0,
-    inputModalities: inputs,
-    outputModalities: ["text"],
-    reasoning: params.includes("reasoning"),
-    tools: params.includes("tools"),
-    structuredOutput: params.includes("response_format") || params.includes("structured_outputs"),
-    releaseDate,
-    lastUpdated: null,
-    aa: null,
-    arena: null,
-    deltaIntelligence: null,
-    isNew: false,
-  };
-}
-
 export const SOURCE_NOTICE = "<!-- SOURCE TEMPLATE: edit this file, then run `npm run build` to write the deployable index.html (CSS, data, and JS inlined). -->";
 export const BUILT_NOTICE = "<!-- GENERATED FILE: built from index.template.html by `npm run build`. Edit the template and rebuild, not this file. -->";
 

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Daily ranking of free OpenCode Zen and OpenRouter models by the Artificial Analysis Intelligence Index.",
+  "description": "Daily ranking of free OpenCode Zen models by the Artificial Analysis Intelligence Index.",
   "scripts": {
     "build": "node scripts/build.mjs",
     "sync": "node scripts/sync.mjs",

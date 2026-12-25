@@ -1,6 +1,6 @@
 # ZENFREE: Free OpenCode Model Ranking
 
-A static site that collects free OpenCode Zen and OpenRouter models every day, compares them with the
+A static site that collects free OpenCode Zen models every day, compares them with the
 Intelligence Index on Artificial Analysis, and shows them as a ranking.
 
 ## How it works
@@ -13,12 +13,6 @@ Intelligence Index on Artificial Analysis, and shows them as a ranking.
   without it the sync refuses to run. Page scraping is deliberately not used: the AA
   Terms of Use prohibit automated scraping and require attribution for API use, which
   this site provides in its footer.
-- Free OpenRouter models are fetched the same way from the public
-  `https://openrouter.ai/api/v1/models` endpoint (ids ending in `:free` with
-  prompt and completion price 0 and text output). They are listed as separate
-  rows per provider, so the same underlying model can appear once for Zen and
-  once for OpenRouter, with a provider filter on the page. Ranks are computed
-  per provider.
 - Results go to `data/data.json` (scored models sorted descending, unrated models below
   them by largest context, plus the delta from the previous snapshot).
 - The same sync then builds `index.html`: one self-contained file with the CSS, the data,
@@ -51,10 +45,10 @@ Intelligence Index on Artificial Analysis, and shows them as a ranking.
   appropriate agreement from Artificial Analysis. If permission is unavailable or
   Artificial Analysis objects, the AA-derived display and sync should be suspended.
 
-### OpenCode Zen and OpenRouter model metadata
+### OpenCode Zen model metadata
 
 - Model listings, prices, canonical IDs, context sizes, and related metadata are read
-  from the public OpenCode Zen models endpoint and the public OpenRouter models endpoint. Model and provider names and
+  from the public OpenCode Zen models endpoint. Model and provider names and
   trademarks belong to their respective owners.
 - ZENFREE is not affiliated with or endorsed by OpenCode. Deployers are responsible
   for complying with the [OpenCode Terms of Service](https://opencode.ai/legal/terms-of-service)

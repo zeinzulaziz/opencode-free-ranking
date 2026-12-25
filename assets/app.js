@@ -5,7 +5,7 @@
   var els = {
     tbody: $("tbody"), wrap: $("tableWrap"), loading: $("stateLoading"),
     error: $("stateError"), errorText: $("errorText"), empty: $("stateEmpty"),
-    q: $("q"), onlyRated: $("onlyRated"), provider: $("providerFilter"), visibleCount: $("visibleCount"),
+    q: $("q"), onlyRated: $("onlyRated"), visibleCount: $("visibleCount"),
     updatedAt: $("updatedAt"), sortStatus: $("sortStatus"),
   };
   var collator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
@@ -73,14 +73,12 @@
       ? '<span class="arena-num" title="' + esc(arena.name) + (arena.rank ? " · Arena rank " + arena.rank : "") + '">' + Math.round(arena.rating) + "</span>" +
         '<span class="arena-votes">' + fmtNum(arena.votes) + " votes</span>"
       : '<span class="score-num none">—</span>';
-    var isOpenRouter = m.provider === "openrouter";
-    var providerChip = '<span class="chip chip-provider"><span class="dot' + (isOpenRouter ? " dot-openrouter" : "") + '" aria-hidden="true"></span>' + (isOpenRouter ? "OpenRouter" : "Zen") + "</span>";
     var newChip = m.isNew ? '<span class="chip chip-new">new</span>' : "";
-    return '<tr data-id="' + esc(m.id) + '" data-name="' + esc((m.name + " " + m.id + " " + (m.displayId || "")).toLowerCase()) + '" data-provider="' + esc(m.provider || "zen") + '" data-rated="' + (rated ? "1" : "0") + '" class="' + (rated ? "" : "is-unrated") + '">' +
+    return '<tr data-id="' + esc(m.id) + '" data-name="' + esc((m.name + " " + m.id + " " + (m.displayId || "")).toLowerCase()) + '" data-rated="' + (rated ? "1" : "0") + '" class="' + (rated ? "" : "is-unrated") + '">' +
       '<td class="rank-cell" data-value="' + (rated && m.aa.rankAmongFree ? m.aa.rankAmongFree : 9999) + '">' + esc(rank) + "</td>" +
       '<td class="model-cell" data-value="' + esc(m.name) + '"><button type="button" class="model-btn" data-select="' + esc(m.id) + '">' +
       '<span class="model-line"><span class="model-name">' + esc(m.name) + "</span>" + newChip + "</span>" +
-      '<span class="model-meta"><span class="model-id">' + esc(m.displayId || ("opencode/" + m.id)) + "</span>" + providerChip + "</span></button></td>" +
+      '<span class="model-meta"><span class="model-id">' + esc(m.displayId || ("opencode/" + m.id)) + "</span></span></button></td>" +
       '<td class="score-cell" data-label="AA score" data-value="' + (rated ? score : -1) + '">' + scoreWrap + "</td>" +
       '<td class="arena-cell" data-label="Arena Elo" data-value="' + (arena ? arena.rating : -1) + '">' + arenaWrap + "</td>" +
       '<td class="ctx-cell" data-label="Context" data-value="' + (m.context || 0) + '"><span class="ctx">' + fmtCtx(m.context) + "</span></td>" +
@@ -96,13 +94,11 @@
   function applyFilter() {
     var q = (els.q.value || "").trim().toLowerCase();
     var mode = els.onlyRated.value;
-    var providerMode = els.provider ? els.provider.value : "all";
     var visible = 0;
     Array.prototype.forEach.call(els.tbody.rows, function (tr) {
       var okQ = !q || tr.dataset.name.indexOf(q) >= 0;
       var okMode = mode === "all" || (mode === "rated" ? tr.dataset.rated === "1" : tr.dataset.rated === "0");
-      var okProvider = providerMode === "all" || tr.dataset.provider === providerMode;
-      var show = okQ && okMode && okProvider;
+      var show = okQ && okMode;
       tr.hidden = !show;
       if (show) visible++;
     });
@@ -136,7 +132,7 @@
     $("dUpdated").textContent = fmtDate(m.lastUpdated);
     $("dOpen").textContent = m.openWeights ? "Yes" : "No";
     $("dAa").textContent = score !== null
-      ? m.aa.name + " · rank " + m.aa.rankAmongFree + (m.provider === "openrouter" ? " among scored OpenRouter models" : " among scored Zen models") + (m.aa.effort ? " · effort " + m.aa.effort : "")
+      ? m.aa.name + " · rank " + m.aa.rankAmongFree + " among scored Zen models" + (m.aa.effort ? " · effort " + m.aa.effort : "")
       : "Not yet rated by AA";
     $("dAaLink").href = score !== null ? m.aa.url : "https://artificialanalysis.ai/models";
     var arenaDetail = arenaOf(m);
@@ -145,16 +141,6 @@
       dArenaEl.textContent = arenaDetail
         ? arenaDetail.name + " · Elo " + Math.round(arenaDetail.rating) + (arenaDetail.rank ? " · overall rank " + arenaDetail.rank : "") + " · " + fmtNum(arenaDetail.votes) + " votes"
         : "Not on the Arena leaderboard";
-    }
-    var providerLink = $("dProviderLink");
-    if (providerLink) {
-      if (m.provider === "openrouter") {
-        providerLink.href = "https://openrouter.ai/" + (m.providerId || m.id);
-        providerLink.textContent = "View on OpenRouter";
-      } else {
-        providerLink.href = "https://opencode.ai/docs/zen/";
-        providerLink.textContent = "OpenCode Zen docs";
-      }
     }
     $("copyNote").textContent = "";
     Array.prototype.forEach.call(els.tbody.rows, function (tr) {
@@ -242,7 +228,6 @@
   }
   els.q.addEventListener("input", applyFilter);
   els.onlyRated.addEventListener("change", applyFilter);
-  if (els.provider) els.provider.addEventListener("change", applyFilter);
   $("retryBtn").addEventListener("click", load);
   els.tbody.addEventListener("click", function (e) {
     var btn = e.target.closest("[data-select]");
