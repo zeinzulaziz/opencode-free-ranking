@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T22:42:15.241Z",
+  "generatedAt": "2026-12-31T22:31:20.720Z",
   "sources": {
     "zen": "https://opencode.ai/zen/v1/models",
     "artificialAnalysis": "https://artificialanalysis.ai/api/v2/language/models/free",
@@ -291,7 +291,7 @@
       "aa": null,
       "arena": null,
       "deltaIntelligence": null,
-      "isNew": true
+      "isNew": false
     },
     {
       "id": "flint-v1.1-free",
